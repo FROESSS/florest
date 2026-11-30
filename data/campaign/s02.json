@@ -1,0 +1,5397 @@
+{
+	"chapters": {
+		"201": {
+			"title": "Depois da Explosão",
+			"subtitle": "O que desabou não era só o teto.",
+			"start_room": "s2c01_escombros",
+			"start_spawn": "inicio",
+			"objective": "Encontrar uma saída para a superfície.",
+			"intro_lines": [
+				"Poeira. Cheiro de metal queimado.",
+				"Elias abre os olhos: está preso entre os escombros do Nível B."
+			],
+			"end_lines": [
+				"A escada leva para cima. O ar tem gosto de cinza e de chuva.",
+				"Lá fora, alguém passou antes dele."
+			],
+			"rooms": {
+				"s2c01_escombros": {
+					"name": "Ruínas do Laboratório",
+					"size": [
+						34,
+						18
+					],
+					"theme": "ruina",
+					"ambient": 0.2,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"inicio": [
+							3,
+							15
+						]
+					},
+					"objects": [
+						{
+							"id": "lembrete",
+							"kind": "poster",
+							"tile": [
+								4,
+								1
+							],
+							"name": "Aviso rasgado",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"text": "'EM CASO DE ALARME: SIGA A SINALIZAÇÃO VERMELHA' — o resto da parede caiu."
+								}
+							]
+						},
+						{
+							"id": "boletim",
+							"kind": "note",
+							"tile": [
+								5,
+								14
+							],
+							"name": "Papel chamuscado",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_boletim"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "cracha",
+							"kind": "note",
+							"tile": [
+								11,
+								14
+							],
+							"name": "Crachá",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_cracha"
+								}
+							],
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "caixote",
+							"kind": "crate",
+							"tile": [
+								17,
+								14
+							],
+							"name": "Caixote pesado",
+							"prompt": "Empurrar",
+							"push": true,
+							"solid": true,
+							"push_target": {
+								"tile": [
+									19,
+									14
+								],
+								"flag": "s2c01_placa",
+								"toast": "Clique! A placa de pressão cedeu."
+							}
+						},
+						{
+							"id": "placa",
+							"kind": "hatch",
+							"tile": [
+								19,
+								14
+							],
+							"px": [
+								16,
+								16
+							],
+							"solid": false,
+							"flat": true
+						},
+						{
+							"id": "alavanca",
+							"kind": "panel",
+							"tile": [
+								18,
+								1
+							],
+							"name": "Alavanca de ventilação",
+							"prompt": "Puxar",
+							"important": true,
+							"once": true,
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"flag": "s2c01_ventilacao"
+								},
+								{
+									"text": "A ventilação religa com um rugido. A fumaça começa a sair pelos dutos."
+								}
+							]
+						},
+						{
+							"id": "trap_viga",
+							"kind": "trap",
+							"tile": [
+								12,
+								12
+							],
+							"name": "Viga solta",
+							"prompt": "Examinar",
+							"solid": false,
+							"effects": [
+								{
+									"text": "Uma viga pendurada por um fio de ferro. Melhor não passar embaixo."
+								}
+							],
+							"hazard": {
+								"hurt": 1,
+								"text": "A viga despenca e raspa o ombro de Elias.",
+								"sfx": "drop"
+							}
+						},
+						{
+							"id": "viga_dica",
+							"kind": "bucket",
+							"tile": [
+								22,
+								14
+							],
+							"px": [
+								12,
+								12
+							],
+							"name": "Barril tombado",
+							"prompt": "Examinar",
+							"solid": true,
+							"effects": [
+								{
+									"text": "Marcas de arrasto no chão, de um caixote pesado até uma placa metálica embutida no piso, mais à direita."
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "stairs",
+							"tile": [
+								31,
+								3
+							],
+							"size": [
+								2,
+								1
+							],
+							"px": [
+								32,
+								16
+							],
+							"name": "Escada para a superfície",
+							"prompt": "Subir",
+							"solid": false,
+							"flat": true,
+							"important": true,
+							"gated_by_barrier": true,
+							"effects": [
+								{
+									"text": "A escada está inteira. Lá em cima, um retângulo de céu cinzento."
+								},
+								{
+									"chapter": 202
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								30,
+								14
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							],
+							"gated_by_barrier": true
+						},
+						{
+							"id": "pedra1",
+							"kind": "rubble",
+							"tile": [
+								4,
+								5
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true
+						},
+						{
+							"id": "pedra2",
+							"kind": "rubble",
+							"tile": [
+								25,
+								13
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true
+						},
+						{
+							"id": "pedra3",
+							"kind": "rubble",
+							"tile": [
+								30,
+								8
+							],
+							"size": [
+								2,
+								1
+							],
+							"solid": true
+						}
+					],
+					"blocks": [
+						[
+							8,
+							2,
+							2,
+							9
+						],
+						[
+							14,
+							8,
+							2,
+							9
+						],
+						[
+							20,
+							2,
+							2,
+							9
+						],
+						[
+							26,
+							8,
+							2,
+							9
+						]
+					],
+					"barriers": [
+						{
+							"id": "viga",
+							"kind": "rubble",
+							"rect": [
+								28,
+								2,
+								1,
+								6
+							],
+							"removed_if": {
+								"flags": [
+									"s2c01_placa"
+								]
+							}
+						}
+					],
+					"zones_fx": [
+						{
+							"rect": [
+								14,
+								2,
+								6,
+								6
+							],
+							"kind": "smoke",
+							"clears_if": {
+								"flags": [
+									"s2c01_ventilacao"
+								]
+							}
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								13
+							],
+							"radius": 90,
+							"energy": 0.7,
+							"color": "#ff9040",
+							"flicker": true
+						},
+						{
+							"tile": [
+								17,
+								5
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#ff9040",
+							"flicker": true
+						},
+						{
+							"tile": [
+								24,
+								14
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#ff9040",
+							"flicker": true
+						},
+						{
+							"tile": [
+								31,
+								4
+							],
+							"radius": 70,
+							"energy": 0.5,
+							"color": "#a0c0ff"
+						}
+					],
+					"recovery": [
+						[
+							3,
+							15
+						],
+						[
+							22,
+							13
+						]
+					],
+					"overgrowth": 0.0,
+					"clutter": 0.07,
+					"triggers": [
+						{
+							"id": "t_acordar",
+							"rect": [
+								1,
+								2,
+								6,
+								15
+							],
+							"effects": [
+								{
+									"text": [
+										"...",
+										"A cabeça lateja. O teto está no chão, o chão está em cima da cabeça.",
+										"Preciso sair daqui antes que o resto desabe."
+									]
+								},
+								{
+									"hint": "Empurre objetos leves com E. A fumaça cansa: evite ficar nela. Escombros pesados cedem com contrapeso.",
+									"hint_time": 12
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		"202": {
+			"title": "O Caminho dos Sobreviventes",
+			"subtitle": "Quem fugiu antes deixou rastros.",
+			"start_room": "s2c02_trilha",
+			"start_spawn": "inicio",
+			"objective": "Seguir os rastros até a instalação de observação, evitando o patrulheiro.",
+			"intro_lines": [
+				"A superfície é verde demais.",
+				"Pegadas na lama: alguém fugiu antes dele."
+			],
+			"end_lines": [
+				"A trilha termina numa porta de concreto meio enterrada.",
+				"De dentro, vem um chiado."
+			],
+			"rooms": {
+				"s2c02_trilha": {
+					"name": "Mata Fechada",
+					"size": [
+						40,
+						20
+					],
+					"theme": "exterior",
+					"ambient": 0.38,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"inicio": [
+							3,
+							10
+						],
+						"leste": [
+							37,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "rastro1",
+							"kind": "note",
+							"tile": [
+								6,
+								9
+							],
+							"name": "Pegadas na lama",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Pegadas de três pessoas: uma menor, descalça. Seguem para o leste... e depois se separam: duas pelo norte, uma pelo sul."
+								}
+							],
+							"px": [
+								8,
+								8
+							],
+							"solid": false,
+							"important": true
+						},
+						{
+							"id": "lata",
+							"kind": "bucket",
+							"tile": [
+								12,
+								12
+							],
+							"name": "Lata de comida aberta",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Aberta há poucos dias. Ainda tem cheiro. Eles passaram por aqui recentemente."
+								}
+							],
+							"px": [
+								12,
+								12
+							]
+						},
+						{
+							"id": "arrasto",
+							"kind": "note",
+							"tile": [
+								22,
+								6
+							],
+							"name": "Marcas de arrasto",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Alguém foi arrastado por aqui... ou arrastou algo pesado. As marcas continuam para o sul, onde há luz de lanterna."
+								}
+							],
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "mochila",
+							"kind": "box",
+							"tile": [
+								20,
+								16
+							],
+							"name": "Mochila abandonada",
+							"prompt": "Revirar",
+							"effects": [
+								{
+									"doc": "s2_diario_fugitivo"
+								}
+							],
+							"important": true,
+							"px": [
+								12,
+								12
+							],
+							"solid": true
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								21,
+								17
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								30,
+								17
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "carro",
+							"kind": "car",
+							"tile": [
+								15,
+								3
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "red",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro destruído",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Banco coberto de folhas. No painel, um mapa rasgado: a torre de rádio fica ao norte."
+								}
+							]
+						},
+						{
+							"id": "moita1",
+							"kind": "bush",
+							"tile": [
+								10,
+								5
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita densa",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "moita2",
+							"kind": "bush",
+							"tile": [
+								25,
+								4
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita densa",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "moita3",
+							"kind": "bush",
+							"tile": [
+								14,
+								16
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita densa",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "trilha",
+							"kind": "door",
+							"tile": [
+								39,
+								10
+							],
+							"name": "Trilha para o leste",
+							"prompt": "Seguir",
+							"effects": [
+								{
+									"text": "A trilha desce para uma estrutura de concreto parcialmente enterrada."
+								},
+								{
+									"chapter": 203
+								}
+							]
+						},
+						{
+							"id": "arvore1",
+							"kind": "tree",
+							"tile": [
+								28,
+								3
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true,
+							"px": [
+								32,
+								32
+							]
+						},
+						{
+							"id": "arvore2",
+							"kind": "tree",
+							"tile": [
+								33,
+								4
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true,
+							"px": [
+								32,
+								32
+							]
+						},
+						{
+							"id": "arvore3",
+							"kind": "tree",
+							"tile": [
+								34,
+								15
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true,
+							"px": [
+								32,
+								32
+							]
+						}
+					],
+					"blocks": [
+						[
+							8,
+							7,
+							24,
+							6
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								4,
+								10
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								20,
+								3
+							],
+							"radius": 100,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								20,
+								18
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#ffd080",
+							"flicker": true
+						}
+					],
+					"enemies": [
+						{
+							"id": "vigia_sul",
+							"type": "caretaker",
+							"tile": [
+								12,
+								16
+							],
+							"patrol": [
+								[
+									10,
+									16
+								],
+								[
+									20,
+									17
+								],
+								[
+									27,
+									16
+								],
+								[
+									20,
+									14
+								]
+							],
+							"style": "vigia",
+							"vision": 1.0
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						],
+						[
+							20,
+							3
+						]
+					],
+					"overgrowth": 0.0,
+					"clutter": 0.06,
+					"triggers": [
+						{
+							"id": "t_patrulha",
+							"rect": [
+								9,
+								13,
+								4,
+								5
+							],
+							"effects": [
+								{
+									"text": "Há alguém de uniforme verde andando em círculos mais adiante. Se eu observar o trajeto, posso passar entre uma ronda e outra."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		"203": {
+			"title": "Vozes na Escuridão",
+			"subtitle": "Nem toda voz é humana.",
+			"start_room": "s2c03_comunicacao",
+			"start_spawn": "oeste",
+			"objective": "Sintonizar as transmissões oficiais, montar o código e abrir a saída.",
+			"intro_lines": [
+				"Chiado. Estática. Uma voz que pede para segui-la.",
+				"Elias sabe que nem todas as vozes dizem a verdade."
+			],
+			"end_lines": [
+				"A última transmissão aponta a estrada.",
+				"Atrás dele, o chiado ainda repete: siga a luz."
+			],
+			"rooms": {
+				"s2c03_comunicacao": {
+					"name": "Estação de Comunicação C-3",
+					"size": [
+						36,
+						18
+					],
+					"theme": "concreto",
+					"ambient": 0.14,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"oeste": [
+							2,
+							9
+						],
+						"leste": [
+							34,
+							9
+						]
+					},
+					"objects": [
+						{
+							"id": "radio_a",
+							"kind": "radio",
+							"tile": [
+								5,
+								2
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Rádio de campo A",
+							"prompt": "Sintonizar",
+							"important": true,
+							"effects": [
+								{
+									"choice": "s2_radio_a"
+								}
+							],
+							"once": false
+						},
+						{
+							"id": "radio_b",
+							"kind": "radio",
+							"tile": [
+								29,
+								2
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Rádio de campo B",
+							"prompt": "Sintonizar",
+							"important": true,
+							"effects": [
+								{
+									"choice": "s2_radio_b"
+								}
+							]
+						},
+						{
+							"id": "radio_c",
+							"kind": "radio",
+							"tile": [
+								17,
+								15
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Rádio de campo C",
+							"prompt": "Sintonizar",
+							"important": true,
+							"effects": [
+								{
+									"choice": "s2_radio_c"
+								}
+							]
+						},
+						{
+							"id": "manual",
+							"kind": "note",
+							"tile": [
+								7,
+								12
+							],
+							"name": "Manual do operador",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_manual_radio"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								31,
+								15
+							],
+							"name": "Painel de liberação",
+							"prompt": "Usar",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s2c03_painel",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"sfx": "door_open"
+										},
+										{
+											"flag": "s2c03_liberado"
+										},
+										{
+											"text": "As travas soltam. Uma última transmissão, limpa: 'Rota de saída: leste, depois a estrada.'"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								35,
+								9
+							],
+							"name": "Saída leste",
+							"prompt": "Abrir",
+							"requires": {
+								"flags": [
+									"s2c03_liberado"
+								]
+							},
+							"locked_text": "Trancada pelo painel de liberação.",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"chapter": 204
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								14,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário metálico",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "armario2",
+							"kind": "locker",
+							"tile": [
+								26,
+								14
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário metálico",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								3,
+								15
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								33,
+								3
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "mesa",
+							"kind": "desk",
+							"tile": [
+								12,
+								9
+							],
+							"size": [
+								3,
+								1
+							],
+							"name": "Mesa de operação",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Fones, fita adesiva e um copo com café mofado. Alguém saiu às pressas."
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							5,
+							2,
+							8
+						],
+						[
+							20,
+							2,
+							2,
+							7
+						],
+						[
+							24,
+							10,
+							2,
+							8
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								3
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#80ffa0",
+							"flicker": true
+						},
+						{
+							"tile": [
+								30,
+								3
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#80ffa0"
+						},
+						{
+							"tile": [
+								18,
+								14
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#ff8060",
+							"flicker": true
+						},
+						{
+							"tile": [
+								34,
+								8
+							],
+							"radius": 60,
+							"energy": 0.5,
+							"color": "#ffd9a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "chiado",
+							"type": "caretaker",
+							"tile": [
+								16,
+								9
+							],
+							"patrol": [
+								[
+									14,
+									6
+								],
+								[
+									18,
+									12
+								],
+								[
+									28,
+									6
+								],
+								[
+									30,
+									13
+								]
+							],
+							"style": "figura",
+							"vision": 0.8
+						}
+					],
+					"recovery": [
+						[
+							2,
+							9
+						],
+						[
+							3,
+							14
+						]
+					],
+					"overgrowth": 0.0,
+					"clutter": 0.06
+				}
+			}
+		},
+		"204": {
+			"title": "A Estrada Abandonada",
+			"subtitle": "O isolamento foi planejado.",
+			"start_room": "s2c04_estrada",
+			"start_spawn": "oeste",
+			"objective": "Atravessar a estrada e forçar o portão do posto de observação.",
+			"intro_lines": [
+				"Uma estrada reta, sem fim aparente.",
+				"Os carros estão parados como se o tempo tivesse esquecido de passar."
+			],
+			"end_lines": [
+				"O portão cede.",
+				"O posto de observação está iluminado por dentro."
+			],
+			"rooms": {
+				"s2c04_estrada": {
+					"name": "Estrada Municipal",
+					"size": [
+						44,
+						14
+					],
+					"theme": "estrada",
+					"ambient": 0.3,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"oeste": [
+							2,
+							7
+						],
+						"leste": [
+							41,
+							7
+						]
+					},
+					"objects": [
+						{
+							"id": "carro_a",
+							"kind": "car",
+							"tile": [
+								8,
+								5
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "blue",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro azul",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Vidros quebrados por dentro. Quem estava aqui saiu correndo."
+								}
+							]
+						},
+						{
+							"id": "carro_ferr",
+							"kind": "car",
+							"tile": [
+								12,
+								8
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "white",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro branco",
+							"prompt": "Abrir porta-malas",
+							"important": true,
+							"effects": [
+								{
+									"choice": "s2_alarme_estrada"
+								}
+							]
+						},
+						{
+							"id": "carro_c",
+							"kind": "car",
+							"tile": [
+								22,
+								4
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "red",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro vermelho",
+							"prompt": "Empurrar",
+							"push": true,
+							"push_target": {
+								"tile": [
+									24,
+									4
+								],
+								"flag": "s2c04_rampa",
+								"toast": "O carro encosta na cerca: dá para subir nele."
+							}
+						},
+						{
+							"id": "carro_d",
+							"kind": "car",
+							"tile": [
+								30,
+								7
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "blue",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro destroçado",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Capô amassado contra um poste. As marcas de freada começam muito antes: ele fugia de algo."
+								}
+							]
+						},
+						{
+							"id": "placa",
+							"kind": "poster",
+							"tile": [
+								20,
+								3
+							],
+							"name": "Placa de obra",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_isolamento"
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "poste",
+							"kind": "pillar",
+							"tile": [
+								17,
+								3
+							],
+							"px": [
+								16,
+								16
+							],
+							"solid": true
+						},
+						{
+							"id": "poste2",
+							"kind": "pillar",
+							"tile": [
+								36,
+								4
+							],
+							"px": [
+								16,
+								16
+							],
+							"solid": true
+						},
+						{
+							"id": "kiosque",
+							"kind": "poster",
+							"tile": [
+								29,
+								1
+							],
+							"name": "Posto de gasolina",
+							"prompt": "Examinar",
+							"gated_by_barrier": true,
+							"effects": [
+								{
+									"text": "Uma cerca baixa isola o posto. A portinhola está trancada, mas um carro empurrado contra ela serviria de degrau."
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								29,
+								3
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_grande"
+								}
+							],
+							"gated_by_barrier": true
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								31,
+								3
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							],
+							"gated_by_barrier": true
+						},
+						{
+							"id": "pilha2",
+							"kind": "battery",
+							"tile": [
+								38,
+								3
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						},
+						{
+							"id": "grade",
+							"kind": "labdoor",
+							"tile": [
+								43,
+								7
+							],
+							"name": "Portão de metal",
+							"prompt": "Forçar",
+							"requires": {
+								"items": [
+									"pe_de_cabra"
+								]
+							},
+							"locked_text": "Fechado por correntes. Preciso de algo para forçar.",
+							"effects": [
+								{
+									"sfx": "drop"
+								},
+								{
+									"text": "As correntes cedem com um estalo."
+								},
+								{
+									"chapter": 205
+								}
+							]
+						},
+						{
+							"id": "carro_h",
+							"kind": "bush",
+							"tile": [
+								29,
+								9
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita à beira da estrada",
+							"prompt": "Esconder-se",
+							"hide": true
+						}
+					],
+					"blocks": [
+						[
+							1,
+							2,
+							6,
+							2
+						],
+						[
+							34,
+							11,
+							8,
+							2
+						],
+						[
+							14,
+							11,
+							8,
+							2
+						],
+						[
+							26,
+							2,
+							1,
+							2
+						],
+						[
+							33,
+							2,
+							1,
+							2
+						]
+					],
+					"barriers": [
+						{
+							"id": "cerca",
+							"kind": "rubble",
+							"rect": [
+								27,
+								4,
+								6,
+								1
+							],
+							"removed_if": {
+								"flags": [
+									"s2c04_rampa"
+								]
+							}
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								9,
+								6
+							],
+							"radius": 100,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								25,
+								6
+							],
+							"radius": 100,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								41,
+								6
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#ffd080"
+						}
+					],
+					"enemies": [
+						{
+							"id": "perseguidor",
+							"type": "caretaker",
+							"tile": [
+								4,
+								8
+							],
+							"style": "rastreador",
+							"start_chase": true,
+							"chase_speed": 90,
+							"active_if": {
+								"flags": [
+									"s2c04_alarme"
+								]
+							}
+						}
+					],
+					"recovery": [
+						[
+							2,
+							7
+						],
+						[
+							41,
+							7
+						]
+					],
+					"clutter": 0.05
+				}
+			}
+		},
+		"205": {
+			"title": "O Posto de Observação",
+			"subtitle": "Alguém vigia quem escapou.",
+			"start_room": "s2c05_posto",
+			"start_spawn": "estrada",
+			"objective": "Restaurar a energia, usar as câmeras e descobrir o que o posto esconde.",
+			"intro_lines": [
+				"Luzes de emergência. Câmeras que ainda giram.",
+				"O posto observa a estrada há muito tempo."
+			],
+			"end_lines": [
+				"O registro de Elias está no meio dos outros.",
+				"Alguém escreveu e reescreveu a data."
+			],
+			"rooms": {
+				"s2c05_posto": {
+					"name": "Posto de Observação P-7",
+					"size": [
+						38,
+						16
+					],
+					"theme": "concreto",
+					"ambient": 0.18,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"estrada": [
+							2,
+							8
+						],
+						"vig": [
+							18,
+							3
+						],
+						"secreto": [
+							34,
+							11
+						]
+					},
+					"objects": [
+						{
+							"id": "gerador",
+							"kind": "generator",
+							"tile": [
+								30,
+								3
+							],
+							"size": [
+								2,
+								2
+							],
+							"px": [
+								32,
+								32
+							],
+							"name": "Gerador",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"if": {
+										"flags": [
+											"s2c05_energia"
+										]
+									},
+									"then": [
+										{
+											"text": "O gerador roda em marcha lenta, estável."
+										}
+									],
+									"else": [
+										{
+											"text": "Mudo e frio. O painel de alimentação, na parede, controla as linhas."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "painel_en",
+							"kind": "panel",
+							"tile": [
+								28,
+								1
+							],
+							"name": "Painel de alimentação",
+							"prompt": "Operar",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s2c05_energia",
+									"on_solved": [
+										{
+											"sfx": "alarm",
+											"db": -6
+										},
+										{
+											"flag": "s2c05_energia"
+										},
+										{
+											"text": "O gerador pega. As luzes do posto acendem e os monitores zumbem."
+										},
+										{
+											"objective": "Usar os monitores e descobrir o que está escondido no posto."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "d_vig",
+							"kind": "labdoor",
+							"tile": [
+								18,
+								1
+							],
+							"name": "Sala de vigilância",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"noise": {
+										"radius": 130
+									}
+								},
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c05_vigilancia",
+										"spawn": "porta"
+									}
+								}
+							]
+						},
+						{
+							"id": "monitor",
+							"kind": "terminal",
+							"tile": [
+								8,
+								2
+							],
+							"name": "Monitor de câmeras",
+							"prompt": "Usar",
+							"important": true,
+							"effects": [
+								{
+									"if": {
+										"flags": [
+											"s2c05_energia"
+										]
+									},
+									"then": [
+										{
+											"text": "As câmeras acendem uma a uma."
+										},
+										{
+											"peek": {
+												"tile": [
+													34,
+													12
+												],
+												"seconds": 3.5,
+												"text": "Câmera 4: um vigia aperta um interruptor escondido atrás do painel falso, no canto sudeste do posto. A parede se abre."
+											}
+										},
+										{
+											"flag": "s2c05_viu"
+										}
+									],
+									"else": [
+										{
+											"text": "Sem energia."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "escala",
+							"kind": "poster",
+							"tile": [
+								12,
+								1
+							],
+							"name": "Quadro de escalas",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_escala"
+								}
+							]
+						},
+						{
+							"id": "d_secreto",
+							"kind": "labdoor",
+							"tile": [
+								35,
+								13
+							],
+							"name": "Porta oculta",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"noise": {
+										"radius": 130
+									}
+								},
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c05_secreto",
+										"spawn": "porta"
+									}
+								}
+							],
+							"visible_if": {
+								"flags": [
+									"s2c05_viu"
+								]
+							},
+							"gated_by_barrier": true
+						},
+						{
+							"id": "arm1",
+							"kind": "locker",
+							"tile": [
+								4,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário metálico",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "arm2",
+							"kind": "locker",
+							"tile": [
+								22,
+								12
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário metálico",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								33,
+								11
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							],
+							"gated_by_barrier": true
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								6,
+								13
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							5,
+							2,
+							7
+						],
+						[
+							16,
+							9,
+							8,
+							2
+						],
+						[
+							26,
+							6,
+							2,
+							5
+						],
+						[
+							32,
+							10,
+							1,
+							4
+						]
+					],
+					"barriers": [
+						{
+							"id": "falso",
+							"kind": "rubble",
+							"rect": [
+								32,
+								14,
+								5,
+								1
+							],
+							"removed_if": {
+								"flags": [
+									"s2c05_viu"
+								]
+							}
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								5,
+								7
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#e8f0ff",
+							"flicker": true
+						},
+						{
+							"tile": [
+								20,
+								6
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#e8f0ff"
+						},
+						{
+							"tile": [
+								31,
+								5
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#ffb060"
+						},
+						{
+							"tile": [
+								34,
+								12
+							],
+							"radius": 60,
+							"energy": 0.4,
+							"color": "#ff8060"
+						}
+					],
+					"enemies": [
+						{
+							"id": "vigia1",
+							"type": "caretaker",
+							"tile": [
+								14,
+								13
+							],
+							"patrol": [
+								[
+									6,
+									8
+								],
+								[
+									20,
+									7
+								],
+								[
+									24,
+									13
+								],
+								[
+									14,
+									13
+								]
+							],
+							"style": "vigia"
+						}
+					],
+					"recovery": [
+						[
+							2,
+							8
+						],
+						[
+							20,
+							4
+						]
+					],
+					"overgrowth": 0.0,
+					"clutter": 0.05
+				},
+				"s2c05_vigilancia": {
+					"name": "Sala de Vigilância",
+					"size": [
+						24,
+						12
+					],
+					"theme": "concreto",
+					"ambient": 0.2,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"porta": [
+							3,
+							3
+						]
+					},
+					"objects": [
+						{
+							"id": "volta",
+							"kind": "labdoor",
+							"tile": [
+								3,
+								1
+							],
+							"name": "Corredor principal",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"noise": {
+										"radius": 130
+									}
+								},
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c05_posto",
+										"spawn": "vig"
+									}
+								}
+							]
+						},
+						{
+							"id": "diagrama",
+							"kind": "note",
+							"tile": [
+								12,
+								6
+							],
+							"name": "Diagrama pregado na parede",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_diagrama"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "mesa",
+							"kind": "desk",
+							"tile": [
+								8,
+								3
+							],
+							"size": [
+								3,
+								1
+							],
+							"name": "Mesa de vigia",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Binóculos, uma garrafa térmica e um caderno com pontos de rádio marcados a lápis."
+								}
+							]
+						},
+						{
+							"id": "registro_fug",
+							"kind": "cabinet",
+							"tile": [
+								20,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Arquivo de fugitivos",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"doc": "s2_fugitivos"
+								}
+							]
+						},
+						{
+							"id": "arm",
+							"kind": "locker",
+							"tile": [
+								18,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário",
+							"prompt": "Esconder-se",
+							"hide": true
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								12,
+								5
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#e8f0ff",
+							"flicker": true
+						}
+					],
+					"recovery": [
+						[
+							3,
+							3
+						]
+					],
+					"clutter": 0.05
+				},
+				"s2c05_secreto": {
+					"name": "Arquivo Oculto",
+					"size": [
+						20,
+						10
+					],
+					"theme": "concreto",
+					"ambient": 0.16,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"porta": [
+							10,
+							7
+						]
+					},
+					"objects": [
+						{
+							"id": "saida_s",
+							"kind": "labdoor",
+							"tile": [
+								10,
+								9
+							],
+							"name": "Porta oculta",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c05_posto",
+										"spawn": "secreto"
+									}
+								}
+							]
+						},
+						{
+							"id": "arq1",
+							"kind": "cabinet",
+							"tile": [
+								6,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Arquivo: fugitivos",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"doc": "s2_fugitivos"
+								}
+							]
+						},
+						{
+							"id": "arq2",
+							"kind": "cabinet",
+							"tile": [
+								13,
+								2
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Arquivo: L-12",
+							"prompt": "Abrir",
+							"important": true,
+							"effects": [
+								{
+									"doc": "s2_registro_elias"
+								},
+								{
+									"text": "Meu nome. Meu número. 'Ativo, fora do perímetro.' Eles sabiam onde eu estava antes de mim."
+								},
+								{
+									"if": {
+										"not_flags": [
+											"s2c05_concluido"
+										]
+									},
+									"then": [
+										{
+											"flag": "s2c05_concluido"
+										},
+										{
+											"chapter": 206
+										}
+									]
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								10,
+								5
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#ff8060",
+							"flicker": true
+						}
+					],
+					"recovery": [
+						[
+							10,
+							7
+						]
+					],
+					"clutter": 0.05
+				}
+			}
+		},
+		"206": {
+			"title": "O Homem na Janela",
+			"subtitle": "Ele só aparece quando ninguém olha.",
+			"start_room": "s2c06_vila",
+			"start_spawn": "oeste",
+			"objective": "Investigar as janelas, abrir o portão e decidir se segue a figura.",
+			"intro_lines": [
+				"Uma vila pequena e vazia.",
+				"Em cada janela, a sensação de ser observado."
+			],
+			"end_lines": [
+				"A figura já não está lá.",
+				"Só o bilhete continua, como prova de que ela existiu."
+			],
+			"rooms": {
+				"s2c06_vila": {
+					"name": "Vila Abandonada",
+					"size": [
+						40,
+						20
+					],
+					"theme": "exterior",
+					"ambient": 0.3,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"oeste": [
+							3,
+							10
+						],
+						"sul": [
+							20,
+							17
+						]
+					},
+					"objects": [
+						{
+							"id": "janela1",
+							"kind": "window",
+							"tile": [
+								7,
+								7
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Janela da padaria",
+							"prompt": "Olhar",
+							"effects": [
+								{
+									"text": "Pão duro sobre o balcão. Marcas de mão no peitoril, do lado de dentro."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "janela2",
+							"kind": "window",
+							"tile": [
+								19,
+								7
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Janela da escola",
+							"prompt": "Olhar",
+							"effects": [
+								{
+									"text": "Carteiras empilhadas. Um desenho de giz num quadro: uma figura alta, sem rosto."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "janela3",
+							"kind": "window",
+							"tile": [
+								31,
+								7
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Janela da igreja",
+							"prompt": "Olhar",
+							"effects": [
+								{
+									"text": "Bancos virados. Em cima do altar, algo parece uma mão aberta."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "figura1",
+							"kind": "npc",
+							"tile": [
+								7,
+								8
+							],
+							"style": "figura",
+							"ghost": true,
+							"name": "Figura na janela",
+							"prompt": "Chamar",
+							"visible_if": {
+								"flags": [
+									"fig1"
+								]
+							},
+							"effects": [
+								{
+									"text": "Ela não responde. Não parece respirar."
+								}
+							]
+						},
+						{
+							"id": "figura2",
+							"kind": "npc",
+							"tile": [
+								19,
+								8
+							],
+							"style": "figura",
+							"ghost": true,
+							"name": "Figura na janela",
+							"prompt": "Chamar",
+							"visible_if": {
+								"flags": [
+									"fig2"
+								]
+							},
+							"effects": [
+								{
+									"text": "Ela não responde. Não parece respirar."
+								}
+							]
+						},
+						{
+							"id": "figura3",
+							"kind": "npc",
+							"tile": [
+								31,
+								8
+							],
+							"style": "figura",
+							"ghost": true,
+							"name": "Figura na janela",
+							"prompt": "Chamar",
+							"visible_if": {
+								"flags": [
+									"fig3"
+								]
+							},
+							"effects": [
+								{
+									"text": "Ela não responde. Não parece respirar."
+								}
+							]
+						},
+						{
+							"id": "diario",
+							"kind": "note",
+							"tile": [
+								12,
+								12
+							],
+							"name": "Diário do padeiro",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_diario_vila"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "portao",
+							"kind": "labdoor",
+							"tile": [
+								39,
+								10
+							],
+							"name": "Portão da vila",
+							"prompt": "Abrir",
+							"important": true,
+							"once": false,
+							"effects": [
+								{
+									"puzzle": "p_s2c06_ordem",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"sfx": "door_open"
+										},
+										{
+											"text": "O portão cede. Na estrada além dele, a figura espera."
+										}
+									]
+								},
+								{
+									"if": {
+										"flags": [
+											"solved_p_s2c06_ordem"
+										],
+										"not_flags": [
+											"s2c06_seguiu",
+											"s2c06_segura"
+										]
+									},
+									"then": [
+										{
+											"choice": "s2_figura"
+										}
+									]
+								},
+								{
+									"if": {
+										"any_flags": [
+											"s2c06_seguiu",
+											"s2c06_segura"
+										]
+									},
+									"then": [
+										{
+											"chapter": 207
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "moita",
+							"kind": "bush",
+							"tile": [
+								24,
+								14
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								11,
+								15
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								30,
+								15
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							4,
+							3,
+							8,
+							4
+						],
+						[
+							16,
+							3,
+							8,
+							4
+						],
+						[
+							28,
+							3,
+							8,
+							4
+						],
+						[
+							4,
+							14,
+							6,
+							3
+						],
+						[
+							30,
+							14,
+							6,
+							3
+						]
+					],
+					"triggers": [
+						{
+							"id": "far1",
+							"rect": [
+								3,
+								8,
+								6,
+								6
+							],
+							"once": false,
+							"conditions": {
+								"not_flags": [
+									"fig1",
+									"figdone1"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig1"
+								},
+								{
+									"sfx": "whisper",
+									"db": -6,
+									"sub": "[Algo se mexe atrás do vidro]"
+								}
+							]
+						},
+						{
+							"id": "near1",
+							"rect": [
+								6,
+								8,
+								4,
+								2
+							],
+							"once": false,
+							"conditions": {
+								"flags": [
+									"fig1"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig1",
+									"value": false
+								},
+								{
+									"flag": "figdone1"
+								},
+								{
+									"text": "Quando chego perto, não há ninguém. Só a marca de uma mão no peitoril."
+								}
+							]
+						},
+						{
+							"id": "far2",
+							"rect": [
+								14,
+								8,
+								6,
+								6
+							],
+							"once": false,
+							"conditions": {
+								"not_flags": [
+									"fig2",
+									"figdone2"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig2"
+								},
+								{
+									"sfx": "whisper",
+									"db": -6,
+									"sub": "[Algo se mexe atrás do vidro]"
+								}
+							]
+						},
+						{
+							"id": "near2",
+							"rect": [
+								18,
+								8,
+								4,
+								2
+							],
+							"once": false,
+							"conditions": {
+								"flags": [
+									"fig2"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig2",
+									"value": false
+								},
+								{
+									"flag": "figdone2"
+								},
+								{
+									"text": "Quando chego perto, não há ninguém. Só a marca de uma mão no peitoril."
+								}
+							]
+						},
+						{
+							"id": "far3",
+							"rect": [
+								26,
+								8,
+								6,
+								6
+							],
+							"once": false,
+							"conditions": {
+								"not_flags": [
+									"fig3",
+									"figdone3"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig3"
+								},
+								{
+									"sfx": "whisper",
+									"db": -6,
+									"sub": "[Algo se mexe atrás do vidro]"
+								}
+							]
+						},
+						{
+							"id": "near3",
+							"rect": [
+								30,
+								8,
+								4,
+								2
+							],
+							"once": false,
+							"conditions": {
+								"flags": [
+									"fig3"
+								]
+							},
+							"effects": [
+								{
+									"flag": "fig3",
+									"value": false
+								},
+								{
+									"flag": "figdone3"
+								},
+								{
+									"text": "Quando chego perto, não há ninguém. Só a marca de uma mão no peitoril."
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								5,
+								9
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								18,
+								9
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								31,
+								9
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#ffd080",
+							"flicker": true
+						}
+					],
+					"enemies": [
+						{
+							"id": "rastreador",
+							"type": "caretaker",
+							"tile": [
+								28,
+								17
+							],
+							"style": "rastreador",
+							"start_chase": true,
+							"active_if": {
+								"flags": [
+									"s2c06_seguiu"
+								]
+							}
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						],
+						[
+							20,
+							17
+						]
+					],
+					"clutter": 0.06
+				}
+			}
+		},
+		"207": {
+			"title": "Vestígios de Clara",
+			"subtitle": "Alguém ainda a procura.",
+			"start_room": "s2c07_cabana",
+			"start_spawn": "porta",
+			"objective": "Reconstituir a ordem das fotografias e descobrir quem procurava Clara.",
+			"intro_lines": [
+				"Uma cabana de madeira, cheia de coisas de criança.",
+				"Em todas elas, o mesmo nome."
+			],
+			"end_lines": [
+				"O carimbo é o do Projeto Lázaro.",
+				"A história de Clara não terminou com o orfanato."
+			],
+			"rooms": {
+				"s2c07_cabana": {
+					"name": "Cabana",
+					"size": [
+						28,
+						14
+					],
+					"theme": "quarto",
+					"ambient": 0.22,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"porta": [
+							3,
+							8
+						],
+						"sotao": [
+							24,
+							3
+						]
+					},
+					"objects": [
+						{
+							"id": "mural",
+							"kind": "poster",
+							"tile": [
+								12,
+								1
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Mural de fotos",
+							"prompt": "Arrumar",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s2c07_fotos",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": [
+												"As fotos se encaixam. Atrás do mural, uma gaveta escondida com uma carta timbrada."
+											]
+										},
+										{
+											"doc": "s2_carta_fundacao"
+										},
+										{
+											"objective": "Sair da cabana."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "foto1",
+							"kind": "photo",
+							"tile": [
+								6,
+								3
+							],
+							"name": "Foto no chão",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Uma menina de vestido claro, rindo. No verso, escrito: 'jardim'."
+								}
+							],
+							"px": [
+								8,
+								8
+							]
+						},
+						{
+							"id": "foto2",
+							"kind": "photo",
+							"tile": [
+								20,
+								9
+							],
+							"name": "Foto na estante",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "A mesma menina, uma mulher ao lado. No verso: 'cozinha'."
+								}
+							],
+							"px": [
+								8,
+								8
+							]
+						},
+						{
+							"id": "foto3",
+							"kind": "photo",
+							"tile": [
+								4,
+								11
+							],
+							"name": "Foto na cama",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "A menina de uniforme cinza. No verso: 'uniforme'."
+								}
+							],
+							"px": [
+								8,
+								8
+							]
+						},
+						{
+							"id": "foto4",
+							"kind": "photo",
+							"tile": [
+								14,
+								6
+							],
+							"name": "Foto no criado",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "A menina numa cadeira com tiras. No verso: 'cadeira'. Não quero lembrar disto."
+								}
+							],
+							"px": [
+								8,
+								8
+							]
+						},
+						{
+							"id": "cama",
+							"kind": "bed",
+							"tile": [
+								3,
+								3
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Cama de criança",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "estante",
+							"kind": "shelf",
+							"tile": [
+								22,
+								8
+							],
+							"size": [
+								2,
+								2
+							],
+							"name": "Estante",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Livros infantis, todos com o mesmo nome escrito a lápis na capa: Clara."
+								}
+							]
+						},
+						{
+							"id": "escada",
+							"kind": "stairs",
+							"tile": [
+								24,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"px": [
+								32,
+								16
+							],
+							"name": "Escada para o sótão",
+							"prompt": "Subir",
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"solved_p_s2c07_fotos"
+								]
+							},
+							"locked_text": "A escada está recolhida. Há uma alavanca atrás do mural.",
+							"effects": [
+								{
+									"goto": {
+										"room": "s2c07_sotao",
+										"spawn": "escada"
+									}
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "door",
+							"tile": [
+								26,
+								13
+							],
+							"name": "Porta dos fundos",
+							"prompt": "Abrir",
+							"requires": {
+								"flags": [
+									"doc_s2_carta_fundacao"
+								]
+							},
+							"locked_text": "Ainda não encontrei o que vim procurar aqui.",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"chapter": 208
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								22,
+								11
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								8,
+								12
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							6,
+							2,
+							6
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#ffd9a0",
+							"flicker": true
+						},
+						{
+							"tile": [
+								20,
+								6
+							],
+							"radius": 90,
+							"energy": 0.5,
+							"color": "#a0b0d0"
+						}
+					],
+					"recovery": [
+						[
+							3,
+							8
+						]
+					],
+					"clutter": 0.05
+				},
+				"s2c07_sotao": {
+					"name": "Sótão",
+					"size": [
+						16,
+						10
+					],
+					"theme": "quarto",
+					"ambient": 0.14,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"escada": [
+							3,
+							3
+						]
+					},
+					"objects": [
+						{
+							"id": "descer",
+							"kind": "stairs",
+							"tile": [
+								2,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"px": [
+								32,
+								16
+							],
+							"name": "Escada",
+							"prompt": "Descer",
+							"solid": false,
+							"flat": true,
+							"effects": [
+								{
+									"goto": {
+										"room": "s2c07_cabana",
+										"spawn": "sotao"
+									}
+								}
+							]
+						},
+						{
+							"id": "carta",
+							"kind": "note",
+							"tile": [
+								8,
+								5
+							],
+							"name": "Carta amarrada com fita",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_carta_procurando"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "gravador",
+							"kind": "musicbox",
+							"tile": [
+								12,
+								3
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Gravador de fita",
+							"prompt": "Ouvir",
+							"important": true,
+							"effects": [
+								{
+									"doc": "s2_gravacao_clara"
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								8,
+								5
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#ffd9a0"
+						}
+					],
+					"recovery": [
+						[
+							3,
+							3
+						]
+					],
+					"clutter": 0.04
+				}
+			}
+		},
+		"208": {
+			"title": "A Casa Sem Moradores",
+			"subtitle": "A mesa estava posta para quatro.",
+			"start_room": "s2c08_casa",
+			"start_spawn": "entrada",
+			"objective": "Reunir as pistas dos cômodos, abrir o cofrinho e achar a passagem do porão.",
+			"intro_lines": [
+				"Uma casa de cerca branca.",
+				"A mesa está posta, a luz está acesa. Não há ninguém."
+			],
+			"end_lines": [
+				"O símbolo da Fundação está também aqui.",
+				"A casa nunca foi só uma casa."
+			],
+			"rooms": {
+				"s2c08_casa": {
+					"name": "Casa de Cerca Branca",
+					"size": [
+						40,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.2,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							11
+						],
+						"porao": [
+							30,
+							18
+						]
+					},
+					"objects": [
+						{
+							"id": "calendario",
+							"kind": "poster",
+							"tile": [
+								5,
+								1
+							],
+							"name": "Calendário da cozinha",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Um dia circulado a caneta vermelha: o 7. Ao lado, uma anotação: 'gato fugiu'."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "receita",
+							"kind": "note",
+							"tile": [
+								8,
+								8
+							],
+							"name": "Bilhete na geladeira",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_receita"
+								}
+							],
+							"important": true,
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "fogao",
+							"kind": "stove",
+							"tile": [
+								10,
+								2
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Fogão",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Uma panela com algo que já foi sopa. Quatro pratos na mesa, ninguém para comer."
+								}
+							]
+						},
+						{
+							"id": "relogio",
+							"kind": "mirror",
+							"tile": [
+								18,
+								1
+							],
+							"name": "Relógio de parede",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Parado às quatro horas. O vidro está rachado por dentro."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "recortes",
+							"kind": "note",
+							"tile": [
+								22,
+								8
+							],
+							"name": "Recortes na cama",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_desaparecidos"
+								}
+							],
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "cama_a",
+							"kind": "bed",
+							"tile": [
+								15,
+								3
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Cama de casal",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "cama_b",
+							"kind": "bed",
+							"tile": [
+								36,
+								3
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Cama de criança",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "cofrinho",
+							"kind": "musicbox",
+							"tile": [
+								32,
+								8
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Cofrinho da Bia",
+							"prompt": "Abrir",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s2c08_cofrinho",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O cofrinho abre. Dentro, uma chavinha com fita: 'porão'."
+										},
+										{
+											"give": "chave_porao"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "placa_vaga",
+							"kind": "poster",
+							"tile": [
+								26,
+								12
+							],
+							"name": "Vaga da garagem",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Número pintado no chão: 2. A outra vaga está tomada por manchas escuras."
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "carro",
+							"kind": "car",
+							"tile": [
+								22,
+								15
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "white",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro da família",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Cheio de poeira. No banco de trás, uma mochila escolar pequena, ainda com a lancheira."
+								}
+							]
+						},
+						{
+							"id": "armario1",
+							"kind": "wardrobe",
+							"tile": [
+								4,
+								12
+							],
+							"size": [
+								2,
+								2
+							],
+							"name": "Guarda-roupa",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "armario2",
+							"kind": "wardrobe",
+							"tile": [
+								33,
+								13
+							],
+							"size": [
+								2,
+								2
+							],
+							"name": "Armário de ferramentas",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "porta_porao",
+							"kind": "labdoor",
+							"tile": [
+								30,
+								19
+							],
+							"name": "Porta do porão",
+							"prompt": "Abrir",
+							"requires": {
+								"items": [
+									"chave_porao"
+								]
+							},
+							"locked_text": "Trancada. A fechadura é pequena, de latão.",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c08_porao",
+										"spawn": "escada"
+									}
+								}
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								9,
+								17
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								36,
+								17
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							13,
+							2,
+							1,
+							6
+						],
+						[
+							26,
+							2,
+							1,
+							6
+						],
+						[
+							1,
+							10,
+							11,
+							1
+						],
+						[
+							16,
+							10,
+							22,
+							1
+						],
+						[
+							13,
+							12,
+							1,
+							7
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								7,
+								5
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#ffd9a0",
+							"flicker": true
+						},
+						{
+							"tile": [
+								20,
+								5
+							],
+							"radius": 80,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								33,
+								5
+							],
+							"radius": 80,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								24,
+								15
+							],
+							"radius": 90,
+							"energy": 0.4,
+							"color": "#ff9060",
+							"flicker": true
+						}
+					],
+					"enemies": [
+						{
+							"id": "presenca",
+							"type": "caretaker",
+							"tile": [
+								18,
+								13
+							],
+							"patrol": [
+								[
+									5,
+									14
+								],
+								[
+									20,
+									6
+								],
+								[
+									32,
+									6
+								],
+								[
+									20,
+									17
+								],
+								[
+									8,
+									17
+								]
+							],
+							"style": "rastreador",
+							"vision": 0.9
+						}
+					],
+					"recovery": [
+						[
+							3,
+							11
+						],
+						[
+							37,
+							11
+						]
+					],
+					"clutter": 0.06
+				},
+				"s2c08_porao": {
+					"name": "Porão",
+					"size": [
+						18,
+						12
+					],
+					"theme": "concreto",
+					"ambient": 0.14,
+					"ambient_sound": "amb_organic",
+					"spawns": {
+						"escada": [
+							3,
+							3
+						]
+					},
+					"objects": [
+						{
+							"id": "sobe",
+							"kind": "stairs",
+							"tile": [
+								2,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"px": [
+								32,
+								16
+							],
+							"name": "Escada",
+							"prompt": "Subir",
+							"solid": false,
+							"flat": true,
+							"effects": [
+								{
+									"goto": {
+										"room": "s2c08_casa",
+										"spawn": "porao"
+									}
+								}
+							]
+						},
+						{
+							"id": "camas",
+							"kind": "bed",
+							"tile": [
+								6,
+								5
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Camas de campanha",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Quatro camas de campanha, quatro cobertores dobrados. Marcas no chão de quem foi arrastado para cima."
+								}
+							]
+						},
+						{
+							"id": "passagem",
+							"kind": "hatch",
+							"tile": [
+								14,
+								8
+							],
+							"size": [
+								2,
+								2
+							],
+							"px": [
+								32,
+								32
+							],
+							"name": "Passagem metálica",
+							"prompt": "Descer",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"effects": [
+								{
+									"text": [
+										"Atrás da última cama há uma tampa de ferro com o símbolo da Fundação.",
+										"Um túnel de serviço leva a um ponto de comunicação."
+									]
+								},
+								{
+									"chapter": 209
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								9,
+								6
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#ffb060",
+							"flicker": true
+						}
+					],
+					"recovery": [
+						[
+							3,
+							3
+						]
+					],
+					"clutter": 0.05
+				}
+			}
+		},
+		"209": {
+			"title": "O Sinal de Emergência",
+			"subtitle": "Pedir ajuda também atrai quem escuta.",
+			"start_room": "s2c09_estacao",
+			"start_spawn": "tunel",
+			"objective": "Reunir antena, válvula e bateria, instalar o transmissor e pedir ajuda.",
+			"intro_lines": [
+				"Um transmissor desmontado e três encaixes vazios.",
+				"Cada peça instalada faz barulho. E há quem escute."
+			],
+			"end_lines": [
+				"A resposta veio de uma cidade.",
+				"Alguém ainda está lá."
+			],
+			"rooms": {
+				"s2c09_estacao": {
+					"name": "Estação de Comunicação E-9",
+					"size": [
+						38,
+						18
+					],
+					"theme": "concreto",
+					"ambient": 0.16,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"tunel": [
+							3,
+							9
+						],
+						"deposito": [
+							34,
+							14
+						]
+					},
+					"objects": [
+						{
+							"id": "antena_item",
+							"kind": "antenna",
+							"tile": [
+								6,
+								3
+							],
+							"px": [
+								16,
+								24
+							],
+							"name": "Antena dobrável",
+							"prompt": "Pegar",
+							"important": true,
+							"solid": false,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "antena"
+								}
+							]
+						},
+						{
+							"id": "slot_antena",
+							"kind": "console",
+							"tile": [
+								14,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Encaixe da antena",
+							"prompt": "Instalar",
+							"important": true,
+							"requires": {
+								"items": [
+									"antena"
+								]
+							},
+							"locked_text": "Falta uma peça para este encaixe.",
+							"once": true,
+							"effects": [
+								{
+									"take": "antena"
+								},
+								{
+									"sfx": "pickup"
+								},
+								{
+									"flag": "s2c09_inst_antena"
+								},
+								{
+									"flag": "s2c09_onda1"
+								},
+								{
+									"sfx": "alarm",
+									"db": -4,
+									"sub": "[Algo se aproxima da estação]"
+								},
+								{
+									"text": "Encaixe feito. Lá fora, algo ouviu o equipamento."
+								}
+							]
+						},
+						{
+							"id": "slot_valvula",
+							"kind": "console",
+							"tile": [
+								17,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Encaixe da válvula",
+							"prompt": "Instalar",
+							"important": true,
+							"requires": {
+								"items": [
+									"valvula"
+								]
+							},
+							"locked_text": "Falta uma peça para este encaixe.",
+							"once": true,
+							"effects": [
+								{
+									"take": "valvula"
+								},
+								{
+									"sfx": "pickup"
+								},
+								{
+									"flag": "s2c09_inst_valvula"
+								},
+								{
+									"flag": "s2c09_onda2"
+								},
+								{
+									"sfx": "alarm",
+									"db": -4,
+									"sub": "[Algo se aproxima da estação]"
+								},
+								{
+									"text": "Encaixe feito. Lá fora, algo ouviu o equipamento."
+								}
+							]
+						},
+						{
+							"id": "slot_bateria",
+							"kind": "console",
+							"tile": [
+								20,
+								2
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Encaixe da bateria",
+							"prompt": "Instalar",
+							"important": true,
+							"requires": {
+								"items": [
+									"bateria_rad"
+								]
+							},
+							"locked_text": "Falta uma peça para este encaixe.",
+							"once": true,
+							"effects": [
+								{
+									"take": "bateria_rad"
+								},
+								{
+									"sfx": "pickup"
+								},
+								{
+									"flag": "s2c09_inst_bateria"
+								},
+								{
+									"flag": "s2c09_onda3"
+								},
+								{
+									"sfx": "alarm",
+									"db": -4,
+									"sub": "[Algo se aproxima da estação]"
+								},
+								{
+									"text": "Encaixe feito. Lá fora, algo ouviu o equipamento."
+								}
+							]
+						},
+						{
+							"id": "transmissor",
+							"kind": "radio",
+							"tile": [
+								17,
+								4
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Transmissor de emergência",
+							"prompt": "Transmitir",
+							"important": true,
+							"once": false,
+							"requires": {
+								"flags": [
+									"s2c09_inst_antena",
+									"s2c09_inst_valvula",
+									"s2c09_inst_bateria"
+								]
+							},
+							"locked_text": "Faltam componentes: antena, válvula e bateria.",
+							"effects": [
+								{
+									"choice": "s2_transmitir"
+								},
+								{
+									"if": {
+										"any_flags": [
+											"s2c09_msg_simples",
+											"s2c09_msg_elias",
+											"s2c09_msg_diario",
+											"s2c09_msg_boletim"
+										],
+										"not_flags": [
+											"s2c09_transmitiu"
+										]
+									},
+									"then": [
+										{
+											"flag": "s2c09_transmitiu"
+										},
+										{
+											"doc": "s2_coordenadas"
+										},
+										{
+											"objective": "Seguir para a região urbana, a leste."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								37,
+								9
+							],
+							"name": "Saída leste",
+							"prompt": "Abrir",
+							"requires": {
+								"flags": [
+									"s2c09_transmitiu"
+								]
+							},
+							"locked_text": "Preciso enviar o pedido de ajuda antes de partir.",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"chapter": 210
+								}
+							]
+						},
+						{
+							"id": "porta_dep",
+							"kind": "labdoor",
+							"tile": [
+								35,
+								15
+							],
+							"name": "Depósito",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"noise": {
+										"radius": 120
+									}
+								},
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c09_deposito",
+										"spawn": "porta"
+									}
+								}
+							]
+						},
+						{
+							"id": "arm1",
+							"kind": "locker",
+							"tile": [
+								28,
+								3
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "arm2",
+							"kind": "locker",
+							"tile": [
+								5,
+								14
+							],
+							"size": [
+								1,
+								2
+							],
+							"name": "Armário",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								30,
+								11
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								10,
+								15
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							9,
+							6,
+							2,
+							8
+						],
+						[
+							22,
+							6,
+							2,
+							9
+						],
+						[
+							26,
+							11,
+							8,
+							1
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								16,
+								4
+							],
+							"radius": 90,
+							"energy": 0.6,
+							"color": "#80ffa0",
+							"flicker": true
+						},
+						{
+							"tile": [
+								6,
+								10
+							],
+							"radius": 90,
+							"energy": 0.4,
+							"color": "#ffd9a0"
+						},
+						{
+							"tile": [
+								30,
+								8
+							],
+							"radius": 90,
+							"energy": 0.4,
+							"color": "#ff8060"
+						}
+					],
+					"enemies": [
+						{
+							"id": "onda1",
+							"type": "caretaker",
+							"tile": [
+								31,
+								6
+							],
+							"style": "vigia",
+							"start_chase": true,
+							"chase_speed": 80,
+							"active_if": {
+								"flags": [
+									"s2c09_onda1"
+								]
+							}
+						},
+						{
+							"id": "onda2",
+							"type": "caretaker",
+							"tile": [
+								31,
+								9
+							],
+							"style": "rastreador",
+							"start_chase": true,
+							"chase_speed": 85,
+							"active_if": {
+								"flags": [
+									"s2c09_onda2"
+								]
+							}
+						},
+						{
+							"id": "onda3",
+							"type": "caretaker",
+							"tile": [
+								4,
+								15
+							],
+							"style": "figura",
+							"start_chase": true,
+							"chase_speed": 88,
+							"active_if": {
+								"flags": [
+									"s2c09_onda3"
+								]
+							}
+						}
+					],
+					"recovery": [
+						[
+							3,
+							9
+						],
+						[
+							34,
+							9
+						],
+						[
+							18,
+							10
+						]
+					],
+					"clutter": 0.05
+				},
+				"s2c09_deposito": {
+					"name": "Depósito",
+					"size": [
+						22,
+						12
+					],
+					"theme": "concreto",
+					"ambient": 0.14,
+					"ambient_sound": "amb_lab",
+					"spawns": {
+						"porta": [
+							3,
+							8
+						]
+					},
+					"objects": [
+						{
+							"id": "volta",
+							"kind": "labdoor",
+							"tile": [
+								2,
+								11
+							],
+							"name": "Estação",
+							"prompt": "Abrir",
+							"effects": [
+								{
+									"sfx": "door_open"
+								},
+								{
+									"goto": {
+										"room": "s2c09_estacao",
+										"spawn": "deposito"
+									}
+								}
+							]
+						},
+						{
+							"id": "valvula_item",
+							"kind": "box",
+							"tile": [
+								10,
+								3
+							],
+							"px": [
+								12,
+								12
+							],
+							"name": "Caixa de peças",
+							"prompt": "Revirar",
+							"important": true,
+							"effects": [
+								{
+									"text": "Entre cabos e fusíveis, uma válvula de rádio intacta."
+								},
+								{
+									"give": "valvula"
+								}
+							]
+						},
+						{
+							"id": "bateria_item",
+							"kind": "crate",
+							"tile": [
+								17,
+								7
+							],
+							"px": [
+								12,
+								12
+							],
+							"name": "Bateria pesada",
+							"prompt": "Pegar",
+							"important": true,
+							"effects": [
+								{
+									"give": "bateria_rad"
+								},
+								{
+									"text": "Pesa uma tonelada. Ainda tem carga."
+								}
+							]
+						},
+						{
+							"id": "prateleira",
+							"kind": "shelf",
+							"tile": [
+								6,
+								2
+							],
+							"size": [
+								2,
+								2
+							],
+							"name": "Prateleira",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Etiquetas: ANTENA — VÁLVULA — BATERIA. As duas últimas estão aqui; a antena ficou na estação."
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								11,
+								6
+							],
+							"radius": 80,
+							"energy": 0.5,
+							"color": "#e8f0ff",
+							"flicker": true
+						}
+					],
+					"recovery": [
+						[
+							3,
+							8
+						]
+					],
+					"clutter": 0.05
+				}
+			}
+		},
+		"210": {
+			"title": "Onde Tudo Começa Novamente",
+			"subtitle": "Do campo à cidade.",
+			"start_room": "s2c10_mirante",
+			"start_spawn": "estacao",
+			"objective": "Observar a cidade do mirante e entrar por seu portão.",
+			"intro_lines": [
+				"O vento muda de cheiro: concreto e fumaça de longe.",
+				"De cima da serra, uma cidade inteira parece dormir de olhos abertos."
+			],
+			"end_lines": [],
+			"rooms": {
+				"s2c10_mirante": {
+					"name": "Mirante da Serra",
+					"size": [
+						36,
+						16
+					],
+					"theme": "exterior",
+					"ambient": 0.32,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"estacao": [
+							3,
+							8
+						]
+					},
+					"objects": [
+						{
+							"id": "binoculos",
+							"kind": "radio",
+							"tile": [
+								28,
+								3
+							],
+							"px": [
+								16,
+								16
+							],
+							"name": "Binóculos do mirante",
+							"prompt": "Olhar",
+							"important": true,
+							"once": false,
+							"effects": [
+								{
+									"text": "As lentes mostram uma cidade ao longe. Poucas luzes acesas. Nenhuma pessoa."
+								},
+								{
+									"peek": {
+										"tile": [
+											34,
+											13
+										],
+										"seconds": 3.0,
+										"text": "No acesso à cidade, um portão aberto e uma sombra parada logo depois."
+									}
+								},
+								{
+									"flag": "s2c10_viu_cidade"
+								}
+							]
+						},
+						{
+							"id": "placa",
+							"kind": "poster",
+							"tile": [
+								12,
+								1
+							],
+							"name": "Placa de alerta",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_placa_alerta"
+								}
+							],
+							"important": true
+						},
+						{
+							"id": "mapa",
+							"kind": "note",
+							"tile": [
+								20,
+								12
+							],
+							"name": "Mapa rasgado",
+							"prompt": "Ler",
+							"effects": [
+								{
+									"doc": "s2_mapa_cidade"
+								}
+							],
+							"px": [
+								8,
+								8
+							],
+							"solid": false
+						},
+						{
+							"id": "portao",
+							"kind": "labdoor",
+							"tile": [
+								35,
+								9
+							],
+							"name": "Estrada para a cidade",
+							"prompt": "Seguir",
+							"requires": {
+								"flags": [
+									"s2c10_viu_cidade"
+								]
+							},
+							"locked_text": "Quero olhar a cidade pelos binóculos antes de descer.",
+							"effects": [
+								{
+									"goto": {
+										"room": "s2c10_entrada",
+										"spawn": "serra"
+									}
+								}
+							]
+						},
+						{
+							"id": "moita",
+							"kind": "bush",
+							"tile": [
+								18,
+								6
+							],
+							"size": [
+								2,
+								1
+							],
+							"name": "Moita",
+							"prompt": "Esconder-se",
+							"hide": true
+						},
+						{
+							"id": "arvore",
+							"kind": "tree",
+							"tile": [
+								8,
+								3
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true,
+							"px": [
+								32,
+								32
+							]
+						},
+						{
+							"id": "arvore2",
+							"kind": "tree",
+							"tile": [
+								30,
+								11
+							],
+							"size": [
+								2,
+								2
+							],
+							"solid": true,
+							"px": [
+								32,
+								32
+							]
+						},
+						{
+							"id": "kit1",
+							"kind": "medkit",
+							"tile": [
+								6,
+								13
+							],
+							"px": [
+								10,
+								8
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilha1",
+							"kind": "battery",
+							"tile": [
+								31,
+								13
+							],
+							"px": [
+								6,
+								8
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 40
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							14,
+							8,
+							2,
+							6
+						],
+						[
+							22,
+							3,
+							2,
+							5
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								30,
+								5
+							],
+							"radius": 100,
+							"energy": 0.4,
+							"color": "#a0b0d0"
+						},
+						{
+							"tile": [
+								5,
+								9
+							],
+							"radius": 90,
+							"energy": 0.4,
+							"color": "#ffd080"
+						}
+					],
+					"enemies": [
+						{
+							"id": "vigia",
+							"type": "caretaker",
+							"tile": [
+								20,
+								13
+							],
+							"patrol": [
+								[
+									17,
+									12
+								],
+								[
+									25,
+									12
+								],
+								[
+									25,
+									6
+								],
+								[
+									17,
+									4
+								]
+							],
+							"style": "rastreador"
+						}
+					],
+					"recovery": [
+						[
+							3,
+							8
+						]
+					],
+					"clutter": 0.05
+				},
+				"s2c10_entrada": {
+					"name": "Portão da Cidade",
+					"size": [
+						24,
+						12
+					],
+					"theme": "estrada",
+					"ambient": 0.28,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"serra": [
+							3,
+							6
+						]
+					},
+					"objects": [
+						{
+							"id": "placa_cidade",
+							"kind": "poster",
+							"tile": [
+								12,
+								1
+							],
+							"size": [
+								3,
+								1
+							],
+							"name": "Letreiro da cidade",
+							"prompt": "Ler",
+							"important": true,
+							"effects": [
+								{
+									"text": [
+										"BEM-VINDO — A CIDADE QUE NÃO DORME.",
+										"As luzes funcionam. As ruas estão vazias. Em algum lugar, uma sirene toca sem parar."
+									]
+								}
+							]
+						},
+						{
+							"id": "carro",
+							"kind": "car",
+							"tile": [
+								8,
+								6
+							],
+							"size": [
+								3,
+								2
+							],
+							"variant": "red",
+							"px": [
+								48,
+								32
+							],
+							"name": "Carro estacionado",
+							"prompt": "Examinar",
+							"effects": [
+								{
+									"text": "Ainda quente. Alguém acabou de sair dele."
+								}
+							]
+						},
+						{
+							"id": "entrada",
+							"kind": "labdoor",
+							"tile": [
+								22,
+								6
+							],
+							"name": "Entrada da cidade",
+							"prompt": "Entrar",
+							"important": true,
+							"effects": [
+								{
+									"text": [
+										"Elias atravessa o portão.",
+										"Atrás dele, o campo. À frente, as ruas — e algo que o espera."
+									]
+								},
+								{
+									"session_end": 2
+								}
+							]
+						}
+					],
+					"lights": [
+						{
+							"tile": [
+								13,
+								3
+							],
+							"radius": 100,
+							"energy": 0.6,
+							"color": "#ffd080",
+							"flicker": true
+						},
+						{
+							"tile": [
+								21,
+								6
+							],
+							"radius": 80,
+							"energy": 0.6,
+							"color": "#ff8060"
+						}
+					],
+					"recovery": [
+						[
+							3,
+							6
+						]
+					],
+					"clutter": 0.04
+				}
+			}
+		}
+	},
+	"docs": {
+		"s2_boletim": {
+			"title": "Boletim de incidente (danificado)",
+			"chapter": 201,
+			"body": "BOLETIM DE INCIDENTE — Nível B\n\nData: ██/12/1978 [ilegível]\n\nÀs 03h40 o reator do Nível B sofreu sobrecarga. A contenção do TNC falhou em ████ pontos. O laboratório foi evacuado, exceto os sujeitos nos setores B-2 e B-4.\n\nA viga de sustentação do corredor leste cedeu. Só uma carga sobre a placa de pressão do contrapeso volta a levantá-la.\n\n[o restante está queimado]"
+		},
+		"s2_cracha": {
+			"title": "Crachá chamuscado",
+			"chapter": 201,
+			"body": "FUNDAÇÃO AURORA — Nível B\n\nFuncionária: M. REIS — Cuidadora-chefe\nAcesso: TODOS OS SETORES\n\n(o crachá está rachado; alguém o carregou até aqui e o deixou cair)"
+		},
+		"s2_diario_fugitivo": {
+			"title": "Diário de um fugitivo",
+			"chapter": 202,
+			"body": "Dia 3. Saímos pelo túnel de serviço: eu, o Beto e mais dois. Ninguém olhou para trás.\n\nDia 4. Os homens de verde patrulham a estrada. Eles não gritam. Eles só olham e anotam.\n\nDia 5. Se alguém ler isto: sigam a trilha pelo norte, onde as árvores são mais altas. O posto de observação fica depois da torre de rádio. Evitem o sul: é mais curto, mas é onde eles andam."
+		},
+		"s2_manual_radio": {
+			"title": "Manual do operador de rádio",
+			"chapter": 203,
+			"body": "ESTAÇÃO DE COMUNICAÇÃO C-3\n\nO painel de liberação aceita um código de TRÊS dígitos, formado pelos primeiros dígitos citados nas três transmissões oficiais (FM 88,1 · 97,3 · 104,5), na ordem da frequência.\n\nTransmissões em outras frequências são ruído de fundo ou interferência. Não confie em vozes que pedem para você 'seguir a luz'."
+		},
+		"s2_isolamento": {
+			"title": "Ordem de isolamento da estrada",
+			"chapter": 204,
+			"body": "FUNDAÇÃO AURORA — Segurança\n\nA estrada municipal será bloqueada em ambos os sentidos 'por obras'. Nenhuma obra será realizada.\n\nVeículos abandonados devem permanecer onde estão. O isolamento deve parecer acidental.\n\n— Dep. de Continuidade"
+		},
+		"s2_diagrama": {
+			"title": "Diagrama elétrico do posto",
+			"chapter": 205,
+			"body": "POSTO DE OBSERVAÇÃO P-7 — Diagrama elétrico\n\nLinhas de alimentação (do painel, de 1 a 5):\n• Linhas 1, 3 e 4: alimentam o posto. Mantenha LIGADAS.\n• Linhas 2 e 5: em curto desde o incidente. Mantenha DESLIGADAS, ou o gerador desarma.\n\n(Nota a lápis: 'o gerador fica no fundo do corredor principal')"
+		},
+		"s2_escala": {
+			"title": "Escala de vigias",
+			"chapter": 205,
+			"body": "ESCALA DE VIGIAS — P-7\n\nTurno 1: Soares, Moreira.\nTurno 2: Ribeiro.\n\nRegras: os vigias fazem ronda pelo corredor principal. Qualquer porta aberta fora do horário deve ser investigada. Não use a força: 'anote e acompanhe'."
+		},
+		"s2_fugitivos": {
+			"title": "Registro de fugitivos",
+			"chapter": 205,
+			"body": "FUGITIVOS DO NÍVEL B — acompanhamento\n\nL-07 — localizada, recolhida.\nL-11 (Beto) — em fuga, sem contato.\nL-04 (Tomás) — não localizado.\n\nTodos os sujeitos fora do perímetro devem ser 'observados, não detidos', conforme o contrato de continuidade."
+		},
+		"s2_registro_elias": {
+			"title": "Registro L-12 — status",
+			"chapter": 205,
+			"body": "L-12 — 'ELIAS'\n\nStatus: ATIVO, FORA DO PERÍMETRO.\nÚltima posição: ruínas do Nível B (03h40, 1978?). Data do registro: [corrigida à mão, várias vezes].\n\nObservação: 'o sujeito foi visto pela última vez saindo da câmara de contenção sem ter entrado nela.'"
+		},
+		"s2_diario_vila": {
+			"title": "Diário do padeiro",
+			"chapter": 206,
+			"body": "Não é ninguém da vila. Ele só aparece à noite, parado, atrás do vidro. Primeiro na janela da padaria; no dia seguinte, na da escola; e só então na da igreja, sempre nessa ordem.\n\nQuando alguém se aproxima, ele já não está lá. Mas a poeira do peitoril continua marcada, como se ele tivesse encostado a mão."
+		},
+		"s2_nota_figura": {
+			"title": "Bilhete na mão da figura",
+			"chapter": 206,
+			"body": "(escrito a carvão, em letra de criança)\n\n'A casa onde a Clara dormia fica depois do rio. Procure a que tem a cerca branca.'"
+		},
+		"s2_carta_procurando": {
+			"title": "Carta de quem procura Clara",
+			"chapter": 207,
+			"body": "Ainda procuro a Clara. Guardei as fotografias na ordem em que ela mudou. A primeira, no jardim, quando ela ainda ria. Depois a da cozinha, com a mulher que a criou. Depois a do uniforme, no dia em que a levaram. E por último a da cadeira, a que eu nunca devia ter visto.\n\nSe a encontrar, diga que o pai nunca parou de esperar."
+		},
+		"s2_carta_fundacao": {
+			"title": "Carta da Fundação Aurora",
+			"chapter": 207,
+			"body": "FUNDAÇÃO AURORA — Departamento de Pesquisa\n\nPrezado Sr. V.: o 'processo de reconstituição' prosseguirá no Nível B. Qualquer contato com a paciente C. é desaconselhado.\n\n(carimbo oficial: PROJETO LÁZARO — CONFIDENCIAL)"
+		},
+		"s2_gravacao_clara": {
+			"title": "[Gravação] Uma menina canta",
+			"kind": "audio",
+			"chapter": 207,
+			"body": "[GRAVAÇÃO — fita doméstica]\n\nUma menina canta uma cantiga. Uma voz de homem pede: 'repete, Clara, o nome da casa'.\n\n'Santa... Aurora.'\n\n'Muito bem.' A fita termina com uma risada que se prolonga demais."
+		},
+		"s2_desaparecidos": {
+			"title": "Recortes de jornal",
+			"chapter": 208,
+			"body": "'FAMÍLIA DESAPARECE EM NOITE DE TEMPESTADE' — os três moradores da casa de cerca branca sumiram sem levar nada.\n\n'A polícia não encontrou sinais de arrombamento. A mesa estava posta para quatro.'\n\nUm quarto recorte, sem data: 'Quem mora no porão?'"
+		},
+		"s2_receita": {
+			"title": "Bilhete na geladeira",
+			"chapter": 208,
+			"body": "Lembrar: o código do cofrinho da Bia é o do dia em que o gato fugiu (circulado no calendário), a hora em que o relógio da sala quebrou e o número da vaga na garagem. Nessa ordem."
+		},
+		"s2_coordenadas": {
+			"title": "Coordenadas recebidas",
+			"chapter": 209,
+			"body": "RESPOSTA AO SINAL\n\nOrigem: RÁDIO COMUNITÁRIA — CIDADE\nCoordenadas: 'região urbana, bairro do rio, a doze quilômetros ao sul'.\n\n'Se vocês estão vivos, venham. Não há mais ninguém aqui... exceto os desaparecidos.'"
+		},
+		"s2_placa_alerta": {
+			"title": "Placa de alerta municipal",
+			"chapter": 210,
+			"body": "PREFEITURA — AVISO\n\nToque de recolher PERMANENTE a partir das 18h.\nNão atenda à porta de pessoas que você não viu entrar.\nEm caso de desaparecimento, NÃO procure. Comunique.\n\n(a tinta é recente, o aviso parece ter sido atualizado várias vezes)"
+		},
+		"s2_mapa_cidade": {
+			"title": "Mapa turístico rasgado",
+			"chapter": 210,
+			"body": "CIDADE — pontos de interesse: Hospital Municipal, Mercado Central, Estação Velha, Praça dos Ausentes (!), Biblioteca.\n\nA 'Praça dos Ausentes' foi circulada várias vezes, com um ponto de interrogação."
+		}
+	},
+	"items": {
+		"mochila_fugitivo": {
+			"name": "Mochila rasgada",
+			"icon": "box",
+			"desc": "Alguém a largou às pressas."
+		},
+		"pe_de_cabra": {
+			"name": "Pé de cabra",
+			"icon": "key",
+			"desc": "Ferro pesado. Serve para forçar grades e cadeados."
+		},
+		"chave_porao": {
+			"name": "Chave do porão",
+			"icon": "key",
+			"desc": "Pequena chave de latão presa a uma fita desbotada."
+		},
+		"antena": {
+			"name": "Antena dobrável",
+			"icon": "key",
+			"desc": "Haste metálica com conectores."
+		},
+		"valvula": {
+			"name": "Válvula de rádio",
+			"icon": "key",
+			"desc": "Válvula termiônica frágil."
+		},
+		"bateria_rad": {
+			"name": "Bateria do transmissor",
+			"icon": "battery",
+			"desc": "Célula pesada, ainda carregada."
+		}
+	},
+	"puzzles": {
+		"p_s2c03_painel": {
+			"type": "code",
+			"title": "Painel de liberação",
+			"digits": 3,
+			"solution": "482",
+			"prompt": "Três dígitos. As transmissões oficiais citam números. O manual do operador explica quais frequências valem e em que ordem.",
+			"clues": [
+				"doc:s2_manual_radio"
+			],
+			"info": [
+				"88,1",
+				"97,3",
+				"104,5"
+			],
+			"cross_room": true
+		},
+		"p_s2c05_energia": {
+			"type": "toggles",
+			"title": "Quadro de alimentação",
+			"labels": [
+				"Linha 1",
+				"Linha 2",
+				"Linha 3",
+				"Linha 4",
+				"Linha 5"
+			],
+			"solution": [
+				1,
+				0,
+				1,
+				1,
+				0
+			],
+			"prompt": "Cinco linhas de alimentação. Uma etiqueta quase apagada: 'conferir diagrama'.",
+			"clues": [
+				"doc:s2_diagrama"
+			],
+			"info": [
+				"1, 3 e 4",
+				"2 e 5"
+			],
+			"cross_room": true
+		},
+		"p_s2c06_ordem": {
+			"type": "order",
+			"title": "Portão da vila",
+			"prompt": "O portão trava com três janelas. Escolha as janelas na ordem em que a figura apareceu, conforme quem viveu aqui.",
+			"items": [
+				{
+					"id": "escola",
+					"label": "Janela da escola"
+				},
+				{
+					"id": "igreja",
+					"label": "Janela da igreja"
+				},
+				{
+					"id": "padaria",
+					"label": "Janela da padaria"
+				}
+			],
+			"solution": [
+				"padaria",
+				"escola",
+				"igreja"
+			],
+			"clues": [
+				"doc:s2_diario_vila"
+			],
+			"info": [
+				"padaria",
+				"escola",
+				"igreja"
+			],
+			"cross_room": true
+		},
+		"p_s2c07_fotos": {
+			"type": "order",
+			"title": "Mural de fotografias",
+			"prompt": "Quatro fotografias soltas. Coloque-as na ordem em que foram tiradas.",
+			"items": [
+				{
+					"id": "cadeira",
+					"label": "Foto: Clara numa cadeira com tiras"
+				},
+				{
+					"id": "cozinha",
+					"label": "Foto: Clara e uma mulher na cozinha"
+				},
+				{
+					"id": "jardim",
+					"label": "Foto: Clara rindo no jardim"
+				},
+				{
+					"id": "uniforme",
+					"label": "Foto: Clara de uniforme"
+				}
+			],
+			"solution": [
+				"jardim",
+				"cozinha",
+				"uniforme",
+				"cadeira"
+			],
+			"clues": [
+				"doc:s2_carta_procurando"
+			],
+			"info": [
+				"jardim",
+				"cozinha",
+				"uniforme",
+				"cadeira"
+			],
+			"cross_room": true
+		},
+		"p_s2c08_cofrinho": {
+			"type": "code",
+			"title": "Cofrinho da Bia",
+			"digits": 3,
+			"solution": "742",
+			"prompt": "Três dígitos. Um bilhete diz de onde vêm: o dia no calendário, a hora no relógio e o número da vaga na garagem, nessa ordem.",
+			"clues": [
+				"doc:s2_receita"
+			],
+			"info": [
+				"calendário",
+				"relógio",
+				"garagem"
+			],
+			"cross_room": true
+		}
+	},
+	"choices": {
+		"s2_radio_a": {
+			"repeatable": true,
+			"prompt": "O rádio chia. Qual frequência sintonizar?",
+			"options": [
+				{
+					"text": "Sintonizar 88,1 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": -2
+						},
+						{
+							"text": "'...quatro, repito, quatro unidades no setor norte...' (a transmissão se repete)"
+						},
+						{
+							"flag": "s2c03_ouviu_a"
+						}
+					]
+				},
+				{
+					"text": "Sintonizar 91,7 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": 0,
+							"sub": "[Voz distorcida]"
+						},
+						{
+							"text": "'...siga a luz... siga a luz... aqui, aqui...' Uma voz que não respira entre as palavras. O som sai alto demais."
+						},
+						{
+							"noise": {
+								"radius": 170,
+								"source": "radio"
+							}
+						}
+					]
+				},
+				{
+					"text": "Desligar",
+					"effects": []
+				}
+			]
+		},
+		"s2_radio_b": {
+			"repeatable": true,
+			"prompt": "O rádio chia. Qual frequência sintonizar?",
+			"options": [
+				{
+					"text": "Sintonizar 97,3 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": -2
+						},
+						{
+							"text": "'...oito, repito, oito horas até o fechamento do posto...' (a transmissão se repete)"
+						},
+						{
+							"flag": "s2c03_ouviu_b"
+						}
+					]
+				},
+				{
+					"text": "Sintonizar 91,7 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": 0,
+							"sub": "[Voz distorcida]"
+						},
+						{
+							"text": "'...siga a luz... siga a luz... aqui, aqui...' Uma voz que não respira entre as palavras. O som sai alto demais."
+						},
+						{
+							"noise": {
+								"radius": 170,
+								"source": "radio"
+							}
+						}
+					]
+				},
+				{
+					"text": "Desligar",
+					"effects": []
+				}
+			]
+		},
+		"s2_radio_c": {
+			"repeatable": true,
+			"prompt": "O rádio chia. Qual frequência sintonizar?",
+			"options": [
+				{
+					"text": "Sintonizar 104,5 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": -2
+						},
+						{
+							"text": "'...dois, repito, dois pontos de saída abertos...' (a transmissão se repete)"
+						},
+						{
+							"flag": "s2c03_ouviu_c"
+						}
+					]
+				},
+				{
+					"text": "Sintonizar 91,7 MHz",
+					"effects": [
+						{
+							"sfx": "whisper",
+							"db": 0,
+							"sub": "[Voz distorcida]"
+						},
+						{
+							"text": "'...siga a luz... siga a luz... aqui, aqui...' Uma voz que não respira entre as palavras. O som sai alto demais."
+						},
+						{
+							"noise": {
+								"radius": 170,
+								"source": "radio"
+							}
+						}
+					]
+				},
+				{
+					"text": "Desligar",
+					"effects": []
+				}
+			]
+		},
+		"s2_alarme_estrada": {
+			"prompt": "O porta-malas guarda um pé de cabra... e um alarme antigo ligado a ele.",
+			"options": [
+				{
+					"text": "Pegar o pé de cabra assim mesmo.",
+					"effects": [
+						{
+							"give": "pe_de_cabra"
+						},
+						{
+							"sfx": "alarm",
+							"db": 0,
+							"sub": "[Alarme de carro]"
+						},
+						{
+							"flag": "s2c04_alarme"
+						},
+						{
+							"text": "O alarme dispara! Algo desperta ao oeste."
+						}
+					]
+				}
+			]
+		},
+		"s2_figura": {
+			"prompt": "No fim da rua, a figura aparece de novo, parada, apontando para o sul.",
+			"options": [
+				{
+					"text": "Seguir a figura.",
+					"effects": [
+						{
+							"flag": "s2c06_seguiu"
+						},
+						{
+							"doc": "s2_nota_figura"
+						},
+						{
+							"text": "Ela some quando chego. No chão, um bilhete. Atrás de mim, passos pesados."
+						}
+					]
+				},
+				{
+					"text": "Escolher a rota segura.",
+					"effects": [
+						{
+							"flag": "s2c06_segura"
+						},
+						{
+							"text": "Prefiro não seguir quem se esconde dentro de janelas."
+						}
+					]
+				}
+			]
+		},
+		"s2_transmitir": {
+			"prompt": "O transmissor está pronto. Que mensagem enviar?",
+			"options": [
+				{
+					"text": "Pedir ajuda, sem detalhes.",
+					"effects": [
+						{
+							"flag": "s2c09_msg_simples"
+						}
+					]
+				},
+				{
+					"text": "Enviar o registro de Elias.",
+					"requires": {
+						"flags": [
+							"doc_s2_registro_elias"
+						]
+					},
+					"effects": [
+						{
+							"flag": "s2c09_msg_elias"
+						},
+						{
+							"text": "A resposta demora. Quando vem, a voz do outro lado chama Elias pelo nome."
+						}
+					]
+				},
+				{
+					"text": "Enviar o diário do fugitivo.",
+					"requires": {
+						"flags": [
+							"doc_s2_diario_fugitivo"
+						]
+					},
+					"effects": [
+						{
+							"flag": "s2c09_msg_diario"
+						},
+						{
+							"text": "A voz agradece e pede para que Elias avise os outros, 'se houver'."
+						}
+					]
+				},
+				{
+					"text": "Enviar o boletim do incidente.",
+					"requires": {
+						"flags": [
+							"doc_s2_boletim"
+						]
+					},
+					"effects": [
+						{
+							"flag": "s2c09_msg_boletim"
+						},
+						{
+							"text": "Silêncio. Depois: 'Nós também perdemos alguém no Nível B.'"
+						}
+					]
+				}
+			]
+		}
+	},
+	"cutscenes": {
+		"arc1_liberdade": {
+			"title": "A PARTE I TERMINA",
+			"scene": "title_5",
+			"sound": "chapter",
+			"lines": [
+				"Elias abre o túnel de fuga e sai correndo — mas o chão do Nível B treme antes de ele alcançar a luz.",
+				"O laboratório desaba atrás dele. Ele cai. Depois, só escuridão.",
+				"Mas o que ele decidiu continua pesando."
+			]
+		},
+		"arc1_silencio": {
+			"title": "A PARTE I TERMINA",
+			"scene": "fire",
+			"sound": "chapter",
+			"lines": [
+				"O reator ruge. Elias não tem tempo de sair.",
+				"O laboratório vira poeira e fogo. Ele cai. Depois, só escuridão.",
+				"Mas o que ele decidiu continua pesando."
+			]
+		},
+		"arc1_herdeiro": {
+			"title": "A PARTE I TERMINA",
+			"scene": "title_5",
+			"sound": "chapter",
+			"lines": [
+				"O sistema reconhece Elias. As vozes o chamam. E então o Nível B inteiro se rompe.",
+				"Ele cai. Depois, só escuridão.",
+				"Mas o que ele decidiu continua pesando."
+			]
+		},
+		"arc1_coisas_perdidas": {
+			"title": "A PARTE I TERMINA",
+			"scene": "title_5",
+			"sound": "chapter",
+			"lines": [
+				"Clara pega sua mão. As vozes dos mortos se acalmam — e a casa desaba mesmo assim.",
+				"Elias cai. Depois, só escuridão.",
+				"Mas o que ele decidiu continua pesando."
+			]
+		},
+		"session_end_2": {
+			"title": "FIM DA SESSÃO 2 — CINZAS DE UM PASSADO",
+			"subtitle": "A Sessão 3 (A Cidade que Não Dorme) ainda está em desenvolvimento.",
+			"scene": "title_2",
+			"sound": "chapter",
+			"lines": [
+				"Elias chegou à cidade.",
+				"O que ele encontrar lá ainda não foi escrito neste jogo."
+			]
+		}
+	},
+	"memories": {}
+}

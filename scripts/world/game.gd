@@ -149,9 +149,10 @@ func goto_chapter(n: int) -> void:
 		return
 	await SceneManager.fade_out(0.9)
 	AudioManager.set_ambient("")
-	if n > 1 and NarrativeManager.cutscenes_db.has("chapter_end_%d" % (n - 1)):
-		NarrativeManager.set_flag("chapter_%d_done" % (n - 1), true)
-		await memory.play_cutscene("chapter_end_%d" % (n - 1))
+	var prev := NarrativeManager.previous_chapter(n)
+	if prev > 0 and not NarrativeManager.get_cutscene("chapter_end_%d" % prev).is_empty():
+		NarrativeManager.set_flag("chapter_%d_done" % prev, true)
+		await memory.play_cutscene("chapter_end_%d" % prev)
 	GameManager.set_chapter(n)
 	NarrativeManager.set_flag("chapter_%d_started" % n, true)
 	await memory.play_cutscene("chapter_%d" % n)
@@ -160,7 +161,7 @@ func goto_chapter(n: int) -> void:
 	await SceneManager.fade_in(0.9)
 	if str(ch.get("objective", "")) != "":
 		hud.show_objective()
-	GameManager.toast.emit(LocalizationManager.tf("game.chapter", [n]) + " — " + str(ch.get("title", "")))
+	GameManager.toast.emit(NarrativeManager.chapter_label(n) + " — " + str(ch.get("title", "")))
 	if not GameManager.is_chased():
 		SaveManager.save_to("auto")   # progresso salvo na virada de capítulo
 
@@ -240,7 +241,7 @@ func clara_talk() -> void:
 
 func _is_interactive(o: Interactable) -> bool:
 	var s := o.spec
-	return s.has("effects") or s.has("door") or s.get("hide", false)
+	return s.has("effects") or s.has("door") or s.get("hide", false) or s.get("push", false)
 
 func _update_target() -> void:
 	target = null
@@ -265,6 +266,7 @@ func _physics_process(delta: float) -> void:
 	if room == null or player == null or changing_room or _capturing or runner.busy:
 		return
 	_update_target()
+	_check_fx_zones()
 	_check_triggers()
 	if _shake_t > 0.0 and camera != null:
 		_shake_t -= delta
@@ -310,6 +312,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("inventory") and not player.hiding:
 		get_viewport().set_input_as_handled()
 		_open_book(false)
+	elif event.is_action_pressed("ability_use") and not player.hiding:
+		get_viewport().set_input_as_handled()
+		var rr := EvolutionManager.use_selected()
+		if not rr["ok"] and rr["reason"] == "recarregando":
+			hud.show_toast("Recarregando (%.0f s)" % EvolutionManager.ready_in(EvolutionManager.selected))
+	elif event.is_action_pressed("ability_cycle"):
+		get_viewport().set_input_as_handled()
+		EvolutionManager.cycle()
 	elif event.is_action_pressed("heal") and not player.hiding:
 		get_viewport().set_input_as_handled()
 		var kit := player.best_kit()
@@ -375,6 +385,9 @@ func _on_captured(by: String) -> void:
 	GameManager.toast.emit(LocalizationManager.t("game.captured"))
 
 func run_ending(ending_id: String) -> void:
+	if GameManager.campaign_mode and NarrativeManager.chapters_db.has(201) and NarrativeManager.cutscenes_db.has("arc1_" + ending_id):
+		await _arc1_transition(ending_id)
+		return
 	GameManager.ended = ending_id
 	NarrativeManager.set_flag("ending_" + ending_id, true)
 	_record_ending(ending_id)
@@ -383,6 +396,98 @@ func run_ending(ending_id: String) -> void:
 	await memory.play_cutscene("ending_credits")
 	if not GameManager.test_mode:
 		SceneManager.goto_menu()
+
+## Campanha: a decisão do capítulo 5 vira a decisão da Parte I e leva ao capítulo 201 (os finais ficam na Sessão 11).
+func _arc1_transition(ending_id: String) -> void:
+	NarrativeManager.set_flag("arc1_" + ending_id, true)
+	NarrativeManager.set_flag("arc1_done", true)
+	await SceneManager.fade_out(0.8)
+	await memory.play_cutscene("arc1_" + ending_id)
+	await goto_chapter(201)
+
+## Fim de sessão: cartão, progresso salvo e retorno ao menu (a próxima sessão ainda não existe → mensagem honesta).
+func run_session_end(n: int) -> void:
+	NarrativeManager.set_flag("session_%d_done" % n, true)
+	GameManager.session_ended = n
+	await SceneManager.fade_out(0.8)
+	await memory.play_cutscene("session_end_%d" % n)
+	SaveManager.save_to("auto")
+	if not GameManager.test_mode:
+		SceneManager.goto_menu()
+
+# ---------- Objetos empurráveis, zonas de efeito e câmera ----------
+
+func push_object(o: Interactable) -> bool:
+	var to := o.center() - player.position
+	var d := Vector2i(1 if to.x > 0 else -1, 0) if absf(to.x) > absf(to.y) else Vector2i(0, 1 if to.y > 0 else -1)
+	var delta := Vector2(d.x * 16, d.y * 16)
+	var new_rect := Rect2(o.rect.position + delta, o.rect.size)
+	var old_cells := {}
+	var c0 := room.nav.cell_of(o.rect.position + Vector2(1, 1))
+	var c1 := room.nav.cell_of(o.rect.end - Vector2(1, 1))
+	for y in range(c0.y, c1.y + 1):
+		for x in range(c0.x, c1.x + 1):
+			old_cells[Vector2i(x, y)] = true
+	var n0 := room.nav.cell_of(new_rect.position + Vector2(1, 1))
+	var n1 := room.nav.cell_of(new_rect.end - Vector2(1, 1))
+	var ok := true
+	for y in range(n0.y, n1.y + 1):
+		for x in range(n0.x, n1.x + 1):
+			var c := Vector2i(x, y)
+			if room.nav.is_solid_cell(c) and not old_cells.has(c):
+				ok = false
+			if c.x < 1 or c.y < 2 or c.x > room.size_tiles.x - 2 or c.y > room.size_tiles.y - 2:
+				ok = false
+	for o2 in room.objects:
+		if o2 != o and o2.visible and (o2.spec.has("door") or o2.spec.get("hide", false)) and o2.rect.grow(2.0).intersects(new_rect.grow(-1.0)):
+			ok = false
+	if new_rect.grow(2.0).has_point(player.position):
+		ok = false
+	if not ok:
+		AudioManager.play_sfx("error", -8.0)
+		hud.show_toast("Não se move.")
+		return false
+	o.position += delta
+	o.rect.position += delta
+	var pushed: Dictionary = GameManager.world_state.get("pushed", {})
+	pushed[o.uid] = [int(o.rect.position.x / 16), int(o.rect.position.y / 16)]
+	GameManager.world_state["pushed"] = pushed
+	AudioManager.play_at("drag", o.center(), -4.0, "[Algo pesado é arrastado]")
+	GameManager.emit_noise(o.center(), 90.0, "object")
+	room.refresh_dynamic()
+	var pt: Dictionary = o.spec.get("push_target", {})
+	if not pt.is_empty():
+		var tt: Array = pt["tile"]
+		if int(o.rect.position.x / 16) == int(tt[0]) and int(o.rect.position.y / 16) == int(tt[1]):
+			NarrativeManager.set_flag(str(pt["flag"]), true)
+			hud.show_toast(str(pt.get("toast", "Algo encaixa no lugar.")))
+	return true
+
+## Câmera olha para outro ponto por alguns segundos (câmeras de vigilância, mirantes).
+func peek(tile: Array, seconds: float) -> void:
+	if GameManager.test_mode or camera == null:
+		return
+	var target := room.nav.center_of(Vector2i(int(tile[0]), int(tile[1])))
+	var rel := target - player.position
+	var tw := runner.create_tween()
+	tw.tween_property(camera, "position", rel, 0.7)
+	await tw.finished
+	await get_tree().create_timer(seconds, true).timeout
+	var tw2 := runner.create_tween()
+	tw2.tween_property(camera, "position", Vector2(0, -10), 0.7)
+	await tw2.finished
+
+func _check_fx_zones() -> void:
+	var smoke := false
+	for z in room.spec.get("zones_fx", []):
+		if str(z.get("kind", "")) != "smoke":
+			continue
+		if z.has("clears_if") and NarrativeManager.check(z["clears_if"]):
+			continue
+		var r: Array = z["rect"]
+		if Rect2(r[0] * 16, r[1] * 16, r[2] * 16, r[3] * 16).has_point(player.position):
+			smoke = true
+	player.in_smoke = smoke
 
 func _record_ending(ending_id: String) -> void:
 	var cfg := ConfigFile.new()

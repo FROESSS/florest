@@ -34,6 +34,8 @@ var patrol_speed: float = 42.0
 var investigate_speed: float = 62.0
 var chase_speed: float = 98.0
 var sprite: AnimatedSprite2D
+var cfg: Dictionary = {}
+var style: String = "caretaker"
 var icon: Label
 var glow: PointLight2D
 var _repath: float = 0.0
@@ -43,10 +45,13 @@ var _prev_hidden: bool = false
 var _wait: float = 0.0
 var _rng := RandomNumberGenerator.new()
 var _captured_sent: bool = false
+var stunned_t: float = 0.0
+var deaf_t: float = 0.0
 
-func setup(p_room: Room, p_player: Player, cfg: Dictionary) -> void:
+func setup(p_room: Room, p_player: Player, p_cfg: Dictionary) -> void:
 	room = p_room
 	player = p_player
+	cfg = p_cfg
 	_rng.randomize()
 	var t: Array = cfg.get("tile", [5, 5])
 	position = room.nav.center_of(Vector2i(t[0], t[1]))
@@ -58,7 +63,8 @@ func setup(p_room: Room, p_player: Player, cfg: Dictionary) -> void:
 	collision_mask = 1
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PixelArt.character_frames("caretaker")
+	style = str(cfg.get("style", "caretaker"))
+	sprite.sprite_frames = PixelArt.character_frames(style)
 	sprite.offset = Vector2(0, -15)
 	add_child(sprite)
 	sprite.play("idle_down")
@@ -125,7 +131,10 @@ func _enter(s: int) -> void:
 			lost_timer = 0.0
 			awareness = 1.0
 			GameManager.set_chasing("caretaker", true)
-			AudioManager.play_at("screech", position, -2.0, "[A Cuidadora grita]")
+			if style == "caretaker":
+				AudioManager.play_at("screech", position, -2.0, "[A Cuidadora grita]")
+			else:
+				AudioManager.play_at("alarm", position, -6.0, "[Alerta!]")
 			glow.color = Color("ff7070")
 			glow.energy = 0.5
 		S.ATTACK:
@@ -153,6 +162,12 @@ func state_name() -> String:
 func _physics_process(delta: float) -> void:
 	if not enabled or room == null or player == null:
 		return
+	deaf_t = maxf(0.0, deaf_t - delta)
+	if stunned_t > 0.0:
+		stunned_t -= delta
+		velocity = Vector2.ZERO
+		icon.text = "~"
+		return
 	timer += delta
 	_perceive(delta)
 	match state:
@@ -179,7 +194,7 @@ func eye_pos() -> Vector2:
 	return position + Vector2(0, -12)
 
 func vision_range() -> float:
-	return VISION_RANGE * (1.4 if GameManager.flashlight_on else 1.0)
+	return VISION_RANGE * float(cfg.get("vision", 1.0)) * (1.4 if GameManager.flashlight_on else 1.0)
 
 func can_see_player() -> bool:
 	if player.hiding or player.captured:
@@ -209,7 +224,7 @@ func _perceive(delta: float) -> void:
 		saw_hide = false
 	if state == S.ATTACK:
 		return
-	var seen := can_see_player()
+	var seen := can_see_player() and deaf_t <= 0.0
 	if seen:
 		var d2 := position.distance_to(player.position)
 		var closeness := 1.0 - clampf(d2 / vision_range(), 0.0, 1.0)
@@ -225,7 +240,7 @@ func _perceive(delta: float) -> void:
 		awareness = maxf(0.0, awareness - delta * 0.5)
 
 func _on_noise(pos: Vector2, radius: float, source: String) -> void:
-	if not enabled or room == null or state == S.CHASE or state == S.ATTACK:
+	if not enabled or room == null or state == S.CHASE or state == S.ATTACK or deaf_t > 0.0 or stunned_t > 0.0:
 		return
 	if source == "clara" or radius <= 0.0:
 		return
@@ -263,7 +278,7 @@ func _move_along(speed: float, delta: float) -> bool:
 	if facing.length() < 0.1:
 		facing = dirv
 	facing = facing.normalized()
-	velocity = dirv * speed
+	velocity = dirv * speed * GameManager.enemy_speed_mult
 	move_and_slide()
 	return false
 
@@ -377,6 +392,9 @@ func _ambient_sounds(delta: float) -> void:
 		return
 	match state:
 		S.PATROL, S.RETURN:
+			if style != "caretaker":
+				_sound_t = 6.0
+				return
 			AudioManager.play_at("hum", position, -4.0, "[Cantiga distorcida]")
 			_sound_t = _rng.randf_range(8.0, 12.0)
 		S.SEARCH, S.INVESTIGATE:
@@ -387,3 +405,25 @@ func _ambient_sounds(delta: float) -> void:
 			_sound_t = 1.2
 		_:
 			_sound_t = 2.0
+
+# ---------- Efeitos das evoluções ----------
+
+func stun(seconds: float) -> void:
+	stunned_t = maxf(stunned_t, seconds)
+
+func push(dir: Vector2, dist: float) -> void:
+	for f in [1.0, 0.7, 0.45, 0.25]:
+		var np: Vector2 = position + dir * dist * f
+		if room.nav.is_free_point(np) and room.nav.has_los(position, np):
+			position = np
+			return
+
+func disorient(seconds: float) -> void:
+	deaf_t = seconds
+	awareness = 0.0
+	if state == S.CHASE or state == S.SUSPICIOUS or state == S.INVESTIGATE or state == S.ATTACK:
+		last_known = position + Vector2(_rng.randf_range(-30, 30), _rng.randf_range(-30, 30))
+		if not room.nav.is_free_point(last_known):
+			last_known = position
+		_captured_sent = false
+		_enter(S.SEARCH)

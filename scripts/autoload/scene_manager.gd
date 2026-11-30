@@ -59,8 +59,8 @@ func goto_menu(first: bool = false) -> void:
 	AudioManager.stop_music()
 	await change_scene(MENU_SCENE, not first)
 
-func start_new_game() -> void:
-	GameManager.new_game()
+func start_new_game(campaign: bool = false) -> void:
+	GameManager.new_game(campaign)
 	await change_scene(GAME_SCENE)
 
 func continue_game(slot: String = "") -> bool:

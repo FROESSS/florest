@@ -54,6 +54,7 @@ var _repath: float = 0.0
 var _sound_t: float = 0.0
 var _captured_sent: bool = false
 var _hit_cd: float = 0.0
+var stunned_t: float = 0.0
 var block_body: StaticBody2D = null
 
 func setup(p_room: Room, p_player: Player, p_cfg: Dictionary) -> void:
@@ -193,6 +194,10 @@ func _enter(s: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not enabled or room == null or player == null:
+		return
+	if stunned_t > 0.0:
+		stunned_t -= delta
+		velocity = Vector2.ZERO
 		return
 	timer += delta
 	_hit_cd = maxf(0.0, _hit_cd - delta)
@@ -363,7 +368,7 @@ func _follow(spd: float, _delta: float) -> void:
 	if to.length() < 3.0:
 		path_i += 1
 		return
-	velocity = to.normalized() * spd
+	velocity = to.normalized() * spd * GameManager.enemy_speed_mult
 	sprite.flip_h = velocity.x < 0
 	move_and_slide()
 
@@ -464,3 +469,18 @@ func _on_noise(pos: Vector2, radius: float, source: String) -> void:
 	if block_body != null:
 		block_body.collision_layer = 0
 	_enter(S.LURED)
+
+# ---------- Efeitos das evoluções ----------
+
+func stun(seconds: float) -> void:
+	stunned_t = maxf(stunned_t, seconds)
+
+func push(dir: Vector2, dist: float) -> void:
+	for f in [1.0, 0.7, 0.45, 0.25]:
+		var np: Vector2 = position + dir * dist * f
+		if room.nav.is_free_point(np) and room.nav.has_los(position, np):
+			position = np
+			return
+
+func disorient(seconds: float) -> void:
+	stunned_t = maxf(stunned_t, seconds)

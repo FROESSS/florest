@@ -8,7 +8,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 - Idioma inicial: **pt-BR**. Single-player.
 - Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais.
 
-## Estado real do projeto (v1.1.0)
+## Estado real do projeto (v1.2.0)
 
 | Área | Estado |
 |---|---|
@@ -25,6 +25,10 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Remapeamento de teclas (2 por ação, conflito/troca, restaurar, persistência) | **Concluído** e testado |
 | História expandida (origem do Projeto, Clara, Marta, Morador, continuidade do orfanato): 23 documentos, 13 memórias | **Concluído** (ver `docs/NARRATIVE_BIBLE.md`) |
 | Transições de capítulo (fim + título + descrição + som + autosave) | **Concluído** |
+| **Campanha de 100 capítulos** — fichas técnicas dos 100 capítulos (`docs/campanha/`) e controle de progresso (`docs/PROGRESSO_CAMPANHA.md`) | Planejamento **concluído**; implementação: **Sessão 2 (10 capítulos, 16 salas) TESTADA** · Sessões 3–11 (90 capítulos) **PLANEJADAS, ainda não implementadas** |
+| Modo **Campanha completa** (a decisão do cap. 5 leva à Sessão 2) e modo **História original** (5 capítulos + 4 finais, inalterado) | **Concluído** e testado |
+| Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA): energia, recarga, efeitos colaterais, aba no diário | Motor **concluído e testado**; só podem ser desbloqueadas a partir da Sessão 3 (ainda não implementada) |
+| Novos sistemas: objetos empurráveis, zonas de fumaça, câmeras (peek), inimigos humanos, armadilhas de campanha | **Concluído** e testado |
 | Menu, pausa, inventário, diário, puzzles, acessibilidade | **Concluído** |
 | Arte procedural (personagens, tiles, props, overgrowth orgânico, sombras de lanterna) e áudio sintetizado | **Concluído (nível protótipo avançado)**; não é arte final de estúdio |
 | Pipeline GitHub Actions (Windows) + Release | **Configurado**; veja a seção "Build" e o histórico de Actions |
@@ -45,6 +49,7 @@ Teclas padrão (todas **remapeáveis** em Configurações → Controles):
 | Tab | inventário |
 | J | diário (documentos, memórias, objetivo) |
 | H | usar kit médico |
+| Q / R | usar / trocar evolução (quando houver) |
 | Esc | pausa / voltar |
 
 ## Abrir no editor
@@ -73,7 +78,7 @@ scripts/player/    Player          scripts/enemies/  Caretaker, Resident
 scripts/systems/   PixelArt, TileArt (arte procedural)
 scripts/ui/        HUD, diálogo, puzzles, livro (inventário/diário), memórias/cutscenes, pausa, menu, config
 data/              items, documents, dialogue (memórias/cutscenes/escolhas), puzzles, chapters (5 JSON)
-tests/             13 suítes automatizadas (2.600+ verificações) + roteiro de QA que completa o jogo
+tests/             15 suítes automatizadas (4.900+ verificações) + roteiro de QA que completa o jogo
 docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, TEST_PLAN
 tools/             capturas de tela (ShotRunner)
 .github/workflows/windows-portable.yml
@@ -89,3 +94,6 @@ O workflow `Windows Portable` roda em `windows-latest`: baixa o Godot 4.4.1 e os
 ## Licença
 
 Código: MIT (`LICENSE`). Conteúdo (texto, arte e áudio procedurais): criado originalmente para este projeto.
+
+## Campanha de 100 capítulos
+O menu inicial tem **História original** (os 5 capítulos e os 4 finais, como na v1.1) e **Campanha completa** (Sessão 1 → Sessão 2 …). Nesta versão a campanha jogável vai até o fim da **Sessão 2 — Cinzas de um Passado** (10 capítulos); o cartão final avisa que a Sessão 3 ainda está em desenvolvimento. Planejamento detalhado: `docs/campanha/` e `docs/PROGRESSO_CAMPANHA.md`.

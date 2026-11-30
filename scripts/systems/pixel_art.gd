@@ -77,6 +77,22 @@ const STYLES := {
 		"leg_h": 11, "torso_h": 11, "torso_w": 6, "arm_len": 14, "sleeve": 14, "hair_long": true, "skirt": 7,
 		"hunch": 2, "head_dx": 2, "strands": true, "glow_eyes": true, "arm_w": 2, "twitch": true,
 	},
+	"vigia": {
+		"skin": "c9a58b", "hair": "1c1c1c", "shirt": "3d4a3a", "pants": "2a3328", "shoes": "141414",
+		"leg_h": 9, "torso_h": 9, "torso_w": 8, "arm_len": 8, "sleeve": 8, "hair_long": false,
+	},
+	"rastreador": {
+		"skin": "b8957c", "hair": "4a4036", "shirt": "4a4036", "pants": "34302a", "shoes": "141414",
+		"leg_h": 9, "torso_h": 9, "torso_w": 8, "arm_len": 8, "sleeve": 8, "hair_long": true, "hunch": 1,
+	},
+	"figura": {
+		"skin": "bdb4a8", "hair": "0c0c10", "shirt": "1a1a22", "pants": "14141a", "shoes": "0a0a0e",
+		"leg_h": 10, "torso_h": 10, "torso_w": 7, "arm_len": 10, "sleeve": 10, "hair_long": false, "strands": true,
+	},
+	"sobrevivente": {
+		"skin": "d0a888", "hair": "6a4a2a", "shirt": "7a5a3a", "pants": "3a3a46", "shoes": "2a2630",
+		"leg_h": 8, "torso_h": 8, "torso_w": 8, "arm_len": 7, "sleeve": 3, "hair_long": false,
+	},
 	"kid_a": {
 		"skin": "dcc0a8", "hair": "5b3a24", "shirt": "9a7a3c", "pants": "55503f", "shoes": "2a2630",
 		"leg_h": 6, "torso_h": 6, "torso_w": 8, "arm_len": 5, "sleeve": 2, "hair_long": false,

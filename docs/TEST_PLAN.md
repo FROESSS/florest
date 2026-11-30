@@ -15,6 +15,8 @@
 | `e5` | Acabamento visual: paleta/variação das 21 texturas de sala, ausência de props genéricos, 6 quadros de caminhada/corrida, silhuetas distintas |
 | `e6` | Pistas distribuídas e dedutíveis de cada puzzle, nenhum documento/memória órfão, revelação gradual da história, transições de capítulo (dados, reprodução real e autosave) |
 | `e7` | Remapeamento: InputMap, conflitos, troca, Esc reservada, alternativas, persistência e configuração corrompida, UI de controles, jogabilidade com teclas novas |
+| `campaign` | 100 capítulos catalogados (fichas completas), honestidade do controle de progresso (nada consta implementado sem existir), modo campanha (decisão da Parte I → cap. 201), save com capítulo >5, **Sessão 2 inteira jogada de ponta a ponta**, objetos empurráveis, fumaça, inimigos humanos, ausência de evoluções na Sessão 2 |
+| `evo` | As 6 evoluções: regras de desbloqueio por sessão, energia/recarga, efeito e efeito colateral de cada uma, aba do diário, persistência |
 | `walkthrough` | Joga os 5 capítulos de ponta a ponta (6 variantes) com as interações reais, confirma portas trancadas, progresso, 10 memórias e que **os 4 finais** são alcançáveis |
 
 A CI (`windows-portable.yml`) roda essas suítes em Windows antes de exportar, e faz um *smoke test* do EXE exportado.

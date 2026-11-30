@@ -40,6 +40,9 @@ var _wound_t: float = 0.0
 var _heal_item: String = ""
 var _bob: float = 0.0
 var _save_t: float = 0.0
+var in_smoke: bool = false
+var headache_t: float = 0.0
+var _cough_t: float = 0.0
 
 func _ready() -> void:
 	collision_layer = 2
@@ -130,11 +133,14 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("flashlight"):
 			GameManager.set_flashlight(not GameManager.flashlight_on)
 	_update_heal(delta)
+	headache_t = maxf(0.0, headache_t - delta)
+	if EvolutionManager.is_active("instinto") or headache_t > 0.0:
+		queue_redraw()
 	var want_run := input != Vector2.ZERO and Input.is_action_pressed("run")
 	running = want_run and can_run()
 	_update_stamina(delta, input != Vector2.ZERO)
 	var base := SettingsManager.run_speed if running else SettingsManager.walk_speed
-	var spd := base * speed_mult()
+	var spd := base * speed_mult() * (1.25 if EvolutionManager.is_active("reflexo") else 1.0)
 	velocity = input * spd
 	move_and_slide()
 	if input != Vector2.ZERO:
@@ -177,6 +183,17 @@ func _physics_process(delta: float) -> void:
 # ---------- Estamina ----------
 
 func _update_stamina(delta: float, moving: bool) -> void:
+	if in_smoke:
+		stamina = maxf(0.0, stamina - 9.0 * delta)
+		_cough_t -= delta
+		if _cough_t <= 0.0:
+			_cough_t = 2.4
+			AudioManager.play_sfx("gasp", -6.0, "[Elias tosse]")
+			GameManager.emit_noise(global_position, 70.0, "cough")
+		if stamina <= 0.0 and not exhausted:
+			exhausted = true
+		_regen_delay = 0.8
+		return
 	if running:
 		var k := 1.3 if wound >= 2 else 1.0
 		stamina = maxf(0.0, stamina - STAMINA_DRAIN * k * delta)
@@ -189,6 +206,8 @@ func _update_stamina(delta: float, moving: bool) -> void:
 		if _regen_delay <= 0.0:
 			var rate := STAMINA_REGEN_MOVE if moving else STAMINA_REGEN_IDLE
 			if GameManager.is_chased():
+				rate *= 0.5
+			if headache_t > 0.0:
 				rate *= 0.5
 			if wound == 1:
 				rate *= 0.85
@@ -328,3 +347,22 @@ func play_captured() -> void:
 
 func interaction_probe() -> Vector2:
 	return position + facing * 6.0 + Vector2(0, -4)
+
+## INSTINTO: marcadores de forma (não só de cor) para perigos próximos; nunca mostram soluções.
+func _draw() -> void:
+	if not EvolutionManager.is_active("instinto") or GameManager.world == null or GameManager.world.room == null:
+		return
+	var r: Room = GameManager.world.room
+	for e in r.enemies:
+		if is_instance_valid(e) and e.visible and e.position.distance_to(position) <= 180.0:
+			var p := to_local(e.position) + Vector2(0, -18)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -6), p + Vector2(6, 5), p + Vector2(-6, 5)]), Color(1, 0.4, 0.3, 0.9))
+			draw_string(ThemeDB.fallback_font, p + Vector2(-2, 3), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.BLACK)
+	for h in r.holes:
+		var hp: Vector2 = r.nav.center_of(h["tile"])
+		if hp.distance_to(position) <= 180.0:
+			draw_arc(to_local(hp), 8.0, 0.0, TAU, 14, Color(1, 0.6, 0.8, 0.9), 1.5)
+	for o in r.objects:
+		if o.visible and o.spec.has("hazard") and not NarrativeManager.has_flag("sprung_" + o.uid) and o.center().distance_to(position) <= 180.0:
+			var tp := to_local(o.center())
+			draw_rect(Rect2(tp - Vector2(7, 7), Vector2(14, 14)), Color(1, 0.85, 0.2, 0.9), false, 1.5)

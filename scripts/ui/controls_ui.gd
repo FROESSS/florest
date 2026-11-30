@@ -20,7 +20,7 @@ func _ready() -> void:
 	dim.color = Color(0, 0, 0, 1.0)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
-	var p := UIKit.panel(Vector2(60, 10), Vector2(520, 340))
+	var p := UIKit.panel(Vector2(60, 2), Vector2(520, 356))
 	p.add_theme_stylebox_override("panel", UIKit.box(Color(0.05, 0.05, 0.07, 1.0)))
 	add_child(p)
 	var t := UIKit.label("CONTROLES", 13, Color("e6d27a"), false)
@@ -53,11 +53,11 @@ func _ready() -> void:
 		box.add_child(h)
 		rows[a] = btns
 	msg = UIKit.label("Selecione uma tecla e pressione a nova. Esc cancela.", 10, UIKit.DIM)
-	msg.position = Vector2(12, 286)
+	msg.position = Vector2(12, 296)
 	msg.size = Vector2(496, 26)
 	p.add_child(msg)
 	var foot := HBoxContainer.new()
-	foot.position = Vector2(12, 312)
+	foot.position = Vector2(12, 326)
 	p.add_child(foot)
 	swap_btn = UIKit.button("Trocar teclas", 11)
 	swap_btn.visible = false

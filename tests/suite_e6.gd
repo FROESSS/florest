@@ -15,6 +15,10 @@ func _all_effects(rooms_filter: String = "") -> Array:
 			out.append({"room": rid, "effects": ct.get("effects", []), "obj": {}})
 	return out
 
+func _tile(o: Dictionary) -> Vector2:
+	var tl: Array = o.get("tile", [0, 0])
+	return Vector2(float(tl[0]), float(tl[1]))
+
 func _walk(effects: Array, cb: Callable) -> void:
 	for e in effects:
 		if e is Dictionary:
@@ -31,15 +35,19 @@ func _sources() -> Dictionary:
 	var docs := {}
 	var mems := {}
 	var puzzles := {}
+	var docpos := {}
+	var puzpos := {}
 	var sfx: Array = []
 	for item in _all_effects():
 		_walk(item["effects"], func(e: Dictionary) -> void:
 			if e.has("doc"):
 				docs[str(e["doc"])] = item["room"]
+				docpos[str(e["doc"])] = _tile(item["obj"])
 			if e.has("memory"):
 				mems[str(e["memory"])] = item["room"]
 			if e.has("puzzle"):
 				puzzles[str(e["puzzle"])] = item["room"]
+				puzpos[str(e["puzzle"])] = _tile(item["obj"])
 			if e.has("sfx"):
 				sfx.append(str(e["sfx"])))
 	for cid in NarrativeManager.choices_db:
@@ -48,8 +56,10 @@ func _sources() -> Dictionary:
 				if e.has("puzzle"):
 					puzzles[str(e["puzzle"])] = "choice"
 				if e.has("memory"):
-					mems[str(e["memory"])] = "choice")
-	return {"docs": docs, "mems": mems, "puzzles": puzzles, "sfx": sfx}
+					mems[str(e["memory"])] = "choice"
+				if e.has("doc"):
+					docs[str(e["doc"])] = "choice")
+	return {"docs": docs, "mems": mems, "puzzles": puzzles, "sfx": sfx, "docpos": docpos, "puzpos": puzpos}
 
 func run() -> void:
 	var src := _sources()
@@ -92,10 +102,12 @@ func _test_clue_distribution(src: Dictionary) -> void:
 			all_text += _clue_text(str(c)) + "\n"
 			if room != mech_room:
 				far = true
+			elif kind == "doc" and src["docpos"].has(id) and src["puzpos"].has(pid) and (src["docpos"][id] as Vector2).distance_to(src["puzpos"][pid]) >= 12.0:
+				far = true   # mesma sala, mas em outra área (≥ 12 tiles do mecanismo)
 		for info in d.get("info", []):
 			t.check(all_text.contains(str(info)), "%s: as pistas contêm '%s'" % [pid, info])
 		if bool(d.get("cross_room", false)):
-			t.check(far, "%s: ao menos uma pista está em sala diferente do mecanismo (%s)" % [pid, mech_room])
+			t.check(far, "%s: ao menos uma pista está em outra sala ou área afastada do mecanismo (%s)" % [pid, mech_room])
 		# o enunciado não entrega a resposta
 		var prompt := str(d.get("prompt", ""))
 		if d["type"] == "code":
@@ -157,6 +169,8 @@ func _test_lore_progression(src: Dictionary) -> void:
 	# revelação gradual: cada documento é encontrado no capítulo declarado
 	for d in src["docs"]:
 		var room: String = src["docs"][d]
+		if room == "choice":
+			continue
 		var rc := int(NarrativeManager.rooms_db[room]["chapter"])
 		t.check(int(NarrativeManager.docs_db[d]["chapter"]) == rc, "documento '%s' é do capítulo %d e está em %s (cap. %d)" % [d, NarrativeManager.docs_db[d]["chapter"], room, rc])
 	# a identidade de Clara Valmont só aparece a partir do capítulo IV

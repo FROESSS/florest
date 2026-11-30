@@ -35,7 +35,7 @@ func _ready() -> void:
 		var label := "%s — " % names[s]
 		if info.exists:
 			var secs := int(info.time)
-			label += "Cap. %d · %s · %02d:%02d" % [info.chapter, info.room_name, secs / 3600, (secs / 60) % 60]
+			label += "%s · %s · %02d:%02d" % [info.chapter_label, info.room_name, secs / 3600, (secs / 60) % 60]
 		else:
 			label += LocalizationManager.t("menu.empty_slot")
 		var b := UIKit.button(label)

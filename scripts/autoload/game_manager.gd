@@ -28,6 +28,9 @@ var pending_pos: Vector2 = Vector2.ZERO   # posição a restaurar ao carregar um
 var has_pending_pos: bool = false
 var test_mode: bool = false             # usado por tests/ (puzzles/escolhas auto-resolvidos)
 var test_choices: Dictionary = {}       # choice_id -> índice
+var campaign_mode: bool = false         # false = história original (5 capítulos + 4 finais)
+var session_ended: int = 0
+var enemy_speed_mult: float = 1.0
 var deaths: int = 0
 var docs_opened: int = 0                # contador de aberturas de documento/inspeção (testes)
 var test_puzzle_answers: Dictionary = {} # puzzle_id -> bool (modo de teste)
@@ -46,7 +49,8 @@ func _process(delta: float) -> void:
 				set_flashlight(false)
 				toast.emit(LocalizationManager.t("hud.no_battery"))
 
-func new_game() -> void:
+func new_game(campaign: bool = false) -> void:
+	campaign_mode = campaign
 	chapter = 1
 	current_room = ""
 	last_spawn = ""
@@ -59,6 +63,7 @@ func new_game() -> void:
 	has_pending_pos = false
 	world_state = {}
 	player_state = {}
+	EvolutionManager.reset()
 	NarrativeManager.reset()
 	InventoryManager.reset()
 	var ch: Dictionary = NarrativeManager.chapters_db.get(1, {})

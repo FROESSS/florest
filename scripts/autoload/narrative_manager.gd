@@ -10,6 +10,8 @@ const DATA_ITEMS := "res://data/items/items.json"
 const DATA_DOCS := "res://data/documents/documents.json"
 const DATA_DIALOGUE := "res://data/dialogue/dialogue.json"
 const DATA_PUZZLES := "res://data/puzzles/puzzles.json"
+const CAMPAIGN_META := "res://data/campaign/campaign.json"
+const CAMPAIGN_FILES := ["res://data/campaign/s02.json"]
 const CHAPTER_FILES := [
 	"res://data/chapters/chapter_1.json", "res://data/chapters/chapter_2.json",
 	"res://data/chapters/chapter_3.json", "res://data/chapters/chapter_4.json",
@@ -25,6 +27,7 @@ var puzzles_db: Dictionary = {}
 var chapters_db: Dictionary = {}   # int -> {title, start_room, start_spawn, ...}
 var rooms_db: Dictionary = {}      # room_id -> spec (com "chapter")
 var load_errors: Array[String] = []
+var campaign_meta: Dictionary = {}     # sessões e fichas dos 100 capítulos
 
 var flags: Dictionary = {}
 var docs_found: Array[String] = []
@@ -80,6 +83,67 @@ func load_all() -> void:
 				spec["chapter"] = num
 				spec["id"] = rid
 				rooms_db[rid] = spec
+	var cm = _read_json(CAMPAIGN_META)
+	if cm is Dictionary:
+		campaign_meta = cm
+	for p in CAMPAIGN_FILES:
+		var cf = _read_json(p)
+		if cf is Dictionary:
+			var chs: Dictionary = cf.get("chapters", {})
+			for key in chs:
+				var chd: Dictionary = chs[key]
+				var cnum := int(key)
+				chd["id"] = cnum
+				chapters_db[cnum] = chd
+				var crooms: Dictionary = chd.get("rooms", {})
+				for rid2 in crooms:
+					var sp: Dictionary = crooms[rid2]
+					sp["chapter"] = cnum
+					sp["id"] = rid2
+					rooms_db[rid2] = sp
+			for k in cf.get("puzzles", {}):
+				puzzles_db[k] = cf["puzzles"][k]
+			for k in cf.get("docs", {}):
+				docs_db[k] = cf["docs"][k]
+			for k in cf.get("items", {}):
+				items_db[k] = cf["items"][k]
+			for k in cf.get("memories", {}):
+				memories_db[k] = cf["memories"][k]
+			for k in cf.get("choices", {}):
+				choices_db[k] = cf["choices"][k]
+			for k in cf.get("cutscenes", {}):
+				cutscenes_db[k] = cf["cutscenes"][k]
+
+# ---------- Campanha ----------
+
+func chapter_label(id: int) -> String:
+	if id < 100:
+		return "Capítulo %d" % id
+	return "Sessão %d — Capítulo %d" % [id / 100, id % 100]
+
+func session_of(id: int) -> int:
+	return 1 if id < 100 else id / 100
+
+func previous_chapter(id: int) -> int:
+	if id < 100:
+		return id - 1
+	return id - 1 if id % 100 > 1 else 0
+
+## Cutscene explícita ou gerada a partir dos dados do capítulo (chapter_<id> / chapter_end_<id>).
+func get_cutscene(key: String) -> Dictionary:
+	if cutscenes_db.has(key):
+		return cutscenes_db[key]
+	var is_end := key.begins_with("chapter_end_")
+	var num := int(key.substr(12 if is_end else 8))
+	var ch: Dictionary = chapters_db.get(num, {})
+	if ch.is_empty():
+		return {}
+	if is_end:
+		if ch.get("end_lines", []).is_empty():
+			return {}
+		return {"title": "FIM — " + str(ch.get("title", "")).to_upper(), "scene": "title_%d" % clampi(session_of(num) % 5 + 1, 1, 5), "sound": "chapter", "lines": ch["end_lines"]}
+	return {"title": chapter_label(num).to_upper() + ": " + str(ch.get("title", "")).to_upper(), "subtitle": str(ch.get("subtitle", "")), "sound": "chapter",
+		"scene": str(ch.get("scene", "title_%d" % clampi(session_of(num) % 5 + 1, 1, 5))), "lines": ch.get("intro_lines", [])}
 
 # ---------- Estado ----------
 

@@ -28,6 +28,7 @@ class Backdrop extends Control:
 var box: VBoxContainer
 var sub: Control = null
 var btn_continue: Button
+var btn_campaign: Button
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -47,10 +48,11 @@ func _ready() -> void:
 	sub_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(sub_t)
 	box = VBoxContainer.new()
-	box.position = Vector2(440, 118)
+	box.position = Vector2(430, 100)
 	box.size = Vector2(170, 180)
 	add_child(box)
-	_add("menu.new_game", _on_new)
+	_add_text("História original", _on_new)
+	btn_campaign = _add_text("Campanha completa", _on_new_campaign)
 	btn_continue = _add("menu.continue", _on_continue)
 	btn_continue.disabled = not SaveManager.has_any()
 	_add("menu.load", _on_load)
@@ -70,6 +72,16 @@ func _add(key: String, cb: Callable) -> Button:
 	b.pressed.connect(cb)
 	box.add_child(b)
 	return b
+
+func _add_text(text: String, cb: Callable) -> Button:
+	var b := UIKit.button(text, 13)
+	b.pressed.connect(cb)
+	box.add_child(b)
+	return b
+
+func _on_new_campaign() -> void:
+	AudioManager.play_sfx("confirm")
+	SceneManager.start_new_game(true)
 
 func _focus_first() -> void:
 	for c in box.get_children():

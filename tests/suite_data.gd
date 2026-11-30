@@ -4,7 +4,7 @@ var t
 
 func run() -> void:
 	t.check(NarrativeManager.load_errors.is_empty(), "JSON carrega sem erros: %s" % str(NarrativeManager.load_errors))
-	t.check(NarrativeManager.chapters_db.size() == 5, "5 capítulos carregados (%d)" % NarrativeManager.chapters_db.size())
+	t.check(NarrativeManager.chapters_db.size() >= 5, "capítulos carregados (%d)" % NarrativeManager.chapters_db.size())
 	for n in range(1, 6):
 		var ch: Dictionary = NarrativeManager.chapters_db.get(n, {})
 		t.check(NarrativeManager.rooms_db.has(str(ch.get("start_room", ""))), "Capítulo %d tem sala inicial válida" % n)

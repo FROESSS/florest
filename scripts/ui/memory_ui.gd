@@ -241,7 +241,7 @@ func play_memory(id: String) -> void:
 	await _play(m.get("lines", []), str(m.get("scene", "black")), Color(0.86, 0.8, 0.7), str(m.get("title", "")), 0.5)
 
 func play_cutscene(id: String) -> void:
-	var c: Dictionary = NarrativeManager.cutscenes_db.get(id, {})
+	var c: Dictionary = NarrativeManager.get_cutscene(id)
 	if c.is_empty() or GameManager.test_mode:
 		return
 	if str(c.get("sound", "")) != "":

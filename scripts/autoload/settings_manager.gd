@@ -21,17 +21,17 @@ var language: String = "pt-BR"
 var walk_speed: float = 70.0       # px/s (configurável em settings.cfg)
 var run_speed: float = 125.0
 
-const ACTION_ORDER := ["move_up", "move_down", "move_left", "move_right", "interact", "run", "flashlight", "inventory", "journal", "heal", "pause"]
+const ACTION_ORDER := ["move_up", "move_down", "move_left", "move_right", "interact", "run", "flashlight", "inventory", "journal", "heal", "ability_use", "ability_cycle", "pause"]
 const ACTION_LABELS := {
 	"move_up": "Mover para cima", "move_down": "Mover para baixo", "move_left": "Mover para a esquerda",
 	"move_right": "Mover para a direita", "interact": "Interagir / confirmar", "run": "Correr",
-	"flashlight": "Lanterna", "inventory": "Inventário", "journal": "Diário", "heal": "Usar kit médico", "pause": "Pausa / voltar",
+	"flashlight": "Lanterna", "inventory": "Inventário", "journal": "Diário", "heal": "Usar kit médico", "ability_use": "Usar evolução", "ability_cycle": "Trocar evolução", "pause": "Pausa / voltar",
 }
 const DEFAULT_BINDINGS := {
 	"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 	"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN],
 	"interact": [KEY_E, KEY_NONE], "run": [KEY_SHIFT, KEY_NONE], "flashlight": [KEY_F, KEY_NONE],
-	"inventory": [KEY_TAB, KEY_NONE], "journal": [KEY_J, KEY_NONE], "heal": [KEY_H, KEY_NONE],
+	"inventory": [KEY_TAB, KEY_NONE], "journal": [KEY_J, KEY_NONE], "heal": [KEY_H, KEY_NONE], "ability_use": [KEY_Q, KEY_NONE], "ability_cycle": [KEY_R, KEY_NONE],
 	"pause": [KEY_ESCAPE, KEY_NONE],
 }
 const RESERVED_KEYS := [KEY_ESCAPE]    # Esc fica sempre para "pausa/voltar"

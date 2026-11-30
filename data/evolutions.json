@@ -1,0 +1,20 @@
+{
+	"impulso": {"name": "IMPULSO", "min_session": 3, "cost": 30, "cooldown": 8.0, "duration": 0.0,
+		"desc": "Onda de choque curta ao redor de Elias: afasta e atordoa por 1,2 s tudo o que estiver a até 72 px.",
+		"limits": "Alcance curto. Não elimina nenhum inimigo.", "side": "Cansaço: -35 de estamina e meio segundo de atordoamento."},
+	"ressonancia": {"name": "RESSONÂNCIA", "min_session": 4, "cost": 35, "cooldown": 14.0, "duration": 4.0,
+		"desc": "Pulso que desorienta inimigos até 150 px por 4 s: eles perdem Elias de vista e do ouvido.",
+		"limits": "Não afeta quem está fora do alcance.", "side": "O pulso faz ruído alto (200 px) e pode atrair outros."},
+	"reflexo": {"name": "REFLEXO", "min_session": 4, "cost": 40, "cooldown": 20.0, "duration": 2.5,
+		"desc": "Por 2,5 s o mundo parece mais lento: inimigos a 55% da velocidade e Elias 25% mais rápido.",
+		"limits": "Curta duração e longa recarga.", "side": "Ao terminar, perde 45 de estamina."},
+	"descarga": {"name": "DESCARGA", "min_session": 6, "cost": 45, "cooldown": 16.0, "duration": 0.0,
+		"desc": "Descarga elétrica em cone (90 px): atordoa por 2,5 s e energiza/desliga mecanismos elétricos.",
+		"limits": "Só à frente de Elias; não atravessa paredes.", "side": "A lanterna apaga e a bateria perde 10%."},
+	"instinto": {"name": "INSTINTO", "min_session": 5, "cost": 20, "cooldown": 10.0, "duration": 6.0,
+		"desc": "Por 6 s Elias sente perigos próximos (inimigos, buracos, armadilhas) com marcadores de forma. Não revela soluções de puzzles.",
+		"limits": "Alcance de 180 px.", "side": "Dor de cabeça: a estamina recupera pela metade por 8 s."},
+	"ruptura": {"name": "RUPTURA", "min_session": 7, "cost": 50, "cooldown": 30.0, "duration": 0.0,
+		"desc": "Golpe de força que quebra obstáculos frágeis (até 40 px à frente).",
+		"limits": "Só afeta obstáculos marcados como frágeis.", "side": "Esforço excessivo: fere Elias (leve) ou -40 de estamina se já ferido."}
+}

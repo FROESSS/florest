@@ -22,6 +22,22 @@ const THEMES := {
 		"floor_a": "4a2028", "floor_b": "3f1a21", "line": "2a0e14", "wall": "7d3445", "wall_d": "5a2431",
 		"cap": "100508", "cap_edge": "3a131c", "trim": "c06a7e", "moss": "8a2f3e", "kind": "flesh",
 	},
+	"exterior": {
+		"floor_a": "3f4b2f", "floor_b": "38442a", "line": "2a3320", "wall": "3f5a35", "wall_d": "2e4228",
+		"cap": "0f1a0d", "cap_edge": "22401c", "trim": "6b5a3a", "moss": "52803c", "kind": "grass",
+	},
+	"ruina": {
+		"floor_a": "5a5650", "floor_b": "4f4b46", "line": "34322e", "wall": "6a6258", "wall_d": "4a443c",
+		"cap": "141210", "cap_edge": "2c2a26", "trim": "8a7a5a", "moss": "5a6a4a", "kind": "rubble",
+	},
+	"estrada": {
+		"floor_a": "3c3d40", "floor_b": "36373a", "line": "26272a", "wall": "3a4a30", "wall_d": "2a3a24",
+		"cap": "0e140c", "cap_edge": "1c2a18", "trim": "c9b050", "moss": "4a6a3a", "kind": "asphalt",
+	},
+	"concreto": {
+		"floor_a": "55524c", "floor_b": "4d4a45", "line": "35332f", "wall": "6a675f", "wall_d": "4a4843",
+		"cap": "121210", "cap_edge": "2a2a28", "trim": "8e2f2f", "moss": "4a5a4a", "kind": "concrete",
+	},
 	"memoria": {
 		"floor_a": "5b574f", "floor_b": "54504a", "line": "3a3833", "wall": "6c675e", "wall_d": "524e47",
 		"cap": "1a1917", "cap_edge": "34322e", "trim": "8a8578", "moss": "5f5b52", "kind": "wood",
@@ -96,6 +112,23 @@ static func _floor(img: Image, tx: int, ty: int, theme: Dictionary, wall: Packed
 			for i in 3:
 				var p2: int = PixelArt.hash2(tx * 5 + i, ty, seed_v + 5)
 				img.set_pixel(x0 + 1 + p2 % 14, y0 + 1 + (p2 / 16) % 14, shade(base, 0.9))
+		"grass", "rubble", "asphalt", "concrete":
+			var kind_s: String = theme["kind"]
+			for i in 9:
+				var q: int = PixelArt.hash2(tx * 5 + i, ty * 3, seed_v + 21)
+				var col2 := shade(base, 0.8) if i % 2 == 0 else shade(base, 1.18)
+				if kind_s == "grass" and i % 3 == 0:
+					col2 = Color("5a8a3e")
+				img.set_pixel(x0 + q % T, y0 + (q / 16) % T, col2)
+			if kind_s == "asphalt":
+				if ty % 3 == 1:
+					img.fill_rect(Rect2i(x0 + 2, y0 + 7, 5, 1), Color("c9b050"))
+					img.fill_rect(Rect2i(x0 + 10, y0 + 7, 5, 1), Color("c9b050"))
+			elif kind_s == "rubble" and hv % 4 == 0:
+				img.fill_rect(Rect2i(x0 + 3 + hv % 7, y0 + 4 + hv % 6, 3, 2), shade(base, 0.6))
+			elif kind_s == "concrete":
+				img.fill_rect(Rect2i(x0, y0, T, 1), line)
+				img.fill_rect(Rect2i(x0, y0, 1, T), line)
 		"flesh":
 			for i in 7:
 				var p3: int = PixelArt.hash2(tx * 3 + i, ty * 2, seed_v + 9)
@@ -134,6 +167,11 @@ static func _wall_front(img: Image, tx: int, ty: int, theme: Dictionary, theme_n
 			img.fill_rect(Rect2i(x0, y0 + 7, T, 1), dark)
 			img.fill_rect(Rect2i(x0, y0 + 11, T, 2), _col(theme, "trim"))
 			img.fill_rect(Rect2i(x0, y0 + 14, T, 2), shade(base, 0.7))
+		"exterior", "estrada":
+			for i in 22:
+				var p5: int = PixelArt.hash2(tx * 7 + i, ty, seed_v + 4)
+				img.set_pixel(x0 + p5 % T, y0 + (p5 / 16) % T, _col(theme, "moss") if i % 2 == 0 else _col(theme, "wall_d"))
+			img.fill_rect(Rect2i(x0, y0 + 12, T, 4), _col(theme, "wall_d"))
 		"organico":
 			for i in 10:
 				var p: int = PixelArt.hash2(tx * 3 + i, ty, seed_v + 2)
@@ -321,6 +359,53 @@ static func _draw_prop(img: Image, kind: String, w: int, h: int, variant: String
 			PixelArt.rect(img, 1, 1, w - 2, h - 3, Color("c9b98a"))
 			PixelArt.rect(img, 3, 3, w - 6, 3, Color("7a4a3a"))
 			PixelArt.rect(img, 3, 8, w - 6, 1, Color("5a5a4a"))
+		"rubble":
+			var rng2 := RandomNumberGenerator.new()
+			rng2.seed = w * 17 + h
+			PixelArt.ellipse(img, w / 2.0, h - 4.0, w / 2.0 - 0.5, h / 2.0 - 1.0, Color("4a4640"))
+			for i in (w * h) / 10:
+				var bx := rng2.randi_range(1, w - 4)
+				var by := rng2.randi_range(2, h - 4)
+				var bc := Color("7a746a") if i % 3 else Color("5a564e")
+				PixelArt.rect(img, bx, by, rng2.randi_range(2, 4), rng2.randi_range(2, 3), bc)
+				PixelArt.px(img, bx, by, Color("a09a8c"))
+			PixelArt.rect(img, w / 2 - 1, 1, 2, 4, Color("3a2a1c"))   # vergalhão
+		"car":
+			var cc := Color("a03a3a") if variant == "red" else (Color("3a5a8a") if variant == "blue" else Color("b8b8b0"))
+			_box(img, 0, h / 3, w, h - h / 3 - 1, cc)
+			PixelArt.rect(img, w / 5, 1, w * 3 / 5, h / 3 + 2, PixelArt.darker(cc, 0.8))
+			PixelArt.rect(img, w / 5 + 2, 3, w * 3 / 5 - 4, h / 3 - 1, Color("2a3a4a"))
+			PixelArt.rect(img, 2, h - 4, 5, 3, Color("151515"))
+			PixelArt.rect(img, w - 7, h - 4, 5, 3, Color("151515"))
+			PixelArt.px(img, 1, h / 2, Color("e8d8a0"))
+			PixelArt.px(img, w - 2, h / 2, Color("a02020"))
+		"tree":
+			PixelArt.rect(img, w / 2 - 2, h - 8, 4, 8, Color("4a3220"))
+			PixelArt.ellipse(img, w / 2.0, h / 2.0 - 1, w / 2.0 - 0.5, h / 2.0 - 3.0, Color("2a4a24"))
+			PixelArt.ellipse(img, w / 2.0 - 2, h / 2.0 - 3, w / 3.0, h / 4.0, Color("3a6a30"))
+			for k in 6:
+				PixelArt.px(img, 3 + k * 2, 4 + (k * 5) % (maxi(h - 14, 3)), Color("1a3416"))
+		"bush":
+			PixelArt.ellipse(img, w / 2.0, h / 2.0 + 1, w / 2.0 - 0.5, h / 2.0 - 1.5, Color("2e5028"))
+			PixelArt.ellipse(img, w / 2.0 - 1, h / 2.0 - 1, w / 3.0, h / 4.0, Color("447a38"))
+		"radio":
+			_box(img, 0, 2, w, h - 2, Color("4a5a40"))
+			PixelArt.rect(img, 2, 4, w / 2, h / 2 - 2, Color("1a2a1a"))
+			PixelArt.rect(img, 3, 5, w / 2 - 2, 2, Color("7aff9a"))
+			PixelArt.ellipse(img, w - 5, h / 2.0, 2.5, 2.5, Color("2a2a2a"))
+			PixelArt.ellipse(img, w - 5, h - 5.0, 2.0, 2.0, Color("2a2a2a"))
+			PixelArt.rect(img, w - 3, 0, 1, 4, Color("9a9a90"))
+		"antenna":
+			PixelArt.rect(img, w / 2, 2, 1, h - 3, Color("8a8a84"))
+			for k in range(3, h - 4, 4):
+				PixelArt.rect(img, w / 2 - 3 + (k % 3), k, 7 - (k % 3) * 2, 1, Color("8a8a84"))
+			PixelArt.rect(img, w / 2 - 3, h - 3, 7, 3, Color("4a4a46"))
+		"generator":
+			_box(img, 0, 3, w, h - 3, Color("a07a2a"))
+			PixelArt.rect(img, 2, 5, w / 2, h / 2 - 2, Color("2a2a2a"))
+			PixelArt.rect(img, w - 6, 1, 3, 4, Color("4a4a46"))
+			for k in range(3, w - 3, 3):
+				PixelArt.px(img, k, h - 5, Color("e0c040") if k % 2 == 0 else Color("40a040"))
 		"medkit":
 			PixelArt.rect(img, 0, 1, w, h - 1, Color("e6e6e0"))
 			PixelArt.rect(img, 0, 1, w, 1, Color("ffffff"))

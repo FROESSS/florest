@@ -30,10 +30,10 @@ func _ready() -> void:
 	title = UIKit.label("", 13, Color("e6d27a"), false)
 	title.position = Vector2(12, 8)
 	panel.add_child(title)
-	for i in 3:
-		var b := UIKit.button(["Documentos", "Memórias", "Objetivo"][i], 11)
-		b.position = Vector2(150 + i * 96, 6)
-		b.custom_minimum_size = Vector2(92, 20)
+	for i in 4:
+		var b := UIKit.button(["Documentos", "Memórias", "Objetivo", "Evoluções"][i], 11)
+		b.position = Vector2(130 + i * 92, 6)
+		b.custom_minimum_size = Vector2(88, 20)
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var idx := i
 		b.pressed.connect(func() -> void: _set_tab(idx))
@@ -81,10 +81,10 @@ func _input(event: InputEvent) -> void:
 		_close()
 	elif mode == "journal":
 		if event.is_action_pressed("ui_left"):
-			_set_tab(posmod(tab - 1, 3))
+			_set_tab(posmod(tab - 1, 4))
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("ui_right"):
-			_set_tab(posmod(tab + 1, 3))
+			_set_tab(posmod(tab + 1, 4))
 			get_viewport().set_input_as_handled()
 
 func _close() -> void:
@@ -107,7 +107,7 @@ func open_journal(start_tab: int = 0) -> void:
 	title.text = LocalizationManager.t("journal.title")
 	for i in tab_buttons.size():
 		tab_buttons[i].visible = true
-		tab_buttons[i].position.x = 130 + i * 96
+		tab_buttons[i].position.x = 130 + i * 92
 	tab = start_tab
 	_refresh()
 	_show()
@@ -207,7 +207,13 @@ func _refresh() -> void:
 					_add_entry(str(NarrativeManager.memories_db[id].get("title", id)))
 			2:
 				desc.text = NarrativeManager.objective if NarrativeManager.objective != "" else LocalizationManager.t("journal.none")
-		if tab != 2 and ids.is_empty():
+			3:
+				for id in EvolutionManager.unlocked_list():
+					ids.append(id)
+					_add_entry(str(EvolutionManager.defs[id]["name"]))
+				if ids.is_empty():
+					desc.text = "Nenhuma evolução encontrada."
+		if tab != 2 and tab != 3 and ids.is_empty():
 			desc.text = LocalizationManager.t("journal.none")
 	if not ids.is_empty():
 		_on_selected(0)
@@ -222,6 +228,9 @@ func _on_selected(i: int) -> void:
 		desc.text = "%s%s\n\n%s%s" % [info.get("name", id), count_txt, info.get("desc", ""), "\n\n[Enter/clique] usar agora" if info.has("use") else ""]
 	elif tab == 0:
 		desc.text = str(NarrativeManager.docs_db[id].get("body", ""))
+	elif tab == 3:
+		var ev: Dictionary = EvolutionManager.defs[id]
+		desc.text = "%s\n\nEnergia: %d / %d\nCusto: %d · Recarga: %d s%s\n\n%s\n\nLimites: %s\nEfeito colateral: %s\n\n[%s] usar · [%s] trocar" % [ev["name"], int(EvolutionManager.energy()), int(EvolutionManager.ENERGY_MAX), int(ev["cost"]), int(ev["cooldown"]), (" · Duração: %.1f s" % ev["duration"]) if float(ev["duration"]) > 0.0 else "", ev["desc"], ev["limits"], ev["side"], SettingsManager.key_name("ability_use"), SettingsManager.key_name("ability_cycle")]
 	elif tab == 1:
 		var m: Dictionary = NarrativeManager.memories_db[id]
 		desc.text = "%s\n\n%s" % [m.get("title", id), "\n".join(PackedStringArray(m.get("lines", [])))]

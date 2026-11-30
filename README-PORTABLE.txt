@@ -15,6 +15,7 @@ CONTROLES (todos podem ser alterados em Configurações → Controles)
   E ............... interagir / confirmar
   F ............... lanterna      Tab ... inventário      J ... diário
   H ............... usar kit médico (cura ferimentos)
+  Q / R ........... usar / trocar evolução (quando houver)
   Esc ............. pausa / voltar
 
 ONDE FICAM OS SAVES E AS CONFIGURAÇÕES
@@ -26,6 +27,10 @@ AVISO
   Jogo de terror com temas de experimentos em crianças, body horror e perseguições.
   Há opções de acessibilidade em Configurações: legendas, redução de flashes,
   de tremor de tela e de distorção.
+
+MODOS
+  "História original": os 5 capítulos e os 4 finais.
+  "Campanha completa": continua depois da história original (até a Sessão 2 nesta versão).
 
 DICAS
   - Correr cansa: a estamina acaba e recupera devagar quando há perigo.

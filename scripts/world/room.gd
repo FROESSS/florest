@@ -17,6 +17,7 @@ var base_opaque := PackedByteArray()
 var flicker_lights: Array[Dictionary] = []
 var modulate_node: CanvasModulate
 var enemies: Array[Node] = []
+var fx_nodes: Array = []
 var holes: Array = []                    # {tile: Vector2i, node: Sprite2D, body: StaticBody2D}
 var _t := 0.0
 
@@ -108,6 +109,16 @@ func build(room_id: String) -> void:
 			break
 		count += 1
 		_make_light(l)
+	for z in spec.get("zones_fx", []):
+		var zr: Array = z["rect"]
+		var poly := Polygon2D.new()
+		poly.polygon = PackedVector2Array([Vector2(0, 0), Vector2(zr[2] * T, 0), Vector2(zr[2] * T, zr[3] * T), Vector2(0, zr[3] * T)])
+		poly.position = Vector2(zr[0] * T, zr[1] * T)
+		poly.color = Color(0.45, 0.45, 0.42, 0.38) if str(z.get("kind", "")) == "smoke" else Color(0, 0, 0, 0)
+		poly.z_index = 3
+		poly.set_meta("zone", z)
+		add_child(poly)
+		fx_nodes.append(poly)
 	for hd in GameManager.world_state.get("holes", {}).get(id, []):
 		_spawn_hole_visual(Vector2i(int(hd["tile"][0]), int(hd["tile"][1])))
 	refresh_dynamic()
@@ -170,6 +181,10 @@ func _process(delta: float) -> void:
 		else:
 			var s := sin(_t * 17.0 + f["phase"]) * sin(_t * 5.3 + f["phase"] * 2.0)
 			n.energy = f["base"] * (0.75 + 0.25 * s) * (0.35 if fmod(_t * 0.7 + f["phase"], 7.0) < 0.12 else 1.0)
+	for fz in fx_nodes:
+		var zz: Dictionary = fz.get_meta("zone")
+		fz.visible = not (zz.has("clears_if") and NarrativeManager.check(zz["clears_if"]))
+		fz.modulate.a = 0.75 + 0.25 * sin(_t * 1.3 + fz.position.x)
 	for b in barriers:
 		var node: Node2D = b["node"]
 		if node.visible:

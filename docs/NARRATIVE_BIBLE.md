@@ -40,3 +40,11 @@ Nada abaixo contradiz o GDD nem os 4 finais; tudo aprofunda o que já era sugeri
 | **Valmont deixou a decisão em aberto** ("a casa pertence a quem ela lembrar"). | Sustenta **Herdeiro** (assumir) e **Silêncio** (destruir) como escolhas legítimas; **As Coisas Perdidas** continua sendo uma leitura ambígua (Elias esteve lá ou revive memória implantada). |
 
 Revelações graduais: Cap. I (recibo, "Nível B"), II (livro de matrícula, "a menina da diretoria"), III (mapa do TNC, necropsia, gravação de Marta), IV (relatório L-01, gravação de Valmont, contrato de continuidade, carta de Marta), V (gravação final, bilhete de Anselmo).
+
+---
+
+## Campanha de 100 capítulos — integração com o cânone
+
+- A **Sessão 1** é a história original. No modo **Campanha completa**, a decisão do capítulo 5 deixa de encerrar o jogo: ela vira a *decisão da Parte I* (`arc1_liberdade|silencio|herdeiro|coisas_perdidas`) e o Nível B desaba em todos os caminhos. Os quatro finais definitivos da campanha pertencem à Sessão 11 (planejada). A história original continua jogável na íntegra (modo **História original**).
+- **Sessão 2 (implementada):** Elias acorda sob os escombros, segue os rastros de quem fugiu antes (Beto aparece no diário de um fugitivo), descobre o isolamento deliberado da estrada, o posto de observação da Fundação (o registro **L-12 — ativo, fora do perímetro**, com a data reescrita à mão), a figura na janela, a cabana de quem procura Clara (carimbo do Projeto Lázaro), a casa dos desaparecidos (porão com símbolo da Fundação) e o transmissor que atrai ameaças; termina na entrada da cidade. Nada contradiz a Parte I: o "contrato de continuidade" (observar, não deter) já explicava o observador do final Liberdade.
+- Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA) só podem ser desbloqueadas a partir da Sessão 3 (mínimos por habilidade em `data/evolutions.json`).

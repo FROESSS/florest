@@ -15,6 +15,9 @@ var objective_label: Label
 var stamina_fill: ColorRect
 var stamina_text: Label
 var wound_label: Label
+var energy_fill: ColorRect
+var energy_box: Control
+var evo_label: Label
 var vignette: TextureRect
 var _toast_t: float = 0.0
 var _sub_t: float = 0.0
@@ -86,6 +89,24 @@ func _ready() -> void:
 	sbox.add_child(stamina_fill)
 	stamina_text = _mk(Vector2(50, 18), Vector2(120, 12), 9, HORIZONTAL_ALIGNMENT_LEFT)
 	wound_label = _mk(Vector2(8, 32), Vector2(160, 12), 9, HORIZONTAL_ALIGNMENT_LEFT)
+	energy_box = Control.new()
+	energy_box.position = Vector2(8, 46)
+	add_child(energy_box)
+	var efr := ColorRect.new()
+	efr.color = Color(0.8, 0.78, 0.7)
+	efr.size = Vector2(38, 7)
+	energy_box.add_child(efr)
+	var ein := ColorRect.new()
+	ein.color = Color(0.05, 0.05, 0.06)
+	ein.position = Vector2(1, 1)
+	ein.size = Vector2(36, 5)
+	energy_box.add_child(ein)
+	energy_fill = ColorRect.new()
+	energy_fill.color = Color("b080e0")
+	energy_fill.position = Vector2(2, 2)
+	energy_fill.size = Vector2(34, 3)
+	energy_box.add_child(energy_fill)
+	evo_label = _mk(Vector2(50, 44), Vector2(200, 12), 9, HORIZONTAL_ALIGNMENT_LEFT)
 	GameManager.battery_changed.connect(func(_v: float) -> void: _update_battery())
 	GameManager.flashlight_changed.connect(func(_o: bool) -> void: _update_battery())
 	GameManager.chase_changed.connect(func(a: bool) -> void: chase_label.visible = a)
@@ -174,5 +195,13 @@ func _process(delta: float) -> void:
 		stamina_text.text = LocalizationManager.t("hud.exhausted") if pl.exhausted else (LocalizationManager.t("hud.stamina") if pl.stamina < 99.0 else "")
 		var kits := InventoryManager.count("kit_pequeno") + InventoryManager.count("kit_grande")
 		wound_label.text = ("+ %s: %s%s" % [LocalizationManager.t("hud.wound"), pl.wound_name(), ("  [%s] kits: %d" % [SettingsManager.key_name("heal"), kits]) if kits > 0 else ""]) if pl.wound > 0 else ("[%s] kits: %d" % [SettingsManager.key_name("heal"), kits] if kits > 0 else "")
+	var has_evo := not EvolutionManager.unlocked_list().is_empty()
+	energy_box.visible = has_evo
+	evo_label.visible = has_evo
+	if has_evo:
+		energy_fill.size.x = 34.0 * EvolutionManager.energy() / EvolutionManager.ENERGY_MAX
+		var sel := EvolutionManager.selected
+		var cd := EvolutionManager.ready_in(sel) if sel != "" else 0.0
+		evo_label.text = "[%s] %s %s" % [SettingsManager.key_name("ability_use"), EvolutionManager.defs.get(sel, {}).get("name", "—"), "pronto" if cd <= 0.0 else "%ds" % ceili(cd)]
 	var chased := GameManager.is_chased()
 	vignette.modulate = Color(1, 0.5, 0.5, 1.0) if chased and not SettingsManager.reduce_flashes else Color.WHITE

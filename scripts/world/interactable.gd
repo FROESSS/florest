@@ -7,7 +7,8 @@ const FLAT_KINDS := ["door", "labdoor", "window", "drawing", "poster", "panel", 
 	"elevator", "hatch", "rug", "vent", "trap"]
 const SOLID_KINDS := ["bed", "hospital_bed", "wardrobe", "desk", "reception", "drawers", "dresser", "toybox",
 	"table", "bench", "crib", "schooldesk", "pillar", "stairs", "capsule", "surgery", "locker", "cabinet",
-	"terminal", "console", "reactor", "boiler", "fridge", "shelf", "statue", "crate", "box", "cocoon"]
+	"terminal", "console", "reactor", "boiler", "fridge", "shelf", "statue", "crate", "box", "cocoon",
+	"rubble", "car", "tree", "radio", "antenna", "generator"]
 
 var spec: Dictionary = {}
 var room_id: String = ""
@@ -26,6 +27,9 @@ func setup(p_room_id: String, p_spec: Dictionary) -> void:
 	spec = p_spec
 	uid = "%s:%s" % [room_id, str(spec.get("id", "?"))]
 	var tile: Array = spec.get("tile", [0, 0])
+	var pushed: Dictionary = GameManager.world_state.get("pushed", {})
+	if pushed.has(uid):
+		tile = pushed[uid]
 	var size: Array = spec.get("size", [1, 1])
 	rect = Rect2(tile[0] * T, tile[1] * T, size[0] * T, size[1] * T)
 	var kind: String = str(spec.get("kind", "box"))

@@ -25,3 +25,12 @@ Base: v1.0.0 publicada. Esta rodada: correção/expansão (prompt de aperfeiçoa
 
 ## Próxima tarefa
 E8: validação final, versão 1.1.0, release.
+
+
+## Rodada "100 capítulos" (campanha)
+- [x] Fase 1 auditoria (`docs/CAMPANHA_AUDITORIA.md`) · [x] Fase 2 fichas dos 100 capítulos (`docs/campanha/sessao_XX.md`, `data/campaign/campaign.json`, gerados por `tools/gen_campaign.py` a partir de `tools/campaign_data.py` + `data/campaign/progress.json`)
+- [x] Arquitetura: capítulos 1–5 = Sessão 1 (legado); Sessão N, cap. M = `N*100+M`; `NarrativeManager` carrega `data/campaign/sNN.json`; modo **História original** vs **Campanha completa** (a decisão do cap. 5 leva ao 201 via `arc1_*`); `session_end`; `peek`; objetos empurráveis; zonas de fumaça; inimigos humanos (`style`).
+- [x] **Sessão 2 (201–210) implementada e TESTADA** (16 salas; geradas por `tools/gen_s02a/b/c.py` → `tools/build_s02.py` → `data/campaign/s02.json`). Estado: TESTADO (execução automatizada de ponta a ponta), não CONCLUÍDO (falta teste humano).
+- [x] Evoluções (`EvolutionManager`, `data/evolutions.json`): IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA — motor, energia, recarga, efeitos colaterais, aba no diário, teclas Q/R; **bloqueadas na Sessão 2** (testado). Ainda NÃO há desbloqueio no jogo (Sessão 3 é planejada).
+- [ ] Sessões 3–11 (90 capítulos): PLANEJADAS (fichas prontas, nada implementado).
+- Como continuar: copiar o padrão `tools/gen_s02*.py` para a Sessão 3 (`data/campaign/s03.json`, adicionar a `CAMPAIGN_FILES`), marcar `progress.json`, rodar `tools/gen_campaign.py` e `suite_campaign`.

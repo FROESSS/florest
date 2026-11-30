@@ -42,14 +42,14 @@ func _test_defaults() -> void:
 	t.check(_has_key("heal", KEY_H) and _has_key("run", KEY_SHIFT) and _has_key("flashlight", KEY_F), "padrão: H kit, Shift corre, F lanterna")
 
 func _test_rebind_and_inputmap() -> void:
-	var r := SettingsManager.rebind("interact", 0, KEY_Q)
-	t.check(r["ok"], "interagir → Q")
-	t.check(_has_key("interact", KEY_Q) and not _has_key("interact", KEY_E), "InputMap atualizado (Q sim, E não)")
-	_press(KEY_Q, true)
+	var r := SettingsManager.rebind("interact", 0, KEY_U)
+	t.check(r["ok"], "interagir → U")
+	t.check(_has_key("interact", KEY_U) and not _has_key("interact", KEY_E), "InputMap atualizado (U sim, E não)")
+	_press(KEY_U, true)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	t.check(Input.is_action_pressed("interact"), "Q passa a acionar 'interagir'")
-	_press(KEY_Q, false)
+	t.check(Input.is_action_pressed("interact"), "U passa a acionar 'interagir'")
+	_press(KEY_U, false)
 	await get_tree().process_frame
 	_press(KEY_E, true)
 	await get_tree().process_frame
@@ -57,21 +57,21 @@ func _test_rebind_and_inputmap() -> void:
 	t.check(not Input.is_action_pressed("interact"), "E não aciona mais 'interagir'")
 	_press(KEY_E, false)
 	await get_tree().process_frame
-	t.check(SettingsManager.key_name("interact") == "Q", "nome da tecla exibido: %s" % SettingsManager.key_name("interact"))
+	t.check(SettingsManager.key_name("interact") == "U", "nome da tecla exibido: %s" % SettingsManager.key_name("interact"))
 	for pair in [["move_up", KEY_I], ["move_down", KEY_K], ["run", KEY_Z], ["flashlight", KEY_G], ["inventory", KEY_B], ["journal", KEY_N], ["heal", KEY_V]]:
 		t.check(SettingsManager.rebind(pair[0], 0, pair[1])["ok"], "%s → %s" % [pair[0], pair[1]])
 		t.check(_has_key(pair[0], pair[1]), "InputMap tem a nova tecla de %s" % pair[0])
 	SettingsManager.reset_bindings(true)
 
 func _test_conflicts() -> void:
-	SettingsManager.rebind("interact", 0, KEY_Q)
-	var r := SettingsManager.rebind("flashlight", 0, KEY_Q)
-	t.check(not r["ok"] and r["conflict"] == "interact", "conflito detectado: Q já está em 'interact'")
-	t.check(SettingsManager.bindings["flashlight"][0] == KEY_F and SettingsManager.bindings["interact"][0] == KEY_Q, "conflito sem 'trocar' não altera nada")
-	t.check(SettingsManager.find_conflict(KEY_Q, "flashlight") == "interact", "find_conflict informa a ação")
-	var s := SettingsManager.rebind("flashlight", 0, KEY_Q, true)
-	t.check(s["ok"] and SettingsManager.bindings["flashlight"][0] == KEY_Q and SettingsManager.bindings["interact"][0] == KEY_F, "trocar: as duas ações permutam as teclas")
-	t.check(_has_key("flashlight", KEY_Q) and _has_key("interact", KEY_F) and not _has_key("flashlight", KEY_F), "InputMap reflete a troca")
+	SettingsManager.rebind("interact", 0, KEY_U)
+	var r := SettingsManager.rebind("flashlight", 0, KEY_U)
+	t.check(not r["ok"] and r["conflict"] == "interact", "conflito detectado: U já está em 'interact'")
+	t.check(SettingsManager.bindings["flashlight"][0] == KEY_F and SettingsManager.bindings["interact"][0] == KEY_U, "conflito sem 'trocar' não altera nada")
+	t.check(SettingsManager.find_conflict(KEY_U, "flashlight") == "interact", "find_conflict informa a ação")
+	var s := SettingsManager.rebind("flashlight", 0, KEY_U, true)
+	t.check(s["ok"] and SettingsManager.bindings["flashlight"][0] == KEY_U and SettingsManager.bindings["interact"][0] == KEY_F, "trocar: as duas ações permutam as teclas")
+	t.check(_has_key("flashlight", KEY_U) and _has_key("interact", KEY_F) and not _has_key("flashlight", KEY_F), "InputMap reflete a troca")
 	# nunca deixa uma ação sem tecla
 	SettingsManager.reset_bindings(true)
 	var bad := SettingsManager.rebind("heal", 1, KEY_J, true)   # J é a única tecla de 'journal'; heal[1] está vazio
@@ -90,19 +90,19 @@ func _test_reserved_and_alternates() -> void:
 	SettingsManager.reset_bindings(true)
 
 func _test_persistence() -> void:
-	SettingsManager.rebind("interact", 0, KEY_Q)
+	SettingsManager.rebind("interact", 0, KEY_U)
 	SettingsManager.rebind("move_right", 0, KEY_L)
-	SettingsManager.rebind("heal", 1, KEY_R)
+	SettingsManager.rebind("heal", 1, KEY_Y)
 	SettingsManager.save_settings()
 	SettingsManager.reset_bindings(true)
 	t.check(SettingsManager.bindings["interact"][0] == KEY_E, "estado em memória foi restaurado ao padrão")
 	SettingsManager.load_settings()   # equivale a fechar e abrir o jogo
-	t.check(SettingsManager.bindings["interact"][0] == KEY_Q and SettingsManager.bindings["move_right"][0] == KEY_L and SettingsManager.bindings["heal"][1] == KEY_R, "controles persistem após recarregar")
-	t.check(_has_key("interact", KEY_Q) and not _has_key("interact", KEY_E) and _has_key("move_right", KEY_L), "InputMap reconstruído ao carregar")
+	t.check(SettingsManager.bindings["interact"][0] == KEY_U and SettingsManager.bindings["move_right"][0] == KEY_L and SettingsManager.bindings["heal"][1] == KEY_Y, "controles persistem após recarregar")
+	t.check(_has_key("interact", KEY_U) and not _has_key("interact", KEY_E) and _has_key("move_right", KEY_L), "InputMap reconstruído ao carregar")
 	# configuração corrompida/inconsistente volta ao padrão
 	var cfg := ConfigFile.new()
 	cfg.load(SettingsManager.SETTINGS_PATH)
-	cfg.set_value("controls", "run", [KEY_Q, KEY_NONE])   # Q já usado por 'interact'
+	cfg.set_value("controls", "run", [KEY_U, KEY_NONE])   # Q já usado por 'interact'
 	cfg.save(SettingsManager.SETTINGS_PATH)
 	SettingsManager.load_settings()
 	t.check(SettingsManager.bindings["run"][0] == KEY_SHIFT and SettingsManager.bindings["interact"][0] == KEY_E, "configuração com tecla duplicada → padrão seguro")

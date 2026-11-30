@@ -26,6 +26,7 @@ func build_state() -> Dictionary:
 		"play_time": GameManager.play_time,
 		"inventory": InventoryManager.serialize(),
 		"narrative": NarrativeManager.serialize(),
+		"campaign": GameManager.campaign_mode,
 		"world": GameManager.world_state.duplicate(true),
 		"player": GameManager.player_state.duplicate(true),
 	}
@@ -36,7 +37,7 @@ func validate(d: Dictionary) -> String:
 	if int(d["version"]) > VERSION:
 		return "versão futura"
 	var ch := int(d.get("chapter", 0))
-	if ch < 1 or ch > 5:
+	if not NarrativeManager.chapters_db.has(ch):
 		return "capítulo inválido"
 	if not NarrativeManager.rooms_db.has(str(d.get("room", ""))):
 		return "sala inválida"
@@ -111,6 +112,7 @@ func apply_state(d: Dictionary) -> bool:
 	if validate(d) != "":
 		return false
 	GameManager.chapter = int(d["chapter"])
+	GameManager.campaign_mode = bool(d.get("campaign", false))
 	GameManager.current_room = str(d["room"])
 	GameManager.last_spawn = str(d.get("spawn", ""))
 	GameManager.battery = clampf(float(d["battery"]), 0.0, 100.0)
@@ -139,7 +141,7 @@ func slot_info(slot: String) -> Dictionary:
 		return {"slot": slot, "exists": false}
 	var room: Dictionary = NarrativeManager.rooms_db.get(str(d["room"]), {})
 	return {
-		"slot": slot, "exists": true, "chapter": int(d["chapter"]), "room_name": room.get("name", ""),
+		"slot": slot, "exists": true, "chapter": int(d["chapter"]), "chapter_label": NarrativeManager.chapter_label(int(d["chapter"])), "room_name": room.get("name", ""),
 		"time": float(d.get("play_time", 0.0)), "saved_at": str(d.get("saved_at", "")),
 	}
 

@@ -18,6 +18,9 @@ func interact(obj: Interactable) -> void:
 	if busy:
 		return
 	var spec: Dictionary = obj.spec
+	if spec.get("push", false):
+		game.push_object(obj)
+		return
 	if obj.is_hide_spot() and not game.player.hiding:
 		game.player.enter_hide(obj)
 		game.hud.set_hidden(true)
@@ -165,6 +168,13 @@ func _run_one(e: Dictionary) -> void:
 		var fatal: bool = game.player.hurt(int(e["hurt"]), str(e.get("source", "ambiente")))
 		if fatal:
 			GameManager.capture("ambiente")
+	if e.has("peek"):
+		var pk: Dictionary = e["peek"]
+		await game.peek(pk["tile"], float(pk.get("seconds", 3.0)))
+		if pk.has("text"):
+			await game.dialogue.run([str(pk["text"])])
+	if e.has("session_end"):
+		await game.run_session_end(int(e["session_end"]))
 	if e.has("force_chase"):
 		game.force_chase()
 	if e.has("shake"):
