@@ -23,7 +23,7 @@ Para reconstruir a campanha, rode os scripts nessa ordem. Só marque capítulos 
 
 ## Verificação e limites
 
-A suíte de campanha percorre os capítulos 301–1110 e verifica carregamento, transições, conclusão de objetivos, desbloqueios e estado final. As suítes de dados, geometria, sistemas, IA, recuperação, pistas, narrativa, save, evoluções e walkthrough cobrem as integrações com os sistemas existentes. A bateria integrada executada nesta revisão concluiu com 4.938 verificações OK e zero falhas. A suíte dedicada da expansão concluiu com 2.078 verificações OK e zero falhas.
+A suíte de campanha percorre os capítulos 301–1110 e verifica carregamento, transições, conclusão de objetivos, desbloqueios e estado final. As suítes de dados, geometria, sistemas, IA, recuperação, pistas, narrativa, save, evoluções e walkthrough cobrem as integrações com os sistemas existentes. A bateria integrada executada nesta revisão concluiu com **11.111 verificações OK e zero falhas**, incluindo a campanha estendida.
 
 Os cenários da expansão são gerados por dados e composição procedural. Eles não equivalem a 90 fases artesanais com layout totalmente independente. É recomendável uma sessão de playtest humano para equilíbrio, legibilidade dos puzzles e ritmo narrativo. O gamepad foi validado por eventos simulados; ainda falta a verificação com um controle físico.
 

@@ -14,7 +14,7 @@ Como jogar: extraia o ZIP portátil e execute Orfanato.exe. A campanha completa 
 ### Sistemas e qualidade
 - Remapeamento de teclado e gamepad, com alternativas, conflitos, troca de botões e persistência.
 - Atmosfera procedural por sala, áudio contextual por piso e reação da Cuidadora a ruídos repetidos.
-- Bateria completa executada nesta revisão: **4.938 verificações OK, zero falhas**; a suíte de expansão de campanha, executada à parte, aprovou 2.078 verificações.
+- Bateria completa executada nesta revisão: **11.111 verificações OK, zero falhas**, incluindo a campanha de 100 capítulos.
 
 ### Escopo e limitações
 - As 90 salas novas são construídas proceduralmente e por dados a partir dos sistemas existentes; não são fases artesanais desenhadas individualmente.
