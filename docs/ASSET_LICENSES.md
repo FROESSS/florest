@@ -18,3 +18,5 @@ Observação honesta: a arte e o áudio são procedurais, coerentes entre si e o
 
 ## Referência visual (rodada de aperfeiçoamento)
 A imagem de referência enviada pelo autor (cena com vegetação orgânica, pisos variados e móveis) foi usada **somente** como referência de atmosfera e composição (pisos por cômodo, objetos acumulados, crescimento orgânico sobre o cenário). Nenhum pixel, sprite ou elemento foi copiado: toda a arte nova é procedural e original (`art_fx.gd`, `tile_art.gd`, `pixel_art.gd`).
+
+| Acabamento visual procedural adicional | scripts/systems/graphics_refinement.gd | MIT |

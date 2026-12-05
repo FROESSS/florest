@@ -75,11 +75,11 @@ scripts/autoload/  GameManager, SaveManager, AudioManager, SceneManager, Narrati
                    InventoryManager, SettingsManager, LocalizationManager
 scripts/world/     Game, Room, RoomNav (A*), Interactable, EffectRunner
 scripts/player/    Player          scripts/enemies/  Caretaker, Resident
-scripts/systems/   PixelArt, TileArt (arte procedural)
+scripts/systems/   PixelArt, TileArt, GraphicsRefinement (arte procedural detalhada)
 scripts/ui/        HUD, diálogo, puzzles, livro (inventário/diário), memórias/cutscenes, pausa, menu, config
 data/              items, documents, dialogue (memórias/cutscenes/escolhas), puzzles, chapters (5 JSON)
 tests/             15 suítes automatizadas (4.900+ verificações) + roteiro de QA que completa o jogo
-docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, TEST_PLAN
+docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, GRAPHICS_REFINEMENT, TEST_PLAN
 tools/             capturas de tela (ShotRunner)
 .github/workflows/windows-portable.yml
 ```

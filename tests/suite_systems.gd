@@ -2,7 +2,27 @@ extends Node
 ## Sistemas: inventário, flags, condições, puzzles (UI real), jogador (movimento/colisão/lanterna/esconderijo), interação.
 var t
 
+func _test_graphics_refinement() -> void:
+	var wall := PackedByteArray()
+	wall.resize(4)
+	wall[0] = 1
+	var base := Color("55524c")
+	var room_img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	room_img.fill(base)
+	GraphicsRefinement.finish_room(room_img, wall, 2, 2, "ruina", 1742, 1.5)
+	var changed := false
+	for y in range(32):
+		for x in range(32):
+			if room_img.get_pixel(x, y) != base:
+				changed = true
+	t.check(changed, "graphics pass adds surface details")
+	var character := PixelArt.character_image("elias", "down", "idle", 0)
+	t.check(character.get_width() == 32 and character.get_height() == 32, "character size remains unchanged")
+	var prop := TileArt.prop("desk", 24, 16, "test")
+	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
+	_test_graphics_refinement()
+
 	_test_inventory_flags()
 	_test_puzzle_definitions()
 	await _test_puzzle_ui()

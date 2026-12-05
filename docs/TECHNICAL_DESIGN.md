@@ -43,3 +43,11 @@ Inimigos existem só na sala atual (decisão de projeto: simples e justo); sua p
 
 ## Desempenho
 Textura de sala única por sala; no máx. 8 luzes de ambiente por sala + 2 do jogador; colisões mescladas por linha; A* em grade pequena; áudio sintetizado uma vez na inicialização (~1–2 s).
+
+## Procedural graphics pipeline
+
+TileArt builds the base room texture and calls ArtFX for floor zones, decay, overgrowth and loose props. GraphicsRefinement.finish_room adds material grain and wear marks with a stable room-derived seed. It iterates over the tile grid rather than running a full-screen filter.
+
+PixelArt.character_image calls GraphicsRefinement.enhance_character after drawing and outlining each sprite. It identifies the style base colors to add fabric, skin and hair variation without blurring the silhouette. TileArt.prop calls enhance_prop after the existing prop finish.
+
+The layer preserves 16 px tiles and the pixel-perfect viewport. It adds no world nodes and does not modify collisions. The extra cost occurs while textures and animation frames are generated, using the existing prop and animation caches.
