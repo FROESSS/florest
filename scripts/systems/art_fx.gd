@@ -290,3 +290,43 @@ static func _bone(img: Image, x: int, y: int, rng: RandomNumberGenerator) -> voi
 		_blend(img, x + k, y + (k / 4), Color(0.86, 0.82, 0.7, 0.95))
 	_blend(img, x - 1, y, Color(0.9, 0.86, 0.75, 0.95))
 	_blend(img, x + 5, y + 1, Color(0.9, 0.86, 0.75, 0.95))
+
+
+## Microdetalhes cinematográficos determinísticos: manchas, fragmentos e marcas de uso.
+## O passe só toca pixels de chão e mantém o layout/colisão da sala intactos.
+static func cinematic_floor_detail(img: Image, wall: PackedByteArray, w: int, h: int, theme_name: String, seed_v: int, density: float = 0.16) -> void:
+	if img == null or w <= 0 or h <= 0 or density <= 0.0:
+		return
+	var rng := _rng(seed_v ^ 0x35a7c91)
+	var count := clampi(int(w * h * density), 1, 120)
+	for i in count:
+		var tx := rng.randi_range(1, maxi(1, w - 2))
+		var ty := rng.randi_range(2, maxi(2, h - 2))
+		if wall[ty * w + tx] == 1:
+			continue
+		var x := tx * T + rng.randi_range(2, 13)
+		var y := ty * T + rng.randi_range(3, 13)
+		var length := rng.randi_range(2, 6)
+		match theme_name:
+			"lab":
+				# Vidro e pequenas marcas de arrasto no piso clínico.
+				for k in length:
+					_blend(img, x + k, y + (k % 2), Color(0.72, 0.82, 0.84, 0.42))
+				if i % 3 == 0:
+					_disc(img, x, y + 2, 1.8, Color(0.35, 0.28, 0.22, 0.22))
+			"organico":
+				# Pequenos pontos úmidos com reflexo rosado.
+				_disc(img, x, y, rng.randf_range(1.5, 3.0), Color(0.18, 0.035, 0.07, 0.48))
+				_blend(img, x - 1, y - 1, Color(0.92, 0.42, 0.52, 0.5))
+			"exterior":
+				# Folhas e gravetos, em vez de ruído uniforme.
+				for k in length:
+					_blend(img, x + k, y - (k / 3), Color(0.36, 0.52, 0.24, 0.78))
+				_blend(img, x + 1, y + 1, Color(0.72, 0.68, 0.42, 0.5))
+			_:
+				# Poeira, marcas de calçado e lascas de madeira/concreto.
+				var dark := Color(0.10, 0.085, 0.07, 0.28)
+				for k in length:
+					_blend(img, x + k, y + (k / 3), dark)
+				if i % 4 == 0:
+					_blend(img, x + 1, y - 1, Color(0.78, 0.68, 0.52, 0.38))
