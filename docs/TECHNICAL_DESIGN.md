@@ -54,3 +54,10 @@ TileArt builds the base room texture and calls ArtFX for floor zones, decay, ove
 PixelArt.character_image calls GraphicsRefinement.enhance_character after drawing and outlining each sprite. It identifies the style base colors to add fabric, skin and hair variation without blurring the silhouette. TileArt.prop calls enhance_prop after the existing prop finish.
 
 The layer preserves 16 px tiles and the pixel-perfect viewport. It adds no world nodes and does not modify collisions. The extra cost occurs while textures and animation frames are generated, using the existing prop and animation caches.
+## Campanha estendida (Sessões 2–11)
+
+data/campaign/campaign.json é o catálogo canônico dos 100 capítulos da campanha. NarrativeManager carrega s02.json até s11.json, mesclando capítulos, salas, documentos, puzzles, memórias e cartões de fim de sessão. Os capítulos numéricos usam N*100+M (por exemplo, 301 = Sessão 3, Capítulo 1).
+
+Cada capítulo da expansão associa uma sala construída por dados, pontos de interesse, pistas, registro de história, recursos e uma saída protegida por flags. Há puzzles dos tipos código, ordem e toggles, e capítulos de campo usam três sinalizadores interdependentes. EffectRunner suporta o efeito evo_unlock; a sequência de fim de sessão grava o progresso e avança para o primeiro capítulo da sessão seguinte quando ele está carregado.
+
+Os desbloqueios de evolução são definidos nos marcos 306, 407, 504, 508, 607 e 910. A Sessão 2 não pode desbloquear evoluções. A Sessão 11 prepara o estado da escolha final sem alterar as regras dos quatro finais existentes.

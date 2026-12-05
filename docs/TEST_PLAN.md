@@ -13,9 +13,9 @@
 | `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
 | `e4` | Buracos do Morador: regras de criação (sem duplicar, espaçamento, limite 8/24, sem cortar rotas), persistência/save, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
 | `e5` | Acabamento visual: paleta/variação das 21 texturas de sala, ausência de props genéricos, 6 quadros de caminhada/corrida, silhuetas distintas |
-| `e6` | Pistas distribuídas e dedutíveis de cada puzzle, nenhum documento/memória órfão, revelação gradual da história, transições de capítulo (dados, reprodução real e autosave) |
+| `e6` | Pistas distribuídas, dedutibilidade, nenhum documento/memória órfão (23 memórias), história gradual e transições de capítulo |
 | `e7` | Remapeamento de teclado e gamepad: InputMap, conflitos/trocas, Esc, alternativas, persistência, corrupção segura, UI das duas abas e analógico esquerdo |
-| `campaign` | 100 capítulos catalogados (fichas completas), honestidade do controle de progresso (nada consta implementado sem existir), modo campanha (decisão da Parte I → cap. 201), save com capítulo >5, **Sessão 2 inteira jogada de ponta a ponta**, objetos empurráveis, fumaça, inimigos humanos, ausência de evoluções na Sessão 2 |
+| `campaign` | 100 capítulos catalogados e carregados; 105 capítulos totais (5 originais + 100 de campanha); 90 salas novas para 100 capítulos da campanha; fichas e progresso sincronizados; decisão do cap. 5 → 201; Sessões 2–11 percorridas automaticamente; conclusão e cartões de sessão; puzzles/objetivos, seis marcos de evolução, finalização e requisito secreto |
 | `evo` | As 6 evoluções: regras de desbloqueio por sessão, energia/recarga, efeito e efeito colateral de cada uma, aba do diário, persistência |
 | `walkthrough` | Joga os 5 capítulos de ponta a ponta (6 variantes) com as interações reais, confirma portas trancadas, progresso, 10 memórias e que **os 4 finais** são alcançáveis |
 

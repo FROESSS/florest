@@ -1,3 +1,28 @@
+## O Orfanato das Coisas Perdidas v2.0.0 — campanha completa
+
+Como jogar: extraia o ZIP portátil e execute Orfanato.exe. A campanha completa está disponível no menu inicial.
+
+### Campanha
+- As Sessões 3–11 adicionam 90 novos capítulos e 90 salas navegáveis.
+- A campanha principal percorre 100 capítulos nas Sessões 2–11, além da história original de cinco capítulos.
+- Cada fim de sessão exibe o cartão de encerramento, salva o progresso e avança automaticamente para a sessão seguinte.
+- Os novos capítulos contêm 72 puzzles (código, ordenação e toggles), 18 objetivos de três sinalizadores, 360 documentos e 10 memórias adicionais.
+- Foram integrados objetivos, recursos de sobrevivência, esconderijos, ameaças, fumaça, câmera e objetos empurráveis conforme as fichas.
+- As seis evoluções desbloqueiam nos marcos 306, 407, 504, 508, 607 e 910.
+- A Sessão 11 conduz à escolha final, mantendo as quatro rotas de finalização e os requisitos do final secreto.
+
+### Sistemas e qualidade
+- Remapeamento de teclado e gamepad, com alternativas, conflitos, troca de botões e persistência.
+- Atmosfera procedural por sala, áudio contextual por piso e reação da Cuidadora a ruídos repetidos.
+- Bateria completa executada nesta revisão: **4.938 verificações OK, zero falhas**; a suíte de expansão de campanha, executada à parte, aprovou 2.078 verificações.
+
+### Escopo e limitações
+- As 90 salas novas são construídas proceduralmente e por dados a partir dos sistemas existentes; não são fases artesanais desenhadas individualmente.
+- Arte e áudio continuam procedurais, em nível de protótipo avançado.
+- Não houve playtest humano nesta rodada. O gamepad passou por eventos simulados; ainda falta validação com controle físico.
+
+---
+
 ## O Orfanato das Coisas Perdidas v1.3.0 — atmosfera, IA e controles
 
 **Como jogar:** baixe o ZIP, extraia tudo numa pasta e execute `Orfanato.exe`. Não precisa instalar nada.

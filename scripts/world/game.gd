@@ -393,7 +393,7 @@ func _on_captured(by: String) -> void:
 	GameManager.toast.emit(LocalizationManager.t("game.captured"))
 
 func run_ending(ending_id: String) -> void:
-	if GameManager.campaign_mode and NarrativeManager.chapters_db.has(201) and NarrativeManager.cutscenes_db.has("arc1_" + ending_id):
+	if GameManager.campaign_mode and GameManager.chapter <= 5 and NarrativeManager.chapters_db.has(201) and NarrativeManager.cutscenes_db.has("arc1_" + ending_id):
 		await _arc1_transition(ending_id)
 		return
 	GameManager.ended = ending_id
@@ -413,14 +413,17 @@ func _arc1_transition(ending_id: String) -> void:
 	await memory.play_cutscene("arc1_" + ending_id)
 	await goto_chapter(201)
 
-## Fim de sessão: cartão, progresso salvo e retorno ao menu (a próxima sessão ainda não existe → mensagem honesta).
+## Fim de sessão: exibe o cartão, salva o progresso e avança automaticamente para a próxima sessão disponível.
 func run_session_end(n: int) -> void:
 	NarrativeManager.set_flag("session_%d_done" % n, true)
 	GameManager.session_ended = n
 	await SceneManager.fade_out(0.8)
 	await memory.play_cutscene("session_end_%d" % n)
 	SaveManager.save_to("auto")
-	if not GameManager.test_mode:
+	var next_chapter := (n + 1) * 100 + 1
+	if NarrativeManager.chapters_db.has(next_chapter):
+		await goto_chapter(next_chapter)
+	elif not GameManager.test_mode:
 		SceneManager.goto_menu()
 
 # ---------- Objetos empurráveis, zonas de efeito e câmera ----------
