@@ -53,3 +53,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Bateria integrada: 11.111 verificações OK, zero falhas.
 - [x] Build Windows 2.0.0 exportada; smoke test com código 0; ZIP portátil extraído e hash verificado.
 - [ ] Validação humana e com gamepad físico continuam pendentes.
+
+## Rodada 2.1 — acabamento audiovisual procedural
+- [x] Passe de microdetalhes por material no piso, com semente por sala e densidade configurável; sem alterações em colisões/navmesh.
+- [x] Quatro novas camadas Foley sintetizadas: metal rangendo, gotejamento de cano, rádio estático e tecido.
+- [x] Diretor de atmosfera ampliado com eventos posicionais de metal, gotejamento e rádio.
+- [ ] Importação, suíte automatizada e exportação Windows pendentes: computador X99-PC estava offline durante esta rodada; não declarar build 2.1 validada até executar Godot 4.4.1.
