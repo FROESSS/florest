@@ -75,6 +75,7 @@ static func build_room(room_id: String, theme_name: String, wall: PackedByteArra
 	_decals(img, theme_name, wall, w, h, decals, seed_v)
 	ArtFX.clutter(img, theme_name, wall, w, h, extra.get("avoid", []), seed_v, float(extra.get("clutter", 0.05)))
 	ArtFX.overgrowth(img, wall, w, h, float(extra.get("overgrowth", 0.0)), seed_v)
+	ArtFX.cinematic_floor_detail(img, wall, w, h, theme_name, seed_v, float(extra.get("micro_detail", 0.16)))
 	GraphicsRefinement.finish_room(img, wall, w, h, theme_name, seed_v, float(extra.get("detail_level", 1.0)))
 	return PixelArt.tex(img)
 
