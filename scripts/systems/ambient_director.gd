@@ -102,7 +102,7 @@ func _play_contextual_event() -> void:
 	var sound := "whisper"
 	var subtitle := "[Sussurro distante]"
 	var volume := -18.0
-	match _rng.randi_range(0, 5):
+	match _rng.randi_range(0, 8):
 		0:
 			sound = "whisper"
 			subtitle = "[Uma voz atravessa o corredor]"
@@ -126,4 +126,16 @@ func _play_contextual_event() -> void:
 			sound = "drop"
 			subtitle = "[Algo caiu em outra sala]"
 			volume = -20.0
+		6:
+			sound = "metal_creak"
+			subtitle = "[Metal range lentamente]"
+			volume = -23.0
+		7:
+			sound = "pipe_drip"
+			subtitle = ""
+			volume = -17.0
+		8:
+			sound = "radio_static"
+			subtitle = "[Um rádio chia ao longe]"
+			volume = -24.0
 	AudioManager.play_at(sound, event_pos, volume, subtitle)
