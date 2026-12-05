@@ -11,7 +11,13 @@ const DATA_DOCS := "res://data/documents/documents.json"
 const DATA_DIALOGUE := "res://data/dialogue/dialogue.json"
 const DATA_PUZZLES := "res://data/puzzles/puzzles.json"
 const CAMPAIGN_META := "res://data/campaign/campaign.json"
-const CAMPAIGN_FILES := ["res://data/campaign/s02.json"]
+const CAMPAIGN_FILES := [
+	"res://data/campaign/s02.json", "res://data/campaign/s03.json",
+	"res://data/campaign/s04.json", "res://data/campaign/s05.json",
+	"res://data/campaign/s06.json", "res://data/campaign/s07.json",
+	"res://data/campaign/s08.json", "res://data/campaign/s09.json",
+	"res://data/campaign/s10.json", "res://data/campaign/s11.json",
+]
 const CHAPTER_FILES := [
 	"res://data/chapters/chapter_1.json", "res://data/chapters/chapter_2.json",
 	"res://data/chapters/chapter_3.json", "res://data/chapters/chapter_4.json",
@@ -119,10 +125,10 @@ func load_all() -> void:
 func chapter_label(id: int) -> String:
 	if id < 100:
 		return "Capítulo %d" % id
-	return "Sessão %d — Capítulo %d" % [id / 100, id % 100]
+	return "Sessão %d — Capítulo %d" % [floori(id / 100.0), posmod(id, 100)]
 
 func session_of(id: int) -> int:
-	return 1 if id < 100 else id / 100
+	return 1 if id < 100 else floori(id / 100.0)
 
 func previous_chapter(id: int) -> int:
 	if id < 100:

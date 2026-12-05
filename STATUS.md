@@ -8,9 +8,9 @@ Base: v1.0.0 publicada. Esta rodada: correção/expansão (prompt de aperfeiçoa
 - [x] E3 Sobrevivência: estamina (18/s, exaustão, regen lenta sob perigo), ferimentos 0–3 (golpe do Morador fere; só ferimento grave + golpe = morte), kits pequeno/grande (H ou inventário), armadilhas sinalizadas, cura natural, 20 kits distribuídos. Testes: `tests/suite_e3.gd`
 - [x] E4 Morador: buracos persistentes (cap 8/sala, 24 total, sem duplicar, sem cortar rotas), fuga por luz sustentada/golpe/tempo/zona/escondido, cava a cada 2ª fuga, retorno ≥18 s e ≥130 px com abertura sinalizada, intervalo encurta com mais buracos, save/load. Testes: `tests/suite_e4.gd`
 - [x] E5 Visual: zonas de piso (tabuleiro/carpete/concreto), deterioração e rachaduras nas paredes, vigas/canos, teias, crescimento orgânico (tentáculos/veias) por sala, objetos soltos, props com sujeira/ferrugem e novos (mesa redonda, balcão, fogão, planta, buraco, armadilha, kit), sprites com rosto/sombreamento e caminhada/corrida de 6 quadros, Morador com mais detalhes + animação de afundar, lanterna com sombras (oclusores) e poeira. Referência de atmosfera: imagem enviada (sem copiar assets). Testes: `tests/suite_e5.gd`
-- [x] E6 Narrativa e transições: puzzles com pistas em salas diferentes (dificuldade progressiva), 12 novos documentos (3 gravações), 3 memórias novas (13 no total; secreto exige ≥10), eventos ambientais, proposta de conexão no NARRATIVE_BIBLE, transições (cartão de fim + título + descrição + som + cena própria + autosave). Testes: `tests/suite_e6.gd`
+- [x] E6 Narrativa e transições da história original: puzzles com pistas distribuídas, documentos e memórias; cartões de capítulo e autosave. A campanha estendida adiciona dez memórias e mantém o final secreto alcançável (23 memórias totais). Testes: `tests/suite_e6.gd`
 - [x] E7 Remapeamento: 11 ações com 2 teclas, conflito/troca, Esc reservada, restaurar padrões, persistência (`[controls]` em settings.cfg) e UI. Testes: `tests/suite_e7.gd`
-- [ ] E8 Validação e release
+- [x] E8 Validação automatizada, exportação Windows 2.0.0, smoke test e ZIP portátil: concluídos. Bateria integrada: **11.111 verificações OK, zero falhas**.
 
 ## Decisões técnicas
 - Morte NÃO recarrega save: preserva progresso e reposiciona Elias em ponto de recuperação (≥150 px de inimigos, ≥130 px de aberturas do Morador) — `scripts/systems/recovery.gd`; `recovery` por sala em JSON quando os spawns não bastam.
@@ -24,13 +24,38 @@ Base: v1.0.0 publicada. Esta rodada: correção/expansão (prompt de aperfeiçoa
 - Nenhum teste manual com jogador humano; áudio não ouvido.
 
 ## Próxima tarefa
-E8: validação final, versão 1.1.0, release.
+v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Próximo passo recomendado: playtest humano e conferência do gamepad físico.
 
 
 ## Rodada "100 capítulos" (campanha)
 - [x] Fase 1 auditoria (`docs/CAMPANHA_AUDITORIA.md`) · [x] Fase 2 fichas dos 100 capítulos (`docs/campanha/sessao_XX.md`, `data/campaign/campaign.json`, gerados por `tools/gen_campaign.py` a partir de `tools/campaign_data.py` + `data/campaign/progress.json`)
 - [x] Arquitetura: capítulos 1–5 = Sessão 1 (legado); Sessão N, cap. M = `N*100+M`; `NarrativeManager` carrega `data/campaign/sNN.json`; modo **História original** vs **Campanha completa** (a decisão do cap. 5 leva ao 201 via `arc1_*`); `session_end`; `peek`; objetos empurráveis; zonas de fumaça; inimigos humanos (`style`).
 - [x] **Sessão 2 (201–210) implementada e TESTADA** (16 salas; geradas por `tools/gen_s02a/b/c.py` → `tools/build_s02.py` → `data/campaign/s02.json`). Estado: TESTADO (execução automatizada de ponta a ponta), não CONCLUÍDO (falta teste humano).
-- [x] Evoluções (`EvolutionManager`, `data/evolutions.json`): IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA — motor, energia, recarga, efeitos colaterais, aba no diário, teclas Q/R; **bloqueadas na Sessão 2** (testado). Ainda NÃO há desbloqueio no jogo (Sessão 3 é planejada).
-- [ ] Sessões 3–11 (90 capítulos): PLANEJADAS (fichas prontas, nada implementado).
-- Como continuar: copiar o padrão `tools/gen_s02*.py` para a Sessão 3 (`data/campaign/s03.json`, adicionar a `CAMPAIGN_FILES`), marcar `progress.json`, rodar `tools/gen_campaign.py` e `suite_campaign`.
+- [x] Evoluções (`EvolutionManager`, `data/evolutions.json`): seis habilidades com energia, recarga e efeitos colaterais; desbloqueios nos marcos 306, 407, 504, 508, 607 e 910. Sessão 2 permanece sem desbloqueios.
+- [x] Sessões 3–11: 90 capítulos e 90 salas implementados por dados; percurso automatizado integrado à campanha 2–11.
+- Como reconstruir/estender: atualizar o catálogo `data/campaign/campaign.json`, executar `tools/build_campaign_full.js`, corrigir/validar a geração, sincronizar fichas com `tools/sync_campaign_docs.js` e rodar a bateria completa antes de marcar progresso como testado.
+
+## Rodada 1.3.0 — atmosfera, inteligência e gamepad
+- [x] `AmbientDirector`: poeira procedural por tema, eventos sonoros posicionais limitados à sala e respeito às opções de acessibilidade.
+- [x] Áudio contextual de passos por superfície (madeira, laboratório, exterior e orgânico), mantendo os mesmos raios de ruído.
+- [x] Cuidadora reconhece ruídos repetidos na mesma região (janela de 5 s / 48 px) e passa a investigar mais cedo.
+- [x] Remapeamento de gamepad na aba `Configurações → Controles → Controle`: botões principais/alternativos, detecção/troca de conflitos, persistência e analógico esquerdo para movimento.
+- [x] Testes focados: `e7` 101 OK; `systems` 96 OK; `ai` 37 OK.
+- [x] Suíte completa: 4.938 verificações OK, zero falhas; exportação Windows OK e smoke test do EXE com código 0.
+- [ ] Falta validação presencial com controle físico e jogadores humanos.
+- [x] Sessões 3–11 implementadas; 100 capítulos de campanha (Sessões 2–11) integrados.
+
+## Rodada 2.0.0 — campanha completa
+- [x] Sessões 3–11 adicionadas: 90 capítulos e 90 salas, usando os sistemas existentes de interação, IA, puzzles e arte procedural.
+- [x] NarrativeManager carrega s02–s11; cartões de sessão salvam o progresso e avançam automaticamente.
+- [x] Seis marcos de evolução implementados e testados; Sessão 2 permanece sem desbloqueios.
+- [x] Percurso automatizado da expansão: 2.078 verificações OK, 0 falhas.
+- [x] Bateria integrada: 11.111 verificações OK, zero falhas.
+- [x] Build Windows 2.0.0 exportada; smoke test com código 0; ZIP portátil extraído e hash verificado.
+- [ ] Validação humana e com gamepad físico continuam pendentes.
+
+## Rodada 2.1 — acabamento audiovisual procedural
+- [x] Passe de microdetalhes por material no piso, com semente por sala e densidade configurável; sem alterações em colisões/navmesh.
+- [x] Quatro novas camadas Foley sintetizadas: metal rangendo, gotejamento de cano, rádio estático e tecido.
+- [x] Diretor de atmosfera ampliado com eventos posicionais de metal, gotejamento e rádio.
+- [ ] Importação, suíte automatizada e exportação Windows pendentes: computador X99-PC estava offline durante esta rodada; não declarar build 2.1 validada até executar Godot 4.4.1.

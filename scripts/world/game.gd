@@ -14,6 +14,7 @@ var book: BookUI
 var memory: MemoryUI
 var pause: PauseUI
 var runner: EffectRunner
+var ambient_director: AmbientDirector
 var target: Interactable = null
 var changing_room: bool = false
 var spawned_enemies: Dictionary = {}
@@ -78,6 +79,9 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	changing_room = true
 	if fade and room != null:
 		await SceneManager.fade_out(0.3)
+	if ambient_director != null and is_instance_valid(ambient_director):
+		ambient_director.queue_free()
+		ambient_director = null
 	if room != null:
 		room.queue_free()
 		room = null
@@ -115,6 +119,10 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	camera.reset_smoothing()
 	_spawn_enemies()
 	spawn_clara()
+	ambient_director = AmbientDirector.new()
+	ambient_director.name = "AmbientDirector"
+	add_child(ambient_director)
+	ambient_director.setup(room, player)
 	AudioManager.set_ambient(str(room.spec.get("ambient_sound", "amb_house")))
 	hud.set_hidden(false)
 	changing_room = false
@@ -385,7 +393,7 @@ func _on_captured(by: String) -> void:
 	GameManager.toast.emit(LocalizationManager.t("game.captured"))
 
 func run_ending(ending_id: String) -> void:
-	if GameManager.campaign_mode and NarrativeManager.chapters_db.has(201) and NarrativeManager.cutscenes_db.has("arc1_" + ending_id):
+	if GameManager.campaign_mode and GameManager.chapter <= 5 and NarrativeManager.chapters_db.has(201) and NarrativeManager.cutscenes_db.has("arc1_" + ending_id):
 		await _arc1_transition(ending_id)
 		return
 	GameManager.ended = ending_id
@@ -405,14 +413,17 @@ func _arc1_transition(ending_id: String) -> void:
 	await memory.play_cutscene("arc1_" + ending_id)
 	await goto_chapter(201)
 
-## Fim de sessão: cartão, progresso salvo e retorno ao menu (a próxima sessão ainda não existe → mensagem honesta).
+## Fim de sessão: exibe o cartão, salva o progresso e avança automaticamente para a próxima sessão disponível.
 func run_session_end(n: int) -> void:
 	NarrativeManager.set_flag("session_%d_done" % n, true)
 	GameManager.session_ended = n
 	await SceneManager.fade_out(0.8)
 	await memory.play_cutscene("session_end_%d" % n)
 	SaveManager.save_to("auto")
-	if not GameManager.test_mode:
+	var next_chapter := (n + 1) * 100 + 1
+	if NarrativeManager.chapters_db.has(next_chapter):
+		await goto_chapter(next_chapter)
+	elif not GameManager.test_mode:
 		SceneManager.goto_menu()
 
 # ---------- Objetos empurráveis, zonas de efeito e câmera ----------

@@ -388,7 +388,7 @@
 							13
 						]
 					],
-					"overgrowth": 0.0,
+					"overgrowth": 0,
 					"clutter": 0.07,
 					"triggers": [
 						{
@@ -781,7 +781,7 @@
 								]
 							],
 							"style": "vigia",
-							"vision": 1.0
+							"vision": 1
 						}
 					],
 					"recovery": [
@@ -794,7 +794,7 @@
 							3
 						]
 					],
-					"overgrowth": 0.0,
+					"overgrowth": 0,
 					"clutter": 0.06,
 					"triggers": [
 						{
@@ -1178,7 +1178,7 @@
 							14
 						]
 					],
-					"overgrowth": 0.0,
+					"overgrowth": 0,
 					"clutter": 0.06
 				}
 			}
@@ -2018,7 +2018,7 @@
 							4
 						]
 					],
-					"overgrowth": 0.0,
+					"overgrowth": 0,
 					"clutter": 0.05
 				},
 				"s2c05_vigilancia": {
@@ -4477,7 +4477,7 @@
 											34,
 											13
 										],
-										"seconds": 3.0,
+										"seconds": 3,
 										"text": "No acesso à cidade, um portão aberto e uma sombra parada logo depois."
 									}
 								},
@@ -5384,12 +5384,12 @@
 		},
 		"session_end_2": {
 			"title": "FIM DA SESSÃO 2 — CINZAS DE UM PASSADO",
-			"subtitle": "A Sessão 3 (A Cidade que Não Dorme) ainda está em desenvolvimento.",
+			"subtitle": "A cidade deixou de ser apenas uma promessa.",
 			"scene": "title_2",
 			"sound": "chapter",
 			"lines": [
-				"Elias chegou à cidade.",
-				"O que ele encontrar lá ainda não foi escrito neste jogo."
+				"Elias atravessa o limite da cidade.",
+				"Há pessoas por trás das janelas. E alguém já sabe que ele chegou."
 			]
 		}
 	},

@@ -196,6 +196,8 @@ func _run_one(e: Dictionary) -> void:
 		await _run_final_choice()
 	if e.has("ending"):
 		await game.run_ending(str(e["ending"]))
+	if e.has("evo_unlock"):
+		EvolutionManager.unlock(str(e["evo_unlock"]))
 
 func _autosave() -> void:
 	if GameManager.is_chased() or GameManager.ended != "" or game.changing_room:

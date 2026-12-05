@@ -13,6 +13,7 @@ func run() -> void:
 	await _test_patrol_noise_search_return()
 	await _test_vision_chase_capture()
 	await _test_hiding_rules()
+	await _test_repeated_noise_escalates()
 	await _test_resident()
 	Engine.time_scale = 1.0
 
@@ -200,4 +201,19 @@ func _test_resident() -> void:
 	room2.queue_free()
 	b["player"].queue_free()
 	NarrativeManager.reset()
+	await get_tree().process_frame
+
+func _test_repeated_noise_escalates() -> void:
+	var arena := await TestHelpers.make_arena(self, "c1_corredor", Vector2i(4, 6))
+	var room: Room = arena["room"]
+	var player: Player = arena["player"]
+	var enemy := _caretaker(arena, Vector2i(11, 6), [[11, 6], [13, 6]])
+	var noise_pos := enemy.position + Vector2(22, 0)
+	GameManager.emit_noise(noise_pos, 120.0, "object")
+	t.check(enemy.state == Caretaker.S.SUSPICIOUS, "primeiro ruído próximo gera suspeita")
+	GameManager.emit_noise(noise_pos + Vector2(8, 4), 120.0, "object")
+	t.check(enemy.state == Caretaker.S.INVESTIGATE, "ruídos repetidos na mesma área aceleram a investigação")
+	enemy.queue_free()
+	room.queue_free()
+	player.queue_free()
 	await get_tree().process_frame

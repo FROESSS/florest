@@ -172,6 +172,7 @@ static func character_image(style_name: String, dir: String, anim: String, fr: i
 		"up": _draw_front(img2, st, p, twitch, true)
 		_: _draw_front(img2, st, p, twitch, false)
 	outline(img2)
+	GraphicsRefinement.enhance_character(img2, st, style_name, dir, anim, fr)
 	return img2
 
 static func _draw_front(img: Image, st: Dictionary, p: Dictionary, twitch: int, back: bool) -> void:

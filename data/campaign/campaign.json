@@ -209,7 +209,7 @@
 			"threat": "patrulhas urbanas",
 			"evolution": "",
 			"next": "s3c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c02",
@@ -224,7 +224,7 @@
 			"threat": "ruído de portas atrai inimigos",
 			"evolution": "",
 			"next": "s3c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c03",
@@ -239,7 +239,7 @@
 			"threat": "ameaça sensível à iluminação",
 			"evolution": "",
 			"next": "s3c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c04",
@@ -254,7 +254,7 @@
 			"threat": "ameaça que usa os túneis",
 			"evolution": "",
 			"next": "s3c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c05",
@@ -269,7 +269,7 @@
 			"threat": "—",
 			"evolution": "(sem desbloqueio ainda)",
 			"next": "s3c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c06",
@@ -284,7 +284,7 @@
 			"threat": "inimigo afastável",
 			"evolution": "desbloqueia IMPULSO",
 			"next": "s3c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c07",
@@ -299,7 +299,7 @@
 			"threat": "perseguidores coordenados",
 			"evolution": "IMPULSO",
 			"next": "s3c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c08",
@@ -314,7 +314,7 @@
 			"threat": "ameaças sensíveis a ruído",
 			"evolution": "indícios de RESSONÂNCIA",
 			"next": "s3c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c09",
@@ -329,7 +329,7 @@
 			"threat": "presença infantil",
 			"evolution": "",
 			"next": "s3c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s3c10",
@@ -344,7 +344,7 @@
 			"threat": "perseguição final",
 			"evolution": "IMPULSO",
 			"next": "s4c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c01",
@@ -359,7 +359,7 @@
 			"threat": "ameaça pelos sons do elevador",
 			"evolution": "",
 			"next": "s4c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c02",
@@ -374,7 +374,7 @@
 			"threat": "ameaça reage a objetos movidos",
 			"evolution": "",
 			"next": "s4c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c03",
@@ -389,7 +389,7 @@
 			"threat": "memórias instáveis",
 			"evolution": "",
 			"next": "s4c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c04",
@@ -404,7 +404,7 @@
 			"threat": "ameaça reage à energia",
 			"evolution": "",
 			"next": "s4c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c05",
@@ -419,7 +419,7 @@
 			"threat": "ameaça usa reflexos",
 			"evolution": "",
 			"next": "s4c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c06",
@@ -434,7 +434,7 @@
 			"threat": "criatura do experimento",
 			"evolution": "",
 			"next": "s4c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c07",
@@ -449,7 +449,7 @@
 			"threat": "ameaça que cerca",
 			"evolution": "RESSONÂNCIA (opcional)",
 			"next": "s4c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c08",
@@ -464,7 +464,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s4c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c09",
@@ -479,7 +479,7 @@
 			"threat": "inimigo antecipa movimentos",
 			"evolution": "",
 			"next": "s4c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s4c10",
@@ -494,7 +494,7 @@
 			"threat": "novas ameaças em áreas conhecidas",
 			"evolution": "evoluções defensivas",
 			"next": "s5c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c01",
@@ -509,7 +509,7 @@
 			"threat": "ameaças na vegetação",
 			"evolution": "",
 			"next": "s5c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c02",
@@ -524,7 +524,7 @@
 			"threat": "rastreador",
 			"evolution": "",
 			"next": "s5c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c03",
@@ -539,7 +539,7 @@
 			"threat": "ameaça por ruído",
 			"evolution": "",
 			"next": "s5c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c04",
@@ -554,7 +554,7 @@
 			"threat": "ameaça guiada por som",
 			"evolution": "RESSONÂNCIA",
 			"next": "s5c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c05",
@@ -569,7 +569,7 @@
 			"threat": "patrulha externa",
 			"evolution": "",
 			"next": "s5c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c06",
@@ -584,7 +584,7 @@
 			"threat": "ameaça na água/margem",
 			"evolution": "",
 			"next": "s5c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c07",
@@ -599,7 +599,7 @@
 			"threat": "reage a equipamentos ativos",
 			"evolution": "",
 			"next": "s5c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c08",
@@ -614,7 +614,7 @@
 			"threat": "ameaça adaptada",
 			"evolution": "INSTINTO",
 			"next": "s5c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c09",
@@ -629,7 +629,7 @@
 			"threat": "criatura que muda de posição",
 			"evolution": "evoluções defensivas",
 			"next": "s5c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s5c10",
@@ -644,7 +644,7 @@
 			"threat": "inimigos ocupam o refúgio",
 			"evolution": "",
 			"next": "s6c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c01",
@@ -659,7 +659,7 @@
 			"threat": "patrulhas",
 			"evolution": "",
 			"next": "s6c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c02",
@@ -674,7 +674,7 @@
 			"threat": "guardas que investigam",
 			"evolution": "",
 			"next": "s6c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c03",
@@ -689,7 +689,7 @@
 			"threat": "percepção por visão e audição",
 			"evolution": "RESSONÂNCIA",
 			"next": "s6c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c04",
@@ -704,7 +704,7 @@
 			"threat": "patrulhas mudam ao cortar comunicação",
 			"evolution": "",
 			"next": "s6c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c05",
@@ -719,7 +719,7 @@
 			"threat": "verificadores de equipamento",
 			"evolution": "",
 			"next": "s6c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c06",
@@ -734,7 +734,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s6c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c07",
@@ -749,7 +749,7 @@
 			"threat": "reforços",
 			"evolution": "IMPULSO/DESCARGA",
 			"next": "s6c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c08",
@@ -764,7 +764,7 @@
 			"threat": "portas que bloqueiam rotas",
 			"evolution": "",
 			"next": "s6c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c09",
@@ -779,7 +779,7 @@
 			"threat": "cerco coordenado",
 			"evolution": "",
 			"next": "s6c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s6c10",
@@ -794,7 +794,7 @@
 			"threat": "perseguição final",
 			"evolution": "",
 			"next": "s7c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c01",
@@ -809,7 +809,7 @@
 			"threat": "patrulha na passagem",
 			"evolution": "",
 			"next": "s7c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c02",
@@ -824,7 +824,7 @@
 			"threat": "ocupantes",
 			"evolution": "",
 			"next": "s7c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c03",
@@ -839,7 +839,7 @@
 			"threat": "inimigos nas sombras",
 			"evolution": "INSTINTO",
 			"next": "s7c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c04",
@@ -854,7 +854,7 @@
 			"threat": "ameaça nos trilhos",
 			"evolution": "",
 			"next": "s7c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c05",
@@ -869,7 +869,7 @@
 			"threat": "ocupantes",
 			"evolution": "",
 			"next": "s7c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c06",
@@ -884,7 +884,7 @@
 			"threat": "reage à iluminação",
 			"evolution": "",
 			"next": "s7c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c07",
@@ -899,7 +899,7 @@
 			"threat": "ameaças alternativas",
 			"evolution": "",
 			"next": "s7c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c08",
@@ -914,7 +914,7 @@
 			"threat": "ameaça usa bancas",
 			"evolution": "",
 			"next": "s7c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c09",
@@ -929,7 +929,7 @@
 			"threat": "atraída por transmissões",
 			"evolution": "",
 			"next": "s7c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s7c10",
@@ -944,7 +944,7 @@
 			"threat": "encontro importante",
 			"evolution": "",
 			"next": "s8c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c01",
@@ -959,7 +959,7 @@
 			"threat": "reage a estantes movidas",
 			"evolution": "",
 			"next": "s8c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c02",
@@ -974,7 +974,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s8c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c03",
@@ -989,7 +989,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s8c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c04",
@@ -1004,7 +1004,7 @@
 			"threat": "interfere na energia",
 			"evolution": "",
 			"next": "s8c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c05",
@@ -1019,7 +1019,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s8c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c06",
@@ -1034,7 +1034,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s8c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c07",
@@ -1049,7 +1049,7 @@
 			"threat": "manifestação experimental",
 			"evolution": "",
 			"next": "s8c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c08",
@@ -1064,7 +1064,7 @@
 			"threat": "tensão",
 			"evolution": "",
 			"next": "s8c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c09",
@@ -1079,7 +1079,7 @@
 			"threat": "interrupção",
 			"evolution": "",
 			"next": "s8c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s8c10",
@@ -1094,7 +1094,7 @@
 			"threat": "ameaça da instalação",
 			"evolution": "",
 			"next": "s9c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c01",
@@ -1109,7 +1109,7 @@
 			"threat": "baixa visibilidade",
 			"evolution": "",
 			"next": "s9c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c02",
@@ -1124,7 +1124,7 @@
 			"threat": "patrulhas",
 			"evolution": "defensivas",
 			"next": "s9c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c03",
@@ -1139,7 +1139,7 @@
 			"threat": "ameaças do local",
 			"evolution": "",
 			"next": "s9c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c04",
@@ -1154,7 +1154,7 @@
 			"threat": "reage a temperatura/energia",
 			"evolution": "",
 			"next": "s9c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c05",
@@ -1169,7 +1169,7 @@
 			"threat": "manifestação",
 			"evolution": "",
 			"next": "s9c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c06",
@@ -1184,7 +1184,7 @@
 			"threat": "instabilidade",
 			"evolution": "",
 			"next": "s9c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c07",
@@ -1199,7 +1199,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s9c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c08",
@@ -1214,7 +1214,7 @@
 			"threat": "ameaças resistentes",
 			"evolution": "todas",
 			"next": "s9c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c09",
@@ -1229,7 +1229,7 @@
 			"threat": "ameaça força a saída",
 			"evolution": "",
 			"next": "s9c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s9c10",
@@ -1244,7 +1244,7 @@
 			"threat": "perseguição",
 			"evolution": "",
 			"next": "s10c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c01",
@@ -1259,7 +1259,7 @@
 			"threat": "reage à energia",
 			"evolution": "",
 			"next": "s10c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c02",
@@ -1274,7 +1274,7 @@
 			"threat": "perigos dinâmicos",
 			"evolution": "todas",
 			"next": "s10c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c03",
@@ -1289,7 +1289,7 @@
 			"threat": "usa transmissões",
 			"evolution": "",
 			"next": "s10c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c04",
@@ -1304,7 +1304,7 @@
 			"threat": "tensão",
 			"evolution": "",
 			"next": "s10c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c05",
@@ -1319,7 +1319,7 @@
 			"threat": "padrões combinados",
 			"evolution": "todas",
 			"next": "s10c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c06",
@@ -1334,7 +1334,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s10c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c07",
@@ -1349,7 +1349,7 @@
 			"threat": "perseguição",
 			"evolution": "",
 			"next": "s10c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c08",
@@ -1364,7 +1364,7 @@
 			"threat": "acompanha Elias",
 			"evolution": "",
 			"next": "s10c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c09",
@@ -1379,7 +1379,7 @@
 			"threat": "comportamento adaptativo",
 			"evolution": "todas",
 			"next": "s10c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s10c10",
@@ -1394,7 +1394,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c01",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c01",
@@ -1409,7 +1409,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c02",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c02",
@@ -1424,7 +1424,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c03",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c03",
@@ -1439,7 +1439,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c04",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c04",
@@ -1454,7 +1454,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c05",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c05",
@@ -1469,7 +1469,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c06",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c06",
@@ -1484,7 +1484,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c07",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c07",
@@ -1499,7 +1499,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c08",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c08",
@@ -1514,7 +1514,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c09",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c09",
@@ -1529,7 +1529,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "s11c10",
-			"status": "planejado"
+			"status": "testado"
 		},
 		{
 			"id": "s11c10",
@@ -1544,7 +1544,7 @@
 			"threat": "—",
 			"evolution": "",
 			"next": "fim",
-			"status": "planejado"
+			"status": "testado"
 		}
 	]
 }

@@ -2,7 +2,63 @@ extends Node
 ## Sistemas: inventário, flags, condições, puzzles (UI real), jogador (movimento/colisão/lanterna/esconderijo), interação.
 var t
 
+func _test_graphics_refinement() -> void:
+	var wall := PackedByteArray()
+	wall.resize(4)
+	wall[0] = 1
+	var base := Color("55524c")
+	var room_img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	room_img.fill(base)
+	GraphicsRefinement.finish_room(room_img, wall, 2, 2, "ruina", 1742, 1.5)
+	var changed := false
+	for y in range(32):
+		for x in range(32):
+			if room_img.get_pixel(x, y) != base:
+				changed = true
+	t.check(changed, "graphics pass adds surface details")
+	var character := PixelArt.character_image("elias", "down", "idle", 0)
+	t.check(character.get_width() == 32 and character.get_height() == 32, "character size remains unchanged")
+	var prop := TileArt.prop("desk", 24, 16, "test")
+	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
+	_test_graphics_refinement()
+	await _test_controls_remapping()
+	await _test_ambient_director()
+
+func _test_controls_remapping() -> void:
+	var ui := ControlsUI.new()
+	add_child(ui)
+	await get_tree().process_frame
+	ui.begin_listen("interact", 0)
+	var key := InputEventKey.new()
+	key.pressed = true
+	key.physical_keycode = KEY_G
+	Input.parse_input_event(key)
+	await get_tree().process_frame
+	t.check(SettingsManager.bindings["interact"][0] == KEY_G, "remapeamento de teclado pela interface")
+	ui.begin_pad_listen("interact", 0)
+	var motion := InputEventJoypadMotion.new()
+	motion.axis = JOY_AXIS_RIGHT_X
+	motion.axis_value = 0.9
+	Input.parse_input_event(motion)
+	await get_tree().process_frame
+	var encoded := -2 - (JOY_AXIS_RIGHT_X * 2 + 1)
+	t.check(SettingsManager.pad_bindings["interact"][0] == encoded, "remapeamento de eixo analógico pela interface")
+	t.check(SettingsManager.pad_button_name(encoded) == "R. stick X +", "rótulo legível para eixo analógico")
+	var found_motion := false
+	for event in InputMap.action_get_events("interact"):
+		if event is InputEventJoypadMotion and event.axis == JOY_AXIS_RIGHT_X and event.axis_value > 0.0:
+			found_motion = true
+	t.check(found_motion, "eixo remapeado aplicado ao InputMap")
+	SettingsManager.save_settings()
+	var cfg := ConfigFile.new()
+	var loaded := cfg.load(SettingsManager.SETTINGS_PATH) == OK
+	t.check(loaded and int(cfg.get_value("gamepad", "interact", [JOY_BUTTON_INVALID])[0]) == encoded, "remapeamento analógico persistido")
+	SettingsManager.reset_bindings(true)
+	SettingsManager.save_settings()
+	ui.queue_free()
+	await get_tree().process_frame
+
 	_test_inventory_flags()
 	_test_puzzle_definitions()
 	await _test_puzzle_ui()
@@ -190,4 +246,25 @@ func _test_player_and_interaction() -> void:
 	await game.runner.interact(door)
 	t.check(game.room.id == "c1_corredor", "porta abre com lanterna e muda de sala")
 	game.queue_free()
+	await get_tree().process_frame
+
+func _test_ambient_director() -> void:
+	var arena := await TestHelpers.make_arena(self, "c1_quarto", Vector2i(5, 5))
+	var room: Room = arena["room"]
+	var player: Player = arena["player"]
+	var solid_before := room.nav.solid.duplicate()
+	var director := AmbientDirector.new()
+	add_child(director)
+	director.setup(room, player)
+	t.check(director.particles != null and director.particles.amount >= 10, "atmosfera: partículas ambientais são criadas")
+	SettingsManager.reduce_distortion = true
+	director._on_settings_changed()
+	t.check(not director.particles.emitting, "atmosfera: partículas respeitam redução de distorção")
+	SettingsManager.reduce_distortion = false
+	director._on_settings_changed()
+	t.check(director.particles.emitting, "atmosfera: partículas voltam quando opção é desativada")
+	t.check(room.nav.solid == solid_before, "atmosfera não altera colisões/navegação")
+	director.queue_free()
+	room.queue_free()
+	player.queue_free()
 	await get_tree().process_frame

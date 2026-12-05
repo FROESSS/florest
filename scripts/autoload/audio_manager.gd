@@ -12,10 +12,10 @@ var _current_ambient: String = ""
 var _rng := RandomNumberGenerator.new()
 
 const SOUND_NAMES := [
-	"step_walk", "step_run", "pickup", "error", "confirm", "ui_move", "door_open", "door_locked",
+	"step_walk", "step_run", "step_wood", "step_tile", "step_gravel", "step_organic", "pickup", "error", "confirm", "ui_move", "door_open", "door_locked",
 	"hide", "flashlight", "drop", "heartbeat", "whisper", "hum", "screech", "growl", "drag",
 	"rumble", "breath", "music_box", "amb_house", "amb_lab", "amb_organic", "memory", "chase_loop",
-	"thud", "alarm", "fire", "gasp", "pain", "heal", "hole", "chapter",
+	"thud", "alarm", "fire", "gasp", "pain", "heal", "hole", "chapter", "metal_creak", "pipe_drip", "radio_static", "cloth_rustle",
 ]
 
 func _ready() -> void:
@@ -111,6 +111,10 @@ func _synth(name: String) -> AudioStreamWAV:
 	match name:
 		"step_walk": d = _noise_burst(0.11, 0.35, 900.0, 18.0)
 		"step_run": d = _noise_burst(0.09, 0.55, 1500.0, 22.0)
+		"step_wood": d = _clatter(0.12)
+		"step_tile": d = _noise_burst(0.085, 0.32, 2200.0, 24.0)
+		"step_gravel": d = _noise_burst(0.16, 0.42, 2600.0, 10.0)
+		"step_organic": d = _noise_burst(0.14, 0.25, 420.0, 8.0)
 		"pickup": d = _blips([660.0, 990.0], 0.09, 0.35)
 		"confirm": d = _blips([520.0, 700.0], 0.06, 0.3)
 		"ui_move": d = _blips([400.0], 0.03, 0.2)
@@ -142,6 +146,10 @@ func _synth(name: String) -> AudioStreamWAV:
 		"heal": d = _heal_sound()
 		"hole": d = _rumble(1.1, 55.0, 0.6, 6.0)
 		"chapter": d = _chapter_sound()
+		"metal_creak": d = _metal_creak(1.15)
+		"pipe_drip": d = _pipe_drip()
+		"radio_static": d = _radio_static(1.8)
+		"cloth_rustle": d = _cloth_rustle(0.48)
 		_: return null
 	var loop := name.begins_with("amb_") or name == "chase_loop" or name == "hum" and false
 	return _make(d, loop)
@@ -393,4 +401,72 @@ func _chapter_sound() -> PackedFloat32Array:
 		var t := float(i) / RATE
 		var env := sin(t / 4.0 * PI)
 		a[i] = (sin(TAU * 110.0 * t) * 0.3 + sin(TAU * 130.8 * t) * 0.22 + sin(TAU * 164.8 * t) * 0.18 + sin(TAU * 55.0 * t) * 0.25) * env * 0.7
+	return a
+
+# ---------- Camadas de Foley e tensão (síntese original) ----------
+
+func _metal_creak(dur: float) -> PackedFloat32Array:
+	var a := _alloc(dur)
+	var phase_a := 0.0
+	var phase_b := 0.0
+	var noise_lp := 0.0
+	for i in a.size():
+		var t := float(i) / RATE
+		var env := pow(maxf(0.0, sin(PI * t / dur)), 1.35)
+		var bend := 1.0 - t / dur
+		phase_a += TAU * (118.0 + 42.0 * bend + sin(t * 7.0) * 3.0) / RATE
+		phase_b += TAU * (311.0 - 76.0 * bend) / RATE
+		noise_lp += (_rng.randf_range(-1.0, 1.0) - noise_lp) * 0.035
+		a[i] = (sin(phase_a) * 0.42 + sin(phase_b) * 0.16 + noise_lp * 0.22) * env
+	return a
+
+func _pipe_drip() -> PackedFloat32Array:
+	var dur := 0.72
+	var a := _alloc(dur)
+	var starts := [0.04, 0.31]
+	for hit in starts:
+		var start := int(hit * RATE)
+		var phase := 0.0
+		for j in range(0, int(0.22 * RATE)):
+			if start + j >= a.size():
+				break
+			var t := float(j) / RATE
+			var f := 980.0 - 510.0 * (t / 0.22)
+			phase += TAU * f / RATE
+			var env := exp(-t * 24.0)
+			a[start + j] += (sin(phase) * 0.42 + _rng.randf_range(-0.08, 0.08)) * env
+	return a
+
+func _radio_static(dur: float) -> PackedFloat32Array:
+	var a := _alloc(dur)
+	var low := 0.0
+	var high := 0.0
+	for i in a.size():
+		var t := float(i) / RATE
+		var raw := _rng.randf_range(-1.0, 1.0)
+		low += (raw - low) * 0.025
+		high += (raw - high) * 0.42
+		var gate := 0.25 + 0.75 * pow(0.5 + 0.5 * sin(TAU * 2.7 * t), 3.0)
+		var crackle := 0.0
+		if _rng.randf() > 0.9992:
+			crackle = _rng.randf_range(-0.7, 0.7)
+		a[i] = ((high - low) * 0.34 + low * 0.16 + crackle) * gate * 0.48
+	# Fade curto para evitar clique no início/fim.
+	var fade := int(0.025 * RATE)
+	for i in fade:
+		var k := float(i) / fade
+		a[i] *= k
+		a[a.size() - 1 - i] *= k
+	return a
+
+func _cloth_rustle(dur: float) -> PackedFloat32Array:
+	var a := _alloc(dur)
+	var lp := 0.0
+	for i in a.size():
+		var t := float(i) / RATE
+		var raw := _rng.randf_range(-1.0, 1.0)
+		lp += (raw - lp) * 0.19
+		var envelope := pow(maxf(0.0, sin(PI * t / dur)), 1.7)
+		var movement := 0.55 + 0.45 * sin(TAU * 5.0 * t)
+		a[i] = (raw - lp * 0.65) * envelope * movement * 0.24
 	return a

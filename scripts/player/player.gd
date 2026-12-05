@@ -310,7 +310,13 @@ func recover_after_death() -> void:
 # ---------- Ruído, interação, esconderijo ----------
 
 func _do_step() -> void:
-	AudioManager.play_sfx("step_run" if running else "step_walk", -14.0 if running else -18.0)
+	var sound := "step_wood"
+	if GameManager.world != null and GameManager.world.room != null:
+		match str(GameManager.world.room.spec.get("theme", "orfanato")):
+			"laboratorio": sound = "step_tile"
+			"exterior": sound = "step_gravel"
+			"organico": sound = "step_organic"
+	AudioManager.play_sfx(sound, -13.0 if running else -17.0)
 	GameManager.emit_noise(global_position, NOISE_RUN if running else NOISE_WALK, "step")
 
 func play_interact() -> void:

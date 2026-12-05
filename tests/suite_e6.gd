@@ -78,7 +78,7 @@ func _test_no_orphans(src: Dictionary) -> void:
 		t.check(src["puzzles"].has(p), "puzzle '%s' está ligado a um mecanismo" % p)
 	for s in src["sfx"]:
 		t.check(s in AudioManager.SOUND_NAMES, "efeito sonoro '%s' existe" % s)
-	t.check(NarrativeManager.memories_db.size() == 13, "13 memórias no total (%d)" % NarrativeManager.memories_db.size())
+	t.check(NarrativeManager.memories_db.size() == 23, "23 memórias no total, incluindo campanha ( %d)" % NarrativeManager.memories_db.size())
 
 func _clue_text(spec: String) -> String:
 	var kind := spec.get_slice(":", 0)

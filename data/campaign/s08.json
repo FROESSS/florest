@@ -1,0 +1,3674 @@
+{
+	"chapters": {
+		"801": {
+			"title": "A Biblioteca Lacrada",
+			"subtitle": "Biblioteca de arquivos.",
+			"start_room": "s8c01_area",
+			"start_spawn": "entrada",
+			"objective": "acessar registros antigos",
+			"intro_lines": [
+				"A Biblioteca Lacrada. Biblioteca de arquivos.",
+				"investigação documental",
+				"Elias precisa acessar registros antigos."
+			],
+			"end_lines": [
+				"A Biblioteca Lacrada fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c01_area": {
+					"name": "Biblioteca de arquivos",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Registro de entrada",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c01_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c01_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Relatório de turno",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c01_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								8
+							],
+							"name": "Painel de liberação — A Biblioteca Lacrada",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c01_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de biblioteca de arquivos responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c01_resolvido"
+										},
+										{
+											"memory": "memory_s8_arrival"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — A Biblioteca Lacrada",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c01_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								8
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c01_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 802
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							8
+						],
+						[
+							10,
+							13,
+							1,
+							8
+						],
+						[
+							20,
+							2,
+							1,
+							6
+						],
+						[
+							20,
+							11,
+							1,
+							10
+						],
+						[
+							30,
+							2,
+							1,
+							6
+						],
+						[
+							30,
+							11,
+							1,
+							10
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								10
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								8
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								8
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c01_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								8
+							],
+							"patrol": [
+								[
+									22,
+									8
+								],
+								[
+									28,
+									8
+								],
+								[
+									28,
+									10
+								],
+								[
+									22,
+									6
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"802": {
+			"title": "Os Registros de 1978",
+			"subtitle": "Setor dos primeiros registros.",
+			"start_room": "s8c02_area",
+			"start_spawn": "entrada",
+			"objective": "referência à lista das crianças",
+			"intro_lines": [
+				"Os Registros de 1978. Setor dos primeiros registros.",
+				"reconstrução cronológica",
+				"Elias precisa referência à lista das crianças."
+			],
+			"end_lines": [
+				"Os Registros de 1978 fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c02_area": {
+					"name": "Setor dos primeiros registros",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Mapa de sequência",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c02_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação do operador",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c02_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Registro pessoal",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c02_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								12
+							],
+							"name": "Painel de liberação — Os Registros de 1978",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c02_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de setor dos primeiros registros responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c02_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — Os Registros de 1978",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c02_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								12
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c02_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 803
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							10
+						],
+						[
+							10,
+							15,
+							1,
+							6
+						],
+						[
+							20,
+							2,
+							1,
+							9
+						],
+						[
+							20,
+							14,
+							1,
+							7
+						],
+						[
+							30,
+							2,
+							1,
+							10
+						],
+						[
+							30,
+							15,
+							1,
+							6
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								12
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								11
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								12
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"803": {
+			"title": "A Lista das Crianças",
+			"subtitle": "Fichas individuais.",
+			"start_room": "s8c03_area",
+			"start_spawn": "entrada",
+			"objective": "achar documentos corrompidos",
+			"intro_lines": [
+				"A Lista das Crianças. Fichas individuais.",
+				"análise e dedução",
+				"Elias precisa achar documentos corrompidos."
+			],
+			"end_lines": [
+				"A Lista das Crianças fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c03_area": {
+					"name": "Fichas individuais",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Diagrama elétrico",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c03_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Ordem de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c03_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Aviso de segurança",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c03_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								8
+							],
+							"name": "Painel de liberação — A Lista das Crianças",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c03_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de fichas individuais responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c03_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — A Lista das Crianças",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c03_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								8
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c03_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 804
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							6
+						],
+						[
+							10,
+							11,
+							1,
+							10
+						],
+						[
+							20,
+							2,
+							1,
+							8
+						],
+						[
+							20,
+							13,
+							1,
+							8
+						],
+						[
+							30,
+							2,
+							1,
+							6
+						],
+						[
+							30,
+							11,
+							1,
+							10
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								8
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								10
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								8
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"804": {
+			"title": "Os Arquivos Corrompidos",
+			"subtitle": "Sala de computadores.",
+			"start_room": "s8c04_area",
+			"start_spawn": "entrada",
+			"objective": "recuperar um diário",
+			"intro_lines": [
+				"Os Arquivos Corrompidos. Sala de computadores.",
+				"recuperação de dados",
+				"Elias precisa recuperar um diário."
+			],
+			"end_lines": [
+				"Os Arquivos Corrompidos fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c04_area": {
+					"name": "Sala de computadores",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Registro de entrada",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c04_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c04_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Relatório de turno",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c04_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								9
+							],
+							"name": "Painel de liberação — Os Arquivos Corrompidos",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c04_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de sala de computadores responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c04_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — Os Arquivos Corrompidos",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c04_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								9
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c04_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 805
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							10
+						],
+						[
+							10,
+							15,
+							1,
+							6
+						],
+						[
+							20,
+							2,
+							1,
+							13
+						],
+						[
+							20,
+							18,
+							1,
+							3
+						],
+						[
+							30,
+							2,
+							1,
+							7
+						],
+						[
+							30,
+							12,
+							1,
+							9
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								12
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								15
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								9
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c04_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								15
+							],
+							"patrol": [
+								[
+									22,
+									15
+								],
+								[
+									28,
+									15
+								],
+								[
+									28,
+									17
+								],
+								[
+									22,
+									13
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"805": {
+			"title": "O Diário do Pesquisador",
+			"subtitle": "Escritório do pesquisador.",
+			"start_room": "s8c05_area",
+			"start_spawn": "entrada",
+			"objective": "descobrir a sala de identidades",
+			"intro_lines": [
+				"O Diário do Pesquisador. Escritório do pesquisador.",
+				"leitura investigativa",
+				"Elias precisa descobrir a sala de identidades."
+			],
+			"end_lines": [
+				"O Diário do Pesquisador fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c05_area": {
+					"name": "Escritório do pesquisador",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Mapa de sequência",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c05_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação do operador",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c05_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Registro pessoal",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c05_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								7
+							],
+							"name": "Painel de liberação — O Diário do Pesquisador",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c05_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de escritório do pesquisador responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c05_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — O Diário do Pesquisador",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c05_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								7
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c05_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 806
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							11
+						],
+						[
+							10,
+							16,
+							1,
+							5
+						],
+						[
+							20,
+							2,
+							1,
+							11
+						],
+						[
+							20,
+							16,
+							1,
+							5
+						],
+						[
+							30,
+							2,
+							1,
+							5
+						],
+						[
+							30,
+							10,
+							1,
+							11
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								13
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								13
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								7
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"806": {
+			"title": "A Sala das Identidades",
+			"subtitle": "Registros de identidade.",
+			"start_room": "s8c06_area",
+			"start_spawn": "entrada",
+			"objective": "achar experimento concluído",
+			"intro_lines": [
+				"A Sala das Identidades. Registros de identidade.",
+				"associação de evidências",
+				"Elias precisa achar experimento concluído."
+			],
+			"end_lines": [
+				"A Sala das Identidades fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c06_area": {
+					"name": "Registros de identidade",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Diagrama elétrico",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c06_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Ordem de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c06_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Aviso de segurança",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c06_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								8
+							],
+							"name": "Painel de liberação — A Sala das Identidades",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c06_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de registros de identidade responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c06_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — A Sala das Identidades",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c06_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								8
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c06_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 807
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							6
+						],
+						[
+							10,
+							11,
+							1,
+							10
+						],
+						[
+							20,
+							2,
+							1,
+							11
+						],
+						[
+							20,
+							16,
+							1,
+							5
+						],
+						[
+							30,
+							2,
+							1,
+							6
+						],
+						[
+							30,
+							11,
+							1,
+							10
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								8
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								13
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								8
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"807": {
+			"title": "O Experimento Finalizado",
+			"subtitle": "Sala de demonstração.",
+			"start_room": "s8c07_area",
+			"start_spawn": "entrada",
+			"objective": "descobrir informação sobre Clara",
+			"intro_lines": [
+				"O Experimento Finalizado. Sala de demonstração.",
+				"investigação e sobrevivência",
+				"Elias precisa descobrir informação sobre Clara."
+			],
+			"end_lines": [
+				"O Experimento Finalizado fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c07_area": {
+					"name": "Sala de demonstração",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Registro de entrada",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c07_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c07_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Relatório de turno",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c07_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								13
+							],
+							"name": "Painel de liberação — O Experimento Finalizado",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c07_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de sala de demonstração responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c07_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — O Experimento Finalizado",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c07_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								13
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c07_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 808
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							10
+						],
+						[
+							10,
+							15,
+							1,
+							6
+						],
+						[
+							20,
+							2,
+							1,
+							7
+						],
+						[
+							20,
+							12,
+							1,
+							9
+						],
+						[
+							30,
+							2,
+							1,
+							11
+						],
+						[
+							30,
+							16,
+							1,
+							5
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								12
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								9
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								13
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c07_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								9
+							],
+							"patrol": [
+								[
+									22,
+									9
+								],
+								[
+									28,
+									9
+								],
+								[
+									28,
+									11
+								],
+								[
+									22,
+									7
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"808": {
+			"title": "A Verdade Sobre Clara",
+			"subtitle": "Ambiente de Clara.",
+			"start_room": "s8c08_area",
+			"start_spawn": "entrada",
+			"objective": "ligar Clara a Elias",
+			"intro_lines": [
+				"A Verdade Sobre Clara. Ambiente de Clara.",
+				"investigação narrativa",
+				"Elias precisa ligar Clara a Elias."
+			],
+			"end_lines": [
+				"A Verdade Sobre Clara fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c08_area": {
+					"name": "Ambiente de Clara",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Mapa de sequência",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c08_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação do operador",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c08_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Registro pessoal",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c08_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								14
+							],
+							"name": "Painel de liberação — A Verdade Sobre Clara",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c08_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de ambiente de clara responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c08_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — A Verdade Sobre Clara",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c08_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								14
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c08_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 809
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							11
+						],
+						[
+							10,
+							16,
+							1,
+							5
+						],
+						[
+							20,
+							2,
+							1,
+							4
+						],
+						[
+							20,
+							9,
+							1,
+							12
+						],
+						[
+							30,
+							2,
+							1,
+							12
+						],
+						[
+							30,
+							17,
+							1,
+							4
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								13
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								6
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								14
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c08_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								6
+							],
+							"patrol": [
+								[
+									22,
+									6
+								],
+								[
+									28,
+									6
+								],
+								[
+									28,
+									8
+								],
+								[
+									22,
+									4
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"809": {
+			"title": "O Nome de Elias",
+			"subtitle": "Arquivo restrito.",
+			"start_room": "s8c09_area",
+			"start_spawn": "entrada",
+			"objective": "achar a referência à memória original",
+			"intro_lines": [
+				"O Nome de Elias. Arquivo restrito.",
+				"investigação pessoal",
+				"Elias precisa achar a referência à memória original."
+			],
+			"end_lines": [
+				"O Nome de Elias fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c09_area": {
+					"name": "Arquivo restrito",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Diagrama elétrico",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c09_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Ordem de manutenção",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c09_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Aviso de segurança",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c09_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								8
+							],
+							"name": "Painel de liberação — O Nome de Elias",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c09_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de arquivo restrito responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c09_resolvido"
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — O Nome de Elias",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c09_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								8
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c09_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"chapter": 810
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							9
+						],
+						[
+							10,
+							14,
+							1,
+							7
+						],
+						[
+							20,
+							2,
+							1,
+							8
+						],
+						[
+							20,
+							13,
+							1,
+							8
+						],
+						[
+							30,
+							2,
+							1,
+							6
+						],
+						[
+							30,
+							11,
+							1,
+							10
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								11
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								10
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								8
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c09_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								10
+							],
+							"patrol": [
+								[
+									22,
+									10
+								],
+								[
+									28,
+									10
+								],
+								[
+									28,
+									12
+								],
+								[
+									22,
+									8
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		},
+		"810": {
+			"title": "A Memória Original",
+			"subtitle": "Sala de reprodução.",
+			"start_room": "s8c10_area",
+			"start_spawn": "entrada",
+			"objective": "localizar a última instalação",
+			"intro_lines": [
+				"A Memória Original. Sala de reprodução.",
+				"reconstrução narrativa",
+				"Elias precisa localizar a última instalação."
+			],
+			"end_lines": [
+				"A Memória Original fica para trás. O registro foi preservado.",
+				"A rota aponta para o próximo setor."
+			],
+			"rooms": {
+				"s8c10_area": {
+					"name": "Sala de reprodução",
+					"size": [
+						42,
+						22
+					],
+					"theme": "quarto",
+					"ambient": 0.19,
+					"ambient_sound": "amb_house",
+					"spawns": {
+						"entrada": [
+							3,
+							10
+						]
+					},
+					"objects": [
+						{
+							"id": "pista_1",
+							"kind": "note",
+							"tile": [
+								6,
+								6
+							],
+							"name": "Mapa de sequência",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c10_pista_1"
+								}
+							]
+						},
+						{
+							"id": "pista_2",
+							"kind": "note",
+							"tile": [
+								15,
+								15
+							],
+							"name": "Anotação do operador",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c10_pista_2"
+								}
+							]
+						},
+						{
+							"id": "pista_3",
+							"kind": "note",
+							"tile": [
+								25,
+								6
+							],
+							"name": "Registro pessoal",
+							"prompt": "Ler",
+							"important": true,
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c10_pista_3"
+								}
+							]
+						},
+						{
+							"id": "painel",
+							"kind": "terminal",
+							"tile": [
+								35,
+								13
+							],
+							"name": "Painel de liberação — A Memória Original",
+							"prompt": "Resolver",
+							"important": true,
+							"effects": [
+								{
+									"puzzle": "p_s8c10_access",
+									"silent_repeat": true,
+									"on_solved": [
+										{
+											"text": "O mecanismo de sala de reprodução responde. As travas liberam o acesso seguinte."
+										},
+										{
+											"flag": "s8c10_resolvido"
+										},
+										{
+											"flag": "keep_elias_record"
+										},
+										{
+											"flag": "mem_pre_inauguracao"
+										},
+										{
+											"counter": "clara_trust",
+											"add": 2
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "relatorio",
+							"kind": "note",
+							"tile": [
+								26,
+								17
+							],
+							"name": "Relatório — A Memória Original",
+							"prompt": "Ler",
+							"solid": false,
+							"effects": [
+								{
+									"doc": "s8c10_relato"
+								}
+							]
+						},
+						{
+							"id": "armario",
+							"kind": "locker",
+							"tile": [
+								17,
+								2
+							],
+							"name": "Armário de serviço",
+							"size": [
+								1,
+								2
+							],
+							"prompt": "Esconder-se",
+							"hide": true,
+							"solid": true
+						},
+						{
+							"id": "kit",
+							"kind": "medkit",
+							"tile": [
+								6,
+								18
+							],
+							"name": "Kit médico",
+							"prompt": "Pegar",
+							"px": [
+								10,
+								8
+							],
+							"solid": false,
+							"important": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"give": "kit_pequeno"
+								}
+							]
+						},
+						{
+							"id": "pilhas",
+							"kind": "battery",
+							"tile": [
+								36,
+								18
+							],
+							"name": "Pilhas",
+							"prompt": "Pegar",
+							"px": [
+								6,
+								8
+							],
+							"solid": false,
+							"once": true,
+							"vanish_when_done": true,
+							"effects": [
+								{
+									"battery": 35
+								}
+							]
+						},
+						{
+							"id": "saida",
+							"kind": "labdoor",
+							"tile": [
+								40,
+								13
+							],
+							"name": "Seguir para a próxima área",
+							"prompt": "Abrir",
+							"important": true,
+							"solid": false,
+							"flat": true,
+							"requires": {
+								"flags": [
+									"s8c10_resolvido"
+								]
+							},
+							"locked_text": "O acesso continua travado. Conclua os registros e ative o mecanismo desta área.",
+							"effects": [
+								{
+									"text": [
+										"A Memória Original fica para trás.",
+										"O arquivo aponta para o setor seguinte."
+									]
+								},
+								{
+									"session_end": 8
+								}
+							]
+						}
+					],
+					"blocks": [
+						[
+							10,
+							2,
+							1,
+							4
+						],
+						[
+							10,
+							9,
+							1,
+							12
+						],
+						[
+							20,
+							2,
+							1,
+							8
+						],
+						[
+							20,
+							13,
+							1,
+							8
+						],
+						[
+							30,
+							2,
+							1,
+							11
+						],
+						[
+							30,
+							16,
+							1,
+							5
+						]
+					],
+					"lights": [
+						{
+							"tile": [
+								6,
+								6
+							],
+							"radius": 84,
+							"energy": 0.38,
+							"color": "#d7d8c8"
+						},
+						{
+							"tile": [
+								16,
+								6
+							],
+							"radius": 82,
+							"energy": 0.42,
+							"color": "#a8c8d0"
+						},
+						{
+							"tile": [
+								25,
+								10
+							],
+							"radius": 86,
+							"energy": 0.43,
+							"color": "#d0a070"
+						},
+						{
+							"tile": [
+								36,
+								13
+							],
+							"radius": 74,
+							"energy": 0.38,
+							"color": "#e0d0a0"
+						}
+					],
+					"enemies": [
+						{
+							"id": "s8c10_ameaca",
+							"type": "caretaker",
+							"tile": [
+								24,
+								10
+							],
+							"patrol": [
+								[
+									22,
+									10
+								],
+								[
+									28,
+									10
+								],
+								[
+									28,
+									12
+								],
+								[
+									22,
+									8
+								]
+							],
+							"style": "figura",
+							"vision": 0.74,
+							"patrol_speed": 44,
+							"chase_speed": 88
+						}
+					],
+					"recovery": [
+						[
+							3,
+							10
+						]
+					],
+					"zones_fx": [],
+					"overgrowth": 0,
+					"clutter": 0.035,
+					"no_clara": true
+				}
+			}
+		}
+	},
+	"docs": {
+		"s8c01_pista_1": {
+			"title": "Registro de entrada",
+			"chapter": 801,
+			"body": "REGISTRO — Biblioteca de arquivos\n\nA primeira cifra do painel é 3. Leia da entrada para o núcleo."
+		},
+		"s8c01_pista_2": {
+			"title": "Anotação de manutenção",
+			"chapter": 801,
+			"body": "REGISTRO — Biblioteca de arquivos\n\nA segunda cifra é 5. O técnico deixou a marca ao lado do conector central."
+		},
+		"s8c01_pista_3": {
+			"title": "Relatório de turno",
+			"chapter": 801,
+			"body": "REGISTRO — Biblioteca de arquivos\n\nA última cifra é 4. Use a ordem entrada, manutenção e relatório."
+		},
+		"s8c01_relato": {
+			"title": "Relatório — A Biblioteca Lacrada",
+			"chapter": 801,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Biblioteca de arquivos\nRegistro: A Biblioteca Lacrada\n\ninvestigação documental.\nacessar registros antigos.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c02_pista_1": {
+			"title": "Mapa de sequência",
+			"chapter": 802,
+			"body": "MAPA DE SEQUÊNCIA — Setor dos primeiros registros\n\nPercorra nesta ordem: Nome → Ficha → Experimento → Memória. A seta indica o próximo estágio."
+		},
+		"s8c02_pista_2": {
+			"title": "Anotação do operador",
+			"chapter": 802,
+			"body": "ANOTAÇÃO — Os Registros de 1978\n\nComece no setor externo e termine no núcleo interno."
+		},
+		"s8c02_pista_3": {
+			"title": "Registro pessoal",
+			"chapter": 802,
+			"body": "FOLHA SOLTA\n\nOs quatro nomes aparecem em sequência. O último estágio foi marcado."
+		},
+		"s8c02_relato": {
+			"title": "Relatório — Os Registros de 1978",
+			"chapter": 802,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Setor dos primeiros registros\nRegistro: Os Registros de 1978\n\nreconstrução cronológica.\nreferência à lista das crianças.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c03_pista_1": {
+			"title": "Diagrama elétrico",
+			"chapter": 803,
+			"body": "DIAGRAMA — Fichas individuais\n\nMantenha LIGADOS: Módulo auxiliar, Módulo de contenção."
+		},
+		"s8c03_pista_2": {
+			"title": "Ordem de manutenção",
+			"chapter": 803,
+			"body": "MANUTENÇÃO — A Lista das Crianças\n\nMantenha DESLIGADOS: Módulo de entrada, Módulo central."
+		},
+		"s8c03_pista_3": {
+			"title": "Aviso de segurança",
+			"chapter": 803,
+			"body": "AVISO TÉCNICO\n\nA combinação incorreta reinicia o circuito, mas não danifica o mecanismo."
+		},
+		"s8c03_relato": {
+			"title": "Relatório — A Lista das Crianças",
+			"chapter": 803,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Fichas individuais\nRegistro: A Lista das Crianças\n\nanálise e dedução.\nachar documentos corrompidos.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c04_pista_1": {
+			"title": "Registro de entrada",
+			"chapter": 804,
+			"body": "REGISTRO — Sala de computadores\n\nA primeira cifra do painel é 2. Leia da entrada para o núcleo."
+		},
+		"s8c04_pista_2": {
+			"title": "Anotação de manutenção",
+			"chapter": 804,
+			"body": "REGISTRO — Sala de computadores\n\nA segunda cifra é 9. O técnico deixou a marca ao lado do conector central."
+		},
+		"s8c04_pista_3": {
+			"title": "Relatório de turno",
+			"chapter": 804,
+			"body": "REGISTRO — Sala de computadores\n\nA última cifra é 7. Use a ordem entrada, manutenção e relatório."
+		},
+		"s8c04_relato": {
+			"title": "Relatório — Os Arquivos Corrompidos",
+			"chapter": 804,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Sala de computadores\nRegistro: Os Arquivos Corrompidos\n\nrecuperação de dados.\nrecuperar um diário.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c05_pista_1": {
+			"title": "Mapa de sequência",
+			"chapter": 805,
+			"body": "MAPA DE SEQUÊNCIA — Escritório do pesquisador\n\nPercorra nesta ordem: Nome → Ficha → Experimento → Memória. A seta indica o próximo estágio."
+		},
+		"s8c05_pista_2": {
+			"title": "Anotação do operador",
+			"chapter": 805,
+			"body": "ANOTAÇÃO — O Diário do Pesquisador\n\nComece no setor externo e termine no núcleo interno."
+		},
+		"s8c05_pista_3": {
+			"title": "Registro pessoal",
+			"chapter": 805,
+			"body": "FOLHA SOLTA\n\nOs quatro nomes aparecem em sequência. O último estágio foi marcado."
+		},
+		"s8c05_relato": {
+			"title": "Relatório — O Diário do Pesquisador",
+			"chapter": 805,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Escritório do pesquisador\nRegistro: O Diário do Pesquisador\n\nleitura investigativa.\ndescobrir a sala de identidades.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c06_pista_1": {
+			"title": "Diagrama elétrico",
+			"chapter": 806,
+			"body": "DIAGRAMA — Registros de identidade\n\nMantenha LIGADOS: Módulo de entrada, Módulo de contenção."
+		},
+		"s8c06_pista_2": {
+			"title": "Ordem de manutenção",
+			"chapter": 806,
+			"body": "MANUTENÇÃO — A Sala das Identidades\n\nMantenha DESLIGADOS: Módulo auxiliar, Módulo central."
+		},
+		"s8c06_pista_3": {
+			"title": "Aviso de segurança",
+			"chapter": 806,
+			"body": "AVISO TÉCNICO\n\nA combinação incorreta reinicia o circuito, mas não danifica o mecanismo."
+		},
+		"s8c06_relato": {
+			"title": "Relatório — A Sala das Identidades",
+			"chapter": 806,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Registros de identidade\nRegistro: A Sala das Identidades\n\nassociação de evidências.\nachar experimento concluído.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c07_pista_1": {
+			"title": "Registro de entrada",
+			"chapter": 807,
+			"body": "REGISTRO — Sala de demonstração\n\nA primeira cifra do painel é 9. Leia da entrada para o núcleo."
+		},
+		"s8c07_pista_2": {
+			"title": "Anotação de manutenção",
+			"chapter": 807,
+			"body": "REGISTRO — Sala de demonstração\n\nA segunda cifra é 5. O técnico deixou a marca ao lado do conector central."
+		},
+		"s8c07_pista_3": {
+			"title": "Relatório de turno",
+			"chapter": 807,
+			"body": "REGISTRO — Sala de demonstração\n\nA última cifra é 7. Use a ordem entrada, manutenção e relatório."
+		},
+		"s8c07_relato": {
+			"title": "Relatório — O Experimento Finalizado",
+			"chapter": 807,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Sala de demonstração\nRegistro: O Experimento Finalizado\n\ninvestigação e sobrevivência.\ndescobrir informação sobre Clara.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c08_pista_1": {
+			"title": "Mapa de sequência",
+			"chapter": 808,
+			"body": "MAPA DE SEQUÊNCIA — Ambiente de Clara\n\nPercorra nesta ordem: Nome → Ficha → Experimento → Memória. A seta indica o próximo estágio."
+		},
+		"s8c08_pista_2": {
+			"title": "Anotação do operador",
+			"chapter": 808,
+			"body": "ANOTAÇÃO — A Verdade Sobre Clara\n\nComece no setor externo e termine no núcleo interno."
+		},
+		"s8c08_pista_3": {
+			"title": "Registro pessoal",
+			"chapter": 808,
+			"body": "FOLHA SOLTA\n\nOs quatro nomes aparecem em sequência. O último estágio foi marcado."
+		},
+		"s8c08_relato": {
+			"title": "Relatório — A Verdade Sobre Clara",
+			"chapter": 808,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Ambiente de Clara\nRegistro: A Verdade Sobre Clara\n\ninvestigação narrativa.\nligar Clara a Elias.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c09_pista_1": {
+			"title": "Diagrama elétrico",
+			"chapter": 809,
+			"body": "DIAGRAMA — Arquivo restrito\n\nMantenha LIGADOS: Módulo auxiliar, Módulo de contenção."
+		},
+		"s8c09_pista_2": {
+			"title": "Ordem de manutenção",
+			"chapter": 809,
+			"body": "MANUTENÇÃO — O Nome de Elias\n\nMantenha DESLIGADOS: Módulo de entrada, Módulo central."
+		},
+		"s8c09_pista_3": {
+			"title": "Aviso de segurança",
+			"chapter": 809,
+			"body": "AVISO TÉCNICO\n\nA combinação incorreta reinicia o circuito, mas não danifica o mecanismo."
+		},
+		"s8c09_relato": {
+			"title": "Relatório — O Nome de Elias",
+			"chapter": 809,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Arquivo restrito\nRegistro: O Nome de Elias\n\ninvestigação pessoal.\nachar a referência à memória original.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		},
+		"s8c10_pista_1": {
+			"title": "Mapa de sequência",
+			"chapter": 810,
+			"body": "MAPA DE SEQUÊNCIA — Sala de reprodução\n\nPercorra nesta ordem: Nome → Ficha → Experimento → Memória. A seta indica o próximo estágio."
+		},
+		"s8c10_pista_2": {
+			"title": "Anotação do operador",
+			"chapter": 810,
+			"body": "ANOTAÇÃO — A Memória Original\n\nComece no setor externo e termine no núcleo interno."
+		},
+		"s8c10_pista_3": {
+			"title": "Registro pessoal",
+			"chapter": 810,
+			"body": "FOLHA SOLTA\n\nOs quatro nomes aparecem em sequência. O último estágio foi marcado."
+		},
+		"s8c10_relato": {
+			"title": "Relatório — A Memória Original",
+			"chapter": 810,
+			"body": "FUNDAÇÃO AURORA — ARQUIVO LOCAL\n\nSetor: Sala de reprodução\nRegistro: A Memória Original\n\nreconstrução narrativa.\nlocalizar a última instalação.\n\n“Se Elias chegou até aqui, então a contenção falhou outra vez.”"
+		}
+	},
+	"puzzles": {
+		"p_s8c01_access": {
+			"type": "code",
+			"title": "Painel de acesso — A Biblioteca Lacrada",
+			"digits": 3,
+			"solution": "354",
+			"prompt": "Três posições. Leia os registros de entrada, manutenção e relatório final.",
+			"clues": [
+				"doc:s8c01_pista_1",
+				"doc:s8c01_pista_2",
+				"doc:s8c01_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c02_access": {
+			"type": "order",
+			"title": "Sequenciador — Os Registros de 1978",
+			"items": [
+				{
+					"id": "controle",
+					"label": "Experimento"
+				},
+				{
+					"id": "nucleo",
+					"label": "Memória"
+				},
+				{
+					"id": "entrada",
+					"label": "Nome"
+				},
+				{
+					"id": "arquivo",
+					"label": "Ficha"
+				}
+			],
+			"solution": [
+				"entrada",
+				"arquivo",
+				"controle",
+				"nucleo"
+			],
+			"prompt": "Organize as quatro etapas conforme o mapa. Comece pelo setor externo e termine no núcleo.",
+			"clues": [
+				"doc:s8c02_pista_1",
+				"doc:s8c02_pista_2",
+				"doc:s8c02_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c03_access": {
+			"type": "toggles",
+			"title": "Controle de sistemas — A Lista das Crianças",
+			"labels": [
+				"Módulo de entrada",
+				"Módulo auxiliar",
+				"Módulo de contenção",
+				"Módulo central"
+			],
+			"solution": [
+				0,
+				1,
+				1,
+				0
+			],
+			"prompt": "Confira o diagrama e a ordem de manutenção. Ative os módulos indicados e desligue os demais.",
+			"clues": [
+				"doc:s8c03_pista_1",
+				"doc:s8c03_pista_2",
+				"doc:s8c03_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c04_access": {
+			"type": "code",
+			"title": "Painel de acesso — Os Arquivos Corrompidos",
+			"digits": 3,
+			"solution": "297",
+			"prompt": "Três posições. Leia os registros de entrada, manutenção e relatório final.",
+			"clues": [
+				"doc:s8c04_pista_1",
+				"doc:s8c04_pista_2",
+				"doc:s8c04_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c05_access": {
+			"type": "order",
+			"title": "Sequenciador — O Diário do Pesquisador",
+			"items": [
+				{
+					"id": "arquivo",
+					"label": "Ficha"
+				},
+				{
+					"id": "controle",
+					"label": "Experimento"
+				},
+				{
+					"id": "nucleo",
+					"label": "Memória"
+				},
+				{
+					"id": "entrada",
+					"label": "Nome"
+				}
+			],
+			"solution": [
+				"entrada",
+				"arquivo",
+				"controle",
+				"nucleo"
+			],
+			"prompt": "Organize as quatro etapas conforme o mapa. Comece pelo setor externo e termine no núcleo.",
+			"clues": [
+				"doc:s8c05_pista_1",
+				"doc:s8c05_pista_2",
+				"doc:s8c05_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c06_access": {
+			"type": "toggles",
+			"title": "Controle de sistemas — A Sala das Identidades",
+			"labels": [
+				"Módulo de entrada",
+				"Módulo auxiliar",
+				"Módulo de contenção",
+				"Módulo central"
+			],
+			"solution": [
+				1,
+				0,
+				1,
+				0
+			],
+			"prompt": "Confira o diagrama e a ordem de manutenção. Ative os módulos indicados e desligue os demais.",
+			"clues": [
+				"doc:s8c06_pista_1",
+				"doc:s8c06_pista_2",
+				"doc:s8c06_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c07_access": {
+			"type": "code",
+			"title": "Painel de acesso — O Experimento Finalizado",
+			"digits": 3,
+			"solution": "957",
+			"prompt": "Três posições. Leia os registros de entrada, manutenção e relatório final.",
+			"clues": [
+				"doc:s8c07_pista_1",
+				"doc:s8c07_pista_2",
+				"doc:s8c07_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c08_access": {
+			"type": "order",
+			"title": "Sequenciador — A Verdade Sobre Clara",
+			"items": [
+				{
+					"id": "arquivo",
+					"label": "Ficha"
+				},
+				{
+					"id": "controle",
+					"label": "Experimento"
+				},
+				{
+					"id": "nucleo",
+					"label": "Memória"
+				},
+				{
+					"id": "entrada",
+					"label": "Nome"
+				}
+			],
+			"solution": [
+				"entrada",
+				"arquivo",
+				"controle",
+				"nucleo"
+			],
+			"prompt": "Organize as quatro etapas conforme o mapa. Comece pelo setor externo e termine no núcleo.",
+			"clues": [
+				"doc:s8c08_pista_1",
+				"doc:s8c08_pista_2",
+				"doc:s8c08_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c09_access": {
+			"type": "toggles",
+			"title": "Controle de sistemas — O Nome de Elias",
+			"labels": [
+				"Módulo de entrada",
+				"Módulo auxiliar",
+				"Módulo de contenção",
+				"Módulo central"
+			],
+			"solution": [
+				0,
+				1,
+				1,
+				0
+			],
+			"prompt": "Confira o diagrama e a ordem de manutenção. Ative os módulos indicados e desligue os demais.",
+			"clues": [
+				"doc:s8c09_pista_1",
+				"doc:s8c09_pista_2",
+				"doc:s8c09_pista_3"
+			],
+			"cross_room": true
+		},
+		"p_s8c10_access": {
+			"type": "order",
+			"title": "Sequenciador — A Memória Original",
+			"items": [
+				{
+					"id": "controle",
+					"label": "Experimento"
+				},
+				{
+					"id": "nucleo",
+					"label": "Memória"
+				},
+				{
+					"id": "entrada",
+					"label": "Nome"
+				},
+				{
+					"id": "arquivo",
+					"label": "Ficha"
+				}
+			],
+			"solution": [
+				"entrada",
+				"arquivo",
+				"controle",
+				"nucleo"
+			],
+			"prompt": "Organize as quatro etapas conforme o mapa. Comece pelo setor externo e termine no núcleo.",
+			"clues": [
+				"doc:s8c10_pista_1",
+				"doc:s8c10_pista_2",
+				"doc:s8c10_pista_3"
+			],
+			"cross_room": true
+		}
+	},
+	"memories": {
+		"memory_s8_arrival": {
+			"title": "Memória — sessão 8",
+			"scene": "classroom",
+			"lines": [
+				"Uma lembrança atravessa o ruído de biblioteca de arquivos.",
+				"Alguém repete o nome “A Biblioteca Lacrada” como se fosse uma senha.",
+				"Elias percebe que o que perdeu ainda está tentando voltar."
+			]
+		}
+	},
+	"cutscenes": {
+		"session_end_8": {
+			"title": "FIM DA SESSÃO 8 — O ARQUIVO DOS MORTOS",
+			"subtitle": "A rota seguinte foi localizada.",
+			"scene": "title_4",
+			"sound": "chapter",
+			"lines": [
+				"Elias concluiu O Arquivo dos Mortos.",
+				"O arquivo recuperado aponta para o próximo setor. A jornada continua."
+			]
+		}
+	}
+}

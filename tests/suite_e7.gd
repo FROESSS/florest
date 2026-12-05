@@ -21,6 +21,7 @@ func run() -> void:
 	_test_conflicts()
 	_test_reserved_and_alternates()
 	_test_persistence()
+	_test_gamepad_rebind_and_persistence()
 	await _test_ui()
 	await _test_gameplay_with_remap()
 	SettingsManager.reset_bindings(true)
@@ -139,6 +140,11 @@ func _test_ui() -> void:
 	ui.reset_defaults()
 	t.check(SettingsManager.bindings["run"][0] == KEY_SHIFT and (ui.rows["run"][0] as Button).text.length() > 0, "UI: restaurar padrões")
 	t.check(SettingsManager.bindings["flashlight"][0] == KEY_F, "padrões restaurados (lanterna = F)")
+	t.check(ui.pad_rows.size() == SettingsManager.ACTION_ORDER.size(), "UI lista ações do controle")
+	ui.begin_pad_listen("interact", 0)
+	ui.on_pad_button(JOY_BUTTON_GUIDE)
+	t.check(SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_GUIDE and (ui.pad_rows["interact"][0] as Button).text == "Guide", "UI: remapear botão de controle")
+	ui.reset_defaults()
 	ui.queue_free()
 	await get_tree().process_frame
 
@@ -162,3 +168,35 @@ func _test_gameplay_with_remap() -> void:
 	p.queue_free()
 	await get_tree().process_frame
 	SettingsManager.reset_bindings(true)
+
+func _test_gamepad_rebind_and_persistence() -> void:
+	SettingsManager.reset_bindings(true)
+	t.check(SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_A, "gamepad padrão: A interage")
+	t.check(SettingsManager.pad_bindings["move_left"][0] == JOY_BUTTON_DPAD_LEFT, "gamepad padrão: D-pad movimenta")
+	var conflict := SettingsManager.rebind_pad("interact", 0, JOY_BUTTON_X)
+	t.check(not conflict["ok"] and conflict["conflict"] == "inventory", "gamepad: conflito de botão é detectado")
+	var swapped := SettingsManager.rebind_pad("interact", 0, JOY_BUTTON_X, true)
+	t.check(swapped["ok"] and SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_X and SettingsManager.pad_bindings["inventory"][0] == JOY_BUTTON_A, "gamepad: troca de atribuições funciona")
+	var has_pad_event := false
+	for event in InputMap.action_get_events("interact"):
+		if event is InputEventJoypadButton and event.button_index == JOY_BUTTON_X:
+			has_pad_event = true
+	t.check(has_pad_event, "gamepad: InputMap recebe o novo botão")
+	var has_axis := false
+	for event in InputMap.action_get_events("move_right"):
+		if event is InputEventJoypadMotion and event.axis == JOY_AXIS_LEFT_X and event.axis_value > 0.0:
+			has_axis = true
+	t.check(has_axis, "gamepad: analógico esquerdo continua movimentando")
+	SettingsManager.save_settings()
+	SettingsManager.reset_bindings(true)
+	t.check(SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_A, "reset restaura botões padrão")
+	SettingsManager.load_settings()
+	t.check(SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_X and SettingsManager.pad_bindings["inventory"][0] == JOY_BUTTON_A, "gamepad: botões persistem após recarregar")
+	var cfg := ConfigFile.new()
+	cfg.load(SettingsManager.SETTINGS_PATH)
+	cfg.set_value("gamepad", "heal", [JOY_BUTTON_X, JOY_BUTTON_INVALID])
+	cfg.save(SettingsManager.SETTINGS_PATH)
+	SettingsManager.load_settings()
+	t.check(SettingsManager.pad_bindings["interact"][0] == JOY_BUTTON_A and SettingsManager.pad_bindings["heal"][0] == JOY_BUTTON_B, "gamepad: configuração com duplicata volta ao padrão")
+	SettingsManager.reset_bindings(true)
+	SettingsManager.save_settings()

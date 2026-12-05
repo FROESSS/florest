@@ -47,6 +47,9 @@ var _rng := RandomNumberGenerator.new()
 var _captured_sent: bool = false
 var stunned_t: float = 0.0
 var deaf_t: float = 0.0
+var _noise_echo_t: float = 0.0
+var _noise_echoes: int = 0
+var _recent_noise_pos: Vector2 = Vector2.ZERO
 
 func setup(p_room: Room, p_player: Player, p_cfg: Dictionary) -> void:
 	room = p_room
@@ -163,6 +166,9 @@ func _physics_process(delta: float) -> void:
 	if not enabled or room == null or player == null:
 		return
 	deaf_t = maxf(0.0, deaf_t - delta)
+	_noise_echo_t = maxf(0.0, _noise_echo_t - delta)
+	if _noise_echo_t <= 0.0:
+		_noise_echoes = 0
 	if stunned_t > 0.0:
 		stunned_t -= delta
 		velocity = Vector2.ZERO
@@ -248,15 +254,19 @@ func _on_noise(pos: Vector2, radius: float, source: String) -> void:
 	var eff := radius if room.nav.has_los(position, pos) else radius * 0.6
 	if d > eff:
 		return
+	var repeated := _noise_echo_t > 0.0 and _recent_noise_pos.distance_to(pos) <= 48.0
+	_noise_echoes = mini(_noise_echoes + 1, 3) if repeated else 1
+	_noise_echo_t = 5.0
+	_recent_noise_pos = pos
 	last_known = pos + Vector2(_rng.randf_range(-14, 14), _rng.randf_range(-14, 14))
 	if not room.nav.is_free_point(last_known):
 		last_known = pos
 	match state:
 		S.PATROL, S.RETURN:
 			facing = (pos - position).normalized()
-			_enter(S.SUSPICIOUS)
+			_enter(S.INVESTIGATE if _noise_echoes >= 2 else S.SUSPICIOUS)
 		S.SEARCH, S.INVESTIGATE, S.SUSPICIOUS:
-			if radius >= Player.NOISE_RUN * 0.9 or state == S.SEARCH:
+			if _noise_echoes >= 2 or radius >= Player.NOISE_RUN * 0.9 or state == S.SEARCH:
 				_enter(S.INVESTIGATE)
 
 # ---------- Comportamentos ----------

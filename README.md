@@ -6,9 +6,9 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 - Plataforma principal: **Windows 10/11 64-bit** (ZIP portable com `Orfanato.exe`).
 - Resolução interna: **640×360**, escala por múltiplos inteiros (pixel-perfect).
 - Idioma inicial: **pt-BR**. Single-player.
-- Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais.
+- Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais. A camada de apresentação inclui microdetalhes ambientais e novos efeitos de metal, gotejamento, rádio e tecido.
 
-## Estado real do projeto (v1.2.0)
+## Estado real do projeto (v2.0.0)
 
 | Área | Estado |
 |---|---|
@@ -22,17 +22,17 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Morte sem perder progresso, com retorno a ponto seguro (≥150 px de inimigos) | **Concluído** e testado em todas as salas |
 | Estamina, ferimentos (4 níveis) e kits médicos (2 potências), armadilhas sinalizadas | **Concluído** e testado |
 | Buracos persistentes do Morador (fuga, escavação, retorno justo, limite técnico) | **Concluído** e testado |
-| Remapeamento de teclas (2 por ação, conflito/troca, restaurar, persistência) | **Concluído** e testado |
-| História expandida (origem do Projeto, Clara, Marta, Morador, continuidade do orfanato): 23 documentos, 13 memórias | **Concluído** (ver `docs/NARRATIVE_BIBLE.md`) |
+| Remapeamento de teclado e gamepad (2 entradas por ação, conflito/troca, restauração, persistência) | **Concluído** e testado (101 verificações) |
+| História expandida (origem do Projeto, Clara, Marta, Morador, continuidade do orfanato): 23 documentos, 23 memórias | **Concluído** (ver `docs/NARRATIVE_BIBLE.md`) |
 | Transições de capítulo (fim + título + descrição + som + autosave) | **Concluído** |
-| **Campanha de 100 capítulos** — fichas técnicas dos 100 capítulos (`docs/campanha/`) e controle de progresso (`docs/PROGRESSO_CAMPANHA.md`) | Planejamento **concluído**; implementação: **Sessão 2 (10 capítulos, 16 salas) TESTADA** · Sessões 3–11 (90 capítulos) **PLANEJADAS, ainda não implementadas** |
+| Campanha de 100 capítulos (Sessões 2–11) | **100 capítulos implementados e percorridos por teste automatizado**, com 106 salas, sessões integradas, puzzles e objetivos de campo, seis evoluções e finalização da campanha |
 | Modo **Campanha completa** (a decisão do cap. 5 leva à Sessão 2) e modo **História original** (5 capítulos + 4 finais, inalterado) | **Concluído** e testado |
-| Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA): energia, recarga, efeitos colaterais, aba no diário | Motor **concluído e testado**; só podem ser desbloqueadas a partir da Sessão 3 (ainda não implementada) |
+| Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA) | **Seis evoluções desbloqueadas por marcos da campanha**, com energia, recarga e efeitos colaterais testados |
 | Novos sistemas: objetos empurráveis, zonas de fumaça, câmeras (peek), inimigos humanos, armadilhas de campanha | **Concluído** e testado |
 | Menu, pausa, inventário, diário, puzzles, acessibilidade | **Concluído** |
-| Arte procedural (personagens, tiles, props, overgrowth orgânico, sombras de lanterna) e áudio sintetizado | **Concluído (nível protótipo avançado)**; não é arte final de estúdio |
+| Arte procedural, partículas, microdetalhes cinematográficos por material e áudio contextual/Foley sintetizado | **Concluído (nível protótipo avançado)**; ainda não é arte final desenhada à mão |
 | Pipeline GitHub Actions (Windows) + Release | **Configurado**; veja a seção "Build" e o histórico de Actions |
-| Testado em Windows real (execução do EXE exportado) | Apenas pelo smoke test na CI do GitHub (runner Windows). Nenhum teste manual com jogador humano foi feito. |
+| Teste local do EXE exportado | Importação e exportação Windows concluídas; smoke test do executável encerrou com código 0. Ainda sem teste manual com jogador humano ou gamepad físico. |
 
 Limitações conhecidas: ver `docs/TEST_PLAN.md` (seção "Limitações"). Progresso e decisões de desenvolvimento: `STATUS.md`.
 
@@ -51,6 +51,10 @@ Teclas padrão (todas **remapeáveis** em Configurações → Controles):
 | H | usar kit médico |
 | Q / R | usar / trocar evolução (quando houver) |
 | Esc | pausa / voltar |
+
+Controle Xbox: analógico esquerdo e D-pad movem; A interage; B usa kit; X abre inventário; Y alterna lanterna; LB corre; RB usa evolução; Start pausa. Os botões podem ser remapeados em **Configurações → Controles → Controle**. O analógico esquerdo permanece como movimento padrão.
+
+A **Campanha completa** percorre as Sessões 2–11 (100 capítulos), com progressão automática entre sessões, marcos de evolução e desfecho na Sessão 11. A história original de cinco capítulos e seus quatro finais continuam disponíveis separadamente.
 
 ## Abrir no editor
 
@@ -75,11 +79,11 @@ scripts/autoload/  GameManager, SaveManager, AudioManager, SceneManager, Narrati
                    InventoryManager, SettingsManager, LocalizationManager
 scripts/world/     Game, Room, RoomNav (A*), Interactable, EffectRunner
 scripts/player/    Player          scripts/enemies/  Caretaker, Resident
-scripts/systems/   PixelArt, TileArt (arte procedural)
+scripts/systems/   PixelArt, TileArt, GraphicsRefinement, AmbientDirector (arte e atmosfera)
 scripts/ui/        HUD, diálogo, puzzles, livro (inventário/diário), memórias/cutscenes, pausa, menu, config
 data/              items, documents, dialogue (memórias/cutscenes/escolhas), puzzles, chapters (5 JSON)
-tests/             15 suítes automatizadas (4.900+ verificações) + roteiro de QA que completa o jogo
-docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, TEST_PLAN
+tests/             15 suítes automatizadas (**11.111 verificações OK, 0 falhas**) + roteiro de QA
+docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, GRAPHICS_REFINEMENT, CAMPAIGN_IMPLEMENTATION, TEST_PLAN
 tools/             capturas de tela (ShotRunner)
 .github/workflows/windows-portable.yml
 ```
@@ -89,11 +93,11 @@ tools/             capturas de tela (ShotRunner)
 O workflow `Windows Portable` roda em `windows-latest`: baixa o Godot 4.4.1 e os export templates da fonte oficial (SHA-512 verificado), importa, roda os testes, exporta (`Orfanato.exe` com PCK embutido), monta o ZIP portable, executa um smoke test do EXE e publica o artefato. Em tags `v*` cria a GitHub Release com o ZIP e o checksum SHA-256.
 
 - Manual: *Actions → Windows Portable → Run workflow*.
-- Release: `git tag v1.0.0 && git push origin v1.0.0`.
+- Release: `git tag v2.0.0 && git push origin v2.0.0`.
 
 ## Licença
 
 Código: MIT (`LICENSE`). Conteúdo (texto, arte e áudio procedurais): criado originalmente para este projeto.
 
 ## Campanha de 100 capítulos
-O menu inicial tem **História original** (os 5 capítulos e os 4 finais, como na v1.1) e **Campanha completa** (Sessão 1 → Sessão 2 …). Nesta versão a campanha jogável vai até o fim da **Sessão 2 — Cinzas de um Passado** (10 capítulos); o cartão final avisa que a Sessão 3 ainda está em desenvolvimento. Planejamento detalhado: `docs/campanha/` e `docs/PROGRESSO_CAMPANHA.md`.
+O menu inicial tem **História original** (os 5 capítulos e os 4 finais) e **Campanha completa** (Sessões 1 → 11). A campanha jogável percorre as Sessões 2–11: **100 capítulos**, com passagem automática entre sessões e desfecho na Sessão 11. As Sessões 3–11 adicionam 90 áreas procedurais orientadas por dados. Consulte `docs/campanha/`, `docs/CAMPAIGN_IMPLEMENTATION.md` e `docs/PROGRESSO_CAMPANHA.md`.

@@ -84,6 +84,9 @@ func _ready() -> void:
 		first.grab_focus()
 
 func _input(event: InputEvent) -> void:
+	for child in get_children():
+		if child is ControlsUI:
+			return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_close()
