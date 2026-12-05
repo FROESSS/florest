@@ -57,6 +57,11 @@ const PAD_BUTTON_NAMES := {
 	JOY_BUTTON_MISC1: "Share", JOY_BUTTON_PADDLE1: "Paddle 1", JOY_BUTTON_PADDLE2: "Paddle 2",
 	JOY_BUTTON_PADDLE3: "Paddle 3", JOY_BUTTON_PADDLE4: "Paddle 4", JOY_BUTTON_TOUCHPAD: "Touchpad",
 }
+const PAD_AXIS_NAMES := {
+	JOY_AXIS_LEFT_X: "L. stick X", JOY_AXIS_LEFT_Y: "L. stick Y",
+	JOY_AXIS_RIGHT_X: "R. stick X", JOY_AXIS_RIGHT_Y: "R. stick Y",
+	JOY_AXIS_TRIGGER_LEFT: "LT", JOY_AXIS_TRIGGER_RIGHT: "RT",
+}
 
 var bindings: Dictionary = {}
 var pad_bindings: Dictionary = {}          # ação -> [tecla principal, tecla alternativa] (physical keycodes)
@@ -118,13 +123,22 @@ func _apply_gamepad_bindings() -> void:
 		motion.axis_value = pair[2]
 		InputMap.action_add_event(str(pair[0]), motion)
 	for action in ACTION_ORDER:
-		for button_index in pad_bindings.get(action, [JOY_BUTTON_INVALID, JOY_BUTTON_INVALID]):
-			if int(button_index) == JOY_BUTTON_INVALID:
+		for binding_value in pad_bindings.get(action, [JOY_BUTTON_INVALID, JOY_BUTTON_INVALID]):
+			var binding_index := int(binding_value)
+			if binding_index == JOY_BUTTON_INVALID:
 				continue
-			var button := InputEventJoypadButton.new()
-			button.device = -1
-			button.button_index = int(button_index)
-			InputMap.action_add_event(str(action), button)
+			if binding_index <= -2:
+				var encoded_axis := -2 - binding_index
+				var motion := InputEventJoypadMotion.new()
+				motion.device = -1
+				motion.axis = encoded_axis / 2
+				motion.axis_value = -1.0 if encoded_axis % 2 == 0 else 1.0
+				InputMap.action_add_event(str(action), motion)
+			else:
+				var button := InputEventJoypadButton.new()
+				button.device = -1
+				button.button_index = binding_index
+				InputMap.action_add_event(str(action), button)
 	# Navegação nativa de menus, inventário e diálogos.
 	for pair in [["ui_up", JOY_BUTTON_DPAD_UP], ["ui_down", JOY_BUTTON_DPAD_DOWN], ["ui_left", JOY_BUTTON_DPAD_LEFT], ["ui_right", JOY_BUTTON_DPAD_RIGHT], ["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
 		var event := InputEventJoypadButton.new()
@@ -141,6 +155,11 @@ func _apply_gamepad_bindings() -> void:
 func pad_button_name(button_index: int) -> String:
 	if button_index == JOY_BUTTON_INVALID:
 		return "—"
+	if button_index <= -2:
+		var encoded_axis := -2 - button_index
+		var axis_index := encoded_axis / 2
+		var direction := "−" if encoded_axis % 2 == 0 else "+"
+		return "%s %s" % [PAD_AXIS_NAMES.get(axis_index, "Eixo %d" % axis_index), direction]
 	return str(PAD_BUTTON_NAMES.get(button_index, "Botão %d" % button_index))
 
 func action_hint(action: String) -> String:
@@ -161,7 +180,11 @@ func find_pad_conflict(button_index: int, except_action: String) -> String:
 func rebind_pad(action: String, slot: int, button_index: int, swap: bool = false) -> Dictionary:
 	if not pad_bindings.has(action) or slot < 0 or slot > 1:
 		return {"ok": false, "conflict": "", "reason": "ação inválida"}
-	if button_index < 0 or button_index >= JOY_BUTTON_MAX:
+	if button_index <= -2:
+		var encoded_axis := -2 - button_index
+		if encoded_axis < 0 or encoded_axis >= JOY_AXIS_MAX * 2:
+			return {"ok": false, "conflict": "", "reason": "eixo inválido"}
+	elif button_index < 0 or button_index >= JOY_BUTTON_MAX:
 		return {"ok": false, "conflict": "", "reason": "botão inválido"}
 	var arr: Array = pad_bindings[action]
 	if arr[slot] == button_index:
@@ -365,7 +388,12 @@ func _load_pad_bindings(cfg: ConfigFile) -> void:
 				_reset_pad_bindings()
 				return
 			var index := int(button)
-			if index != JOY_BUTTON_INVALID and (index < 0 or index >= JOY_BUTTON_MAX):
+			if index <= -2:
+				var encoded_axis := -2 - index
+				if encoded_axis < 0 or encoded_axis >= JOY_AXIS_MAX * 2:
+					_reset_pad_bindings()
+					return
+			elif index != JOY_BUTTON_INVALID and (index < 0 or index >= JOY_BUTTON_MAX):
 				_reset_pad_bindings()
 				return
 			if index != JOY_BUTTON_INVALID:
