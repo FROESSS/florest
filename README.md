@@ -6,7 +6,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 - Plataforma principal: **Windows 10/11 64-bit** (ZIP portable com `Orfanato.exe`).
 - Resolução interna: **640×360**, escala por múltiplos inteiros (pixel-perfect).
 - Idioma inicial: **pt-BR**. Single-player.
-- Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais.
+- Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais. A camada de apresentação inclui microdetalhes ambientais e novos efeitos de metal, gotejamento, rádio e tecido.
 
 ## Estado real do projeto (v2.0.0)
 
@@ -30,7 +30,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA) | **Seis evoluções desbloqueadas por marcos da campanha**, com energia, recarga e efeitos colaterais testados |
 | Novos sistemas: objetos empurráveis, zonas de fumaça, câmeras (peek), inimigos humanos, armadilhas de campanha | **Concluído** e testado |
 | Menu, pausa, inventário, diário, puzzles, acessibilidade | **Concluído** |
-| Arte procedural, partículas ambientais e áudio contextual por piso | **Concluído (nível protótipo avançado)**; ainda não é arte final de estúdio |
+| Arte procedural, partículas, microdetalhes cinematográficos por material e áudio contextual/Foley sintetizado | **Concluído (nível protótipo avançado)**; ainda não é arte final desenhada à mão |
 | Pipeline GitHub Actions (Windows) + Release | **Configurado**; veja a seção "Build" e o histórico de Actions |
 | Teste local do EXE exportado | Importação e exportação Windows concluídas; smoke test do executável encerrou com código 0. Ainda sem teste manual com jogador humano ou gamepad físico. |
 
