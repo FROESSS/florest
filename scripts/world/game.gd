@@ -14,6 +14,7 @@ var book: BookUI
 var memory: MemoryUI
 var pause: PauseUI
 var runner: EffectRunner
+var ambient_director: AmbientDirector
 var target: Interactable = null
 var changing_room: bool = false
 var spawned_enemies: Dictionary = {}
@@ -78,6 +79,9 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	changing_room = true
 	if fade and room != null:
 		await SceneManager.fade_out(0.3)
+	if ambient_director != null and is_instance_valid(ambient_director):
+		ambient_director.queue_free()
+		ambient_director = null
 	if room != null:
 		room.queue_free()
 		room = null
@@ -115,6 +119,10 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	camera.reset_smoothing()
 	_spawn_enemies()
 	spawn_clara()
+	ambient_director = AmbientDirector.new()
+	ambient_director.name = "AmbientDirector"
+	add_child(ambient_director)
+	ambient_director.setup(room, player)
 	AudioManager.set_ambient(str(room.spec.get("ambient_sound", "amb_house")))
 	hud.set_hidden(false)
 	changing_room = false

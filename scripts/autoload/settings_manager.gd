@@ -35,8 +35,31 @@ const DEFAULT_BINDINGS := {
 	"pause": [KEY_ESCAPE, KEY_NONE],
 }
 const RESERVED_KEYS := [KEY_ESCAPE]    # Esc fica sempre para "pausa/voltar"
+const GAMEPAD_BUTTONS := {
+	"interact": JOY_BUTTON_A, "heal": JOY_BUTTON_B, "inventory": JOY_BUTTON_X, "flashlight": JOY_BUTTON_Y,
+	"journal": JOY_BUTTON_BACK, "run": JOY_BUTTON_LEFT_SHOULDER, "ability_use": JOY_BUTTON_RIGHT_SHOULDER,
+	"ability_cycle": JOY_BUTTON_LEFT_STICK, "pause": JOY_BUTTON_START,
+	"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN,
+	"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
+}
+const GAMEPAD_HINTS := {
+	"interact": "A", "heal": "B", "inventory": "X", "flashlight": "Y", "journal": "Back",
+	"run": "LB", "ability_use": "RB", "ability_cycle": "L3", "pause": "Start",
+	"move_up": "D-pad ↑", "move_down": "D-pad ↓", "move_left": "D-pad ←", "move_right": "D-pad →",
+}
+const PAD_BUTTON_NAMES := {
+	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
+	JOY_BUTTON_BACK: "Back", JOY_BUTTON_GUIDE: "Guide", JOY_BUTTON_START: "Start",
+	JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3",
+	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
+	JOY_BUTTON_DPAD_UP: "D-pad ↑", JOY_BUTTON_DPAD_DOWN: "D-pad ↓",
+	JOY_BUTTON_DPAD_LEFT: "D-pad ←", JOY_BUTTON_DPAD_RIGHT: "D-pad →",
+	JOY_BUTTON_MISC1: "Share", JOY_BUTTON_PADDLE1: "Paddle 1", JOY_BUTTON_PADDLE2: "Paddle 2",
+	JOY_BUTTON_PADDLE3: "Paddle 3", JOY_BUTTON_PADDLE4: "Paddle 4", JOY_BUTTON_TOUCHPAD: "Touchpad",
+}
 
-var bindings: Dictionary = {}          # ação -> [tecla principal, tecla alternativa] (physical keycodes)
+var bindings: Dictionary = {}
+var pad_bindings: Dictionary = {}          # ação -> [tecla principal, tecla alternativa] (physical keycodes)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -59,8 +82,10 @@ func _register_inputs() -> void:
 
 func reset_bindings(apply_now: bool = true) -> void:
 	bindings.clear()
+	pad_bindings.clear()
 	for a in ACTION_ORDER:
 		bindings[a] = (DEFAULT_BINDINGS[a] as Array).duplicate()
+		pad_bindings[a] = [int(GAMEPAD_BUTTONS[a]), JOY_BUTTON_INVALID]
 	if apply_now:
 		apply_bindings()
 
@@ -73,6 +98,94 @@ func apply_bindings() -> void:
 				var ev := InputEventKey.new()
 				ev.physical_keycode = int(k)
 				InputMap.action_add_event(action, ev)
+	_apply_gamepad_bindings()
+
+## Mapeamento padrão de gamepad independente do remapeamento do teclado.
+## Analógico esquerdo e D-pad funcionam simultaneamente.
+func _apply_gamepad_bindings() -> void:
+	for action in ACTION_ORDER:
+		for old_event in InputMap.action_get_events(action):
+			if old_event is InputEventJoypadButton or old_event is InputEventJoypadMotion:
+				InputMap.action_erase_event(action, old_event)
+	for ui_action in ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "ui_cancel"]:
+		for old_event in InputMap.action_get_events(ui_action):
+			if old_event is InputEventJoypadButton or old_event is InputEventJoypadMotion:
+				InputMap.action_erase_event(ui_action, old_event)
+	for pair in [["move_left", JOY_AXIS_LEFT_X, -1.0], ["move_right", JOY_AXIS_LEFT_X, 1.0], ["move_up", JOY_AXIS_LEFT_Y, -1.0], ["move_down", JOY_AXIS_LEFT_Y, 1.0]]:
+		var motion := InputEventJoypadMotion.new()
+		motion.device = -1
+		motion.axis = pair[1]
+		motion.axis_value = pair[2]
+		InputMap.action_add_event(str(pair[0]), motion)
+	for action in ACTION_ORDER:
+		for button_index in pad_bindings.get(action, [JOY_BUTTON_INVALID, JOY_BUTTON_INVALID]):
+			if int(button_index) == JOY_BUTTON_INVALID:
+				continue
+			var button := InputEventJoypadButton.new()
+			button.device = -1
+			button.button_index = int(button_index)
+			InputMap.action_add_event(str(action), button)
+	# Navegação nativa de menus, inventário e diálogos.
+	for pair in [["ui_up", JOY_BUTTON_DPAD_UP], ["ui_down", JOY_BUTTON_DPAD_DOWN], ["ui_left", JOY_BUTTON_DPAD_LEFT], ["ui_right", JOY_BUTTON_DPAD_RIGHT], ["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		var event := InputEventJoypadButton.new()
+		event.device = -1
+		event.button_index = pair[1]
+		InputMap.action_add_event(str(pair[0]), event)
+	for pair in [["ui_left", JOY_AXIS_LEFT_X, -1.0], ["ui_right", JOY_AXIS_LEFT_X, 1.0], ["ui_up", JOY_AXIS_LEFT_Y, -1.0], ["ui_down", JOY_AXIS_LEFT_Y, 1.0]]:
+		var motion := InputEventJoypadMotion.new()
+		motion.device = -1
+		motion.axis = pair[1]
+		motion.axis_value = pair[2]
+		InputMap.action_add_event(str(pair[0]), motion)
+
+func pad_button_name(button_index: int) -> String:
+	if button_index == JOY_BUTTON_INVALID:
+		return "—"
+	return str(PAD_BUTTON_NAMES.get(button_index, "Botão %d" % button_index))
+
+func action_hint(action: String) -> String:
+	var key := key_name(action)
+	if Input.get_connected_joypads().is_empty():
+		return key
+	var pad := pad_button_name(int(pad_bindings.get(action, [JOY_BUTTON_INVALID])[0]))
+	return key + " / " + pad if key != "—" else pad
+
+func find_pad_conflict(button_index: int, except_action: String) -> String:
+	for action in ACTION_ORDER:
+		if action == except_action:
+			continue
+		if button_index in pad_bindings.get(action, []):
+			return action
+	return ""
+
+func rebind_pad(action: String, slot: int, button_index: int, swap: bool = false) -> Dictionary:
+	if not pad_bindings.has(action) or slot < 0 or slot > 1:
+		return {"ok": false, "conflict": "", "reason": "ação inválida"}
+	if button_index < 0 or button_index >= JOY_BUTTON_MAX:
+		return {"ok": false, "conflict": "", "reason": "botão inválido"}
+	var arr: Array = pad_bindings[action]
+	if arr[slot] == button_index:
+		return {"ok": true, "conflict": "", "reason": "igual"}
+	if arr[1 - slot] == button_index:
+		return {"ok": false, "conflict": action, "reason": "mesma ação"}
+	var other := find_pad_conflict(button_index, action)
+	if other != "" and not swap:
+		return {"ok": false, "conflict": other, "reason": "conflito"}
+	var old: int = int(arr[slot])
+	if other != "":
+		var other_arr: Array = pad_bindings[other]
+		var other_slot := other_arr.find(button_index)
+		if old == JOY_BUTTON_INVALID and other_arr[1 - other_slot] == JOY_BUTTON_INVALID:
+			return {"ok": false, "conflict": other, "reason": "deixaria outra ação sem botão"}
+		other_arr[other_slot] = old
+	arr[slot] = button_index
+	for a in ACTION_ORDER:
+		var current: Array = pad_bindings[a]
+		if current[0] == JOY_BUTTON_INVALID and current[1] != JOY_BUTTON_INVALID:
+			current[0] = current[1]
+			current[1] = JOY_BUTTON_INVALID
+	apply_bindings()
+	return {"ok": true, "conflict": other, "reason": ""}
 
 func key_name(action: String, slot: int = -1) -> String:
 	var arr: Array = bindings.get(action, [])
@@ -184,6 +297,7 @@ func save_settings() -> void:
 		cfg.set_value("settings", k, get(k))
 	for a in ACTION_ORDER:
 		cfg.set_value("controls", a, (bindings[a] as Array).duplicate())
+		cfg.set_value("gamepad", a, (pad_bindings[a] as Array).duplicate())
 	cfg.save(SETTINGS_PATH)
 
 func load_settings() -> void:
@@ -198,6 +312,8 @@ func load_settings() -> void:
 			if typeof(v) == typeof(cur) or (typeof(cur) == TYPE_FLOAT and typeof(v) == TYPE_INT):
 				set(k, v)
 	_load_bindings(cfg)
+	_load_pad_bindings(cfg)
+	apply_bindings()
 	volume_master = clampf(volume_master, 0.0, 1.0)
 	volume_music = clampf(volume_music, 0.0, 1.0)
 	volume_sfx = clampf(volume_sfx, 0.0, 1.0)
@@ -231,3 +347,40 @@ func _load_bindings(cfg: ConfigFile) -> void:
 		loaded[a] = pair
 	bindings = loaded
 	apply_bindings()
+
+## Lê os botões salvos. Configurações antigas recebem o mapeamento padrão.
+func _load_pad_bindings(cfg: ConfigFile) -> void:
+	if not cfg.has_section("gamepad"):
+		return
+	var loaded := {}
+	var used := {}
+	for action in ACTION_ORDER:
+		var value = cfg.get_value("gamepad", action, null)
+		if not (value is Array) or (value as Array).size() != 2:
+			_reset_pad_bindings()
+			return
+		var pair: Array = []
+		for button in value:
+			if typeof(button) not in [TYPE_INT, TYPE_FLOAT]:
+				_reset_pad_bindings()
+				return
+			var index := int(button)
+			if index != JOY_BUTTON_INVALID and (index < 0 or index >= JOY_BUTTON_MAX):
+				_reset_pad_bindings()
+				return
+			if index != JOY_BUTTON_INVALID:
+				if used.has(index):
+					_reset_pad_bindings()
+					return
+				used[index] = true
+			pair.append(index)
+		if pair[0] == JOY_BUTTON_INVALID:
+			_reset_pad_bindings()
+			return
+		loaded[action] = pair
+	pad_bindings = loaded
+
+func _reset_pad_bindings() -> void:
+	pad_bindings.clear()
+	for action in ACTION_ORDER:
+		pad_bindings[action] = [int(GAMEPAD_BUTTONS[action]), JOY_BUTTON_INVALID]

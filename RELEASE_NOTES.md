@@ -1,3 +1,30 @@
+## O Orfanato das Coisas Perdidas v1.3.0 — atmosfera, IA e controles
+
+**Como jogar:** baixe o ZIP, extraia tudo numa pasta e execute `Orfanato.exe`. Não precisa instalar nada.
+
+**Novidades da v1.3.0**
+- **Remapeamento de gamepad:** nova aba **Controle** em Configurações → Controles, com dois botões por ação, detecção de conflitos, troca de atribuições e salvamento. Analógico esquerdo continua disponível para movimento; D-pad e botões são remapeáveis.
+- **Atmosfera dinâmica:** poeira procedural por tema e eventos sonoros posicionais com intervalos variáveis. Respeita pausa, perseguição, esconderijo e a opção de reduzir distorção.
+- **Áudio por superfície:** passos diferentes em madeira, piso de laboratório, cascalho e superfícies orgânicas.
+- **Cuidadora mais contextual:** ruídos repetidos na mesma região em até cinco segundos aceleram a investigação.
+- Versão do executável e do projeto atualizada para 1.3.0.
+
+**Verificação desta rodada:** suíte completa: 4.938 verificações OK, 0 falhas (inclui controles 101, sistemas 96 e IA 37). Exportação Windows concluída; smoke test do EXE encerrou com código 0.
+
+**Limitações conhecidas**
+- O remapeamento do gamepad foi testado por eventos simulados; falta validar com um controle físico.
+- Não houve teste manual com jogadores humanos.
+- As Sessões 3–11 da campanha de 100 capítulos continuam planejadas, não implementadas.
+- Arte e áudio continuam procedurais; a direção visual foi melhorada, mas ainda não equivale a arte final de estúdio.
+
+**Conteúdo geral**
+- 5 capítulos originais e 10 capítulos da Sessão 2.
+- 4 finais na História original.
+- Arte e áudio originais gerados proceduralmente.
+- Windows 10/11 64-bit, Godot 4.4.1, renderizador Compatibility.
+
+---
+
 ## O Orfanato das Coisas Perdidas v1.2.0 — release portátil para Windows
 
 **Como jogar:** baixe o ZIP, extraia tudo numa pasta e execute `Orfanato.exe`. Não precisa instalar nada.

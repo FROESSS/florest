@@ -5,7 +5,7 @@ Godot **4.4.1 estável**, GDScript, renderer Compatibility (OpenGL), viewport 64
 ## Autoloads (ordem de carga)
 | Nome | Responsabilidade |
 |---|---|
-| `SettingsManager` | Mapa de entradas (registrado em código), volumes/barramentos (Master/Music/SFX/Ambient), tela cheia/escala, acessibilidade; persiste em `user://settings.cfg` |
+| `SettingsManager` | Mapa de teclado e gamepad (botões remapeáveis, analógico esquerdo padrão, conflitos/trocas), volumes/barramentos, tela cheia/escala, acessibilidade; persiste em `user://settings.cfg` |
 | `LocalizationManager` | Textos de interface (pt-BR). Conteúdo narrativo está nos JSON |
 | `AudioManager` | **Síntese procedural** de todos os sons (AudioStreamWAV gerado em código), ambiência em loop, sons posicionais (`AudioStreamPlayer2D`), legendas |
 | `InventoryManager` | Itens-chave, sem duplicação |
@@ -31,7 +31,7 @@ Condições: `flags`, `not_flags`, `any_flags`, `items`, `not_items`, `counter`,
 ## IA
 **Cuidadora** (`caretaker.gd`): estados `PATROL, SUSPICIOUS, INVESTIGATE, SEARCH, CHASE, ATTACK, RETURN`.
 - Visão: alcance 120 px (×1.4 com lanterna ligada), cone de 110°, sentido de proximidade 24 px, linha de visão por grade; *awareness* sobe gradualmente (barra + "?" → "!") — nunca captura sem aviso.
-- Audição: ruído com raio; atrás de paredes o raio vale 60%.
+- Audição: ruído com raio; atrás de paredes o raio vale 60%. Dois ruídos próximos (≤48 px em até 5 s) aceleram a transição para `INVESTIGATE`, permitindo que a Cuidadora reconheça atividade repetida.
 - Perde o alvo após 3,5 s sem visão (ou 2 s a mais de 240 px) → `SEARCH` em 3 pontos → `RETURN` → `PATROL`.
 - Esconderijo: ela só abre se **viu Elias entrar**; caso contrário perde o rastro.
 - Sinais: ícone sobre a cabeça, brilho, cantiga distorcida (patrulha), respiração (busca), grito (perseguição), legendas.
@@ -40,6 +40,9 @@ Inimigos existem só na sala atual (decisão de projeto: simples e justo); sua p
 
 ## Salvamento
 `user://saves/{auto,slot1,slot2,slot3}.json`: `version`, capítulo, sala, spawn, posição segura, bateria, tempo, inventário, flags/contadores, documentos, memórias, objetivo. Escrita via arquivo temporário + `.bak` do anterior; validação (versão, capítulo, sala, tipos, bateria, itens conhecidos); versão futura é rejeitada; `_migrate` é o ponto de extensão (com `.premigration` de backup). Estado transitório (lanterna ligada, perseguição) não é salvo. Checkpoint automático a cada sala (exceto durante perseguição) e explícito em momentos-chave.
+
+## Atmosfera e áudio contextual
+`AmbientDirector` é criado por sala. Ele adiciona 10–26 partículas discretas, com cor definida pelo tema, e eventos sonoros posicionais em intervalos aleatórios de 22–38 s. Os eventos não ocorrem durante pausa, perseguição ou esconderijo. A opção de reduzir distorção também desativa as partículas. Os passos usam timbres distintos para madeira, piso de laboratório, cascalho e superfície orgânica; o raio de ruído de caminhada/corrida permanece inalterado.
 
 ## Desempenho
 Textura de sala única por sala; no máx. 8 luzes de ambiente por sala + 2 do jogador; colisões mescladas por linha; A* em grade pequena; áudio sintetizado uma vez na inicialização (~1–2 s).

@@ -12,7 +12,7 @@ var _current_ambient: String = ""
 var _rng := RandomNumberGenerator.new()
 
 const SOUND_NAMES := [
-	"step_walk", "step_run", "pickup", "error", "confirm", "ui_move", "door_open", "door_locked",
+	"step_walk", "step_run", "step_wood", "step_tile", "step_gravel", "step_organic", "pickup", "error", "confirm", "ui_move", "door_open", "door_locked",
 	"hide", "flashlight", "drop", "heartbeat", "whisper", "hum", "screech", "growl", "drag",
 	"rumble", "breath", "music_box", "amb_house", "amb_lab", "amb_organic", "memory", "chase_loop",
 	"thud", "alarm", "fire", "gasp", "pain", "heal", "hole", "chapter",
@@ -111,6 +111,10 @@ func _synth(name: String) -> AudioStreamWAV:
 	match name:
 		"step_walk": d = _noise_burst(0.11, 0.35, 900.0, 18.0)
 		"step_run": d = _noise_burst(0.09, 0.55, 1500.0, 22.0)
+		"step_wood": d = _clatter(0.12)
+		"step_tile": d = _noise_burst(0.085, 0.32, 2200.0, 24.0)
+		"step_gravel": d = _noise_burst(0.16, 0.42, 2600.0, 10.0)
+		"step_organic": d = _noise_burst(0.14, 0.25, 420.0, 8.0)
 		"pickup": d = _blips([660.0, 990.0], 0.09, 0.35)
 		"confirm": d = _blips([520.0, 700.0], 0.06, 0.3)
 		"ui_move": d = _blips([400.0], 0.03, 0.2)

@@ -22,6 +22,7 @@ func _test_graphics_refinement() -> void:
 	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
 	_test_graphics_refinement()
+	await _test_ambient_director()
 
 	_test_inventory_flags()
 	_test_puzzle_definitions()
@@ -210,4 +211,25 @@ func _test_player_and_interaction() -> void:
 	await game.runner.interact(door)
 	t.check(game.room.id == "c1_corredor", "porta abre com lanterna e muda de sala")
 	game.queue_free()
+	await get_tree().process_frame
+
+func _test_ambient_director() -> void:
+	var arena := await TestHelpers.make_arena(self, "c1_quarto", Vector2i(5, 5))
+	var room: Room = arena["room"]
+	var player: Player = arena["player"]
+	var solid_before := room.nav.solid.duplicate()
+	var director := AmbientDirector.new()
+	add_child(director)
+	director.setup(room, player)
+	t.check(director.particles != null and director.particles.amount >= 10, "atmosfera: partículas ambientais são criadas")
+	SettingsManager.reduce_distortion = true
+	director._on_settings_changed()
+	t.check(not director.particles.emitting, "atmosfera: partículas respeitam redução de distorção")
+	SettingsManager.reduce_distortion = false
+	director._on_settings_changed()
+	t.check(director.particles.emitting, "atmosfera: partículas voltam quando opção é desativada")
+	t.check(room.nav.solid == solid_before, "atmosfera não altera colisões/navegação")
+	director.queue_free()
+	room.queue_free()
+	player.queue_free()
 	await get_tree().process_frame

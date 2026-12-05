@@ -8,7 +8,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 - Idioma inicial: **pt-BR**. Single-player.
 - Arte e áudio: **100% procedurais e originais**, gerados em código (ver `docs/ASSET_LICENSES.md`). Nenhum asset de jogos comerciais.
 
-## Estado real do projeto (v1.2.0)
+## Estado real do projeto (v1.3.0)
 
 | Área | Estado |
 |---|---|
@@ -22,7 +22,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Morte sem perder progresso, com retorno a ponto seguro (≥150 px de inimigos) | **Concluído** e testado em todas as salas |
 | Estamina, ferimentos (4 níveis) e kits médicos (2 potências), armadilhas sinalizadas | **Concluído** e testado |
 | Buracos persistentes do Morador (fuga, escavação, retorno justo, limite técnico) | **Concluído** e testado |
-| Remapeamento de teclas (2 por ação, conflito/troca, restaurar, persistência) | **Concluído** e testado |
+| Remapeamento de teclado e gamepad (2 entradas por ação, conflito/troca, restauração, persistência) | **Concluído** e testado (101 verificações) |
 | História expandida (origem do Projeto, Clara, Marta, Morador, continuidade do orfanato): 23 documentos, 13 memórias | **Concluído** (ver `docs/NARRATIVE_BIBLE.md`) |
 | Transições de capítulo (fim + título + descrição + som + autosave) | **Concluído** |
 | **Campanha de 100 capítulos** — fichas técnicas dos 100 capítulos (`docs/campanha/`) e controle de progresso (`docs/PROGRESSO_CAMPANHA.md`) | Planejamento **concluído**; implementação: **Sessão 2 (10 capítulos, 16 salas) TESTADA** · Sessões 3–11 (90 capítulos) **PLANEJADAS, ainda não implementadas** |
@@ -30,9 +30,9 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Evoluções (IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA): energia, recarga, efeitos colaterais, aba no diário | Motor **concluído e testado**; só podem ser desbloqueadas a partir da Sessão 3 (ainda não implementada) |
 | Novos sistemas: objetos empurráveis, zonas de fumaça, câmeras (peek), inimigos humanos, armadilhas de campanha | **Concluído** e testado |
 | Menu, pausa, inventário, diário, puzzles, acessibilidade | **Concluído** |
-| Arte procedural (personagens, tiles, props, overgrowth orgânico, sombras de lanterna) e áudio sintetizado | **Concluído (nível protótipo avançado)**; não é arte final de estúdio |
+| Arte procedural, partículas ambientais e áudio contextual por piso | **Concluído (nível protótipo avançado)**; ainda não é arte final de estúdio |
 | Pipeline GitHub Actions (Windows) + Release | **Configurado**; veja a seção "Build" e o histórico de Actions |
-| Testado em Windows real (execução do EXE exportado) | Apenas pelo smoke test na CI do GitHub (runner Windows). Nenhum teste manual com jogador humano foi feito. |
+| Teste local do EXE exportado | Importação e exportação Windows concluídas; smoke test do executável encerrou com código 0. Ainda sem teste manual com jogador humano ou gamepad físico. |
 
 Limitações conhecidas: ver `docs/TEST_PLAN.md` (seção "Limitações"). Progresso e decisões de desenvolvimento: `STATUS.md`.
 
@@ -51,6 +51,8 @@ Teclas padrão (todas **remapeáveis** em Configurações → Controles):
 | H | usar kit médico |
 | Q / R | usar / trocar evolução (quando houver) |
 | Esc | pausa / voltar |
+
+Controle Xbox: analógico esquerdo e D-pad movem; A interage; B usa kit; X abre inventário; Y alterna lanterna; LB corre; RB usa evolução; Start pausa. Os botões podem ser remapeados em **Configurações → Controles → Controle**. O analógico esquerdo permanece como movimento padrão.
 
 ## Abrir no editor
 
@@ -75,7 +77,7 @@ scripts/autoload/  GameManager, SaveManager, AudioManager, SceneManager, Narrati
                    InventoryManager, SettingsManager, LocalizationManager
 scripts/world/     Game, Room, RoomNav (A*), Interactable, EffectRunner
 scripts/player/    Player          scripts/enemies/  Caretaker, Resident
-scripts/systems/   PixelArt, TileArt, GraphicsRefinement (arte procedural detalhada)
+scripts/systems/   PixelArt, TileArt, GraphicsRefinement, AmbientDirector (arte e atmosfera)
 scripts/ui/        HUD, diálogo, puzzles, livro (inventário/diário), memórias/cutscenes, pausa, menu, config
 data/              items, documents, dialogue (memórias/cutscenes/escolhas), puzzles, chapters (5 JSON)
 tests/             15 suítes automatizadas (4.900+ verificações) + roteiro de QA que completa o jogo

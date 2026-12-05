@@ -140,7 +140,7 @@ func _update_battery() -> void:
 	battery_text.text = "%d%% %s%s" % [int(GameManager.battery), state, " !" if low else ""]
 
 func set_prompt(text: String) -> void:
-	prompt_label.text = ("[%s] " % SettingsManager.key_name("interact") + text) if text != "" else ""
+	prompt_label.text = ("[%s] " % SettingsManager.action_hint("interact") + text) if text != "" else ""
 
 func set_hidden(h: bool) -> void:
 	hidden_label.visible = h

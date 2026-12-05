@@ -34,3 +34,13 @@ E8: validação final, versão 1.1.0, release.
 - [x] Evoluções (`EvolutionManager`, `data/evolutions.json`): IMPULSO, RESSONÂNCIA, REFLEXO, DESCARGA, INSTINTO, RUPTURA — motor, energia, recarga, efeitos colaterais, aba no diário, teclas Q/R; **bloqueadas na Sessão 2** (testado). Ainda NÃO há desbloqueio no jogo (Sessão 3 é planejada).
 - [ ] Sessões 3–11 (90 capítulos): PLANEJADAS (fichas prontas, nada implementado).
 - Como continuar: copiar o padrão `tools/gen_s02*.py` para a Sessão 3 (`data/campaign/s03.json`, adicionar a `CAMPAIGN_FILES`), marcar `progress.json`, rodar `tools/gen_campaign.py` e `suite_campaign`.
+
+## Rodada 1.3.0 — atmosfera, inteligência e gamepad
+- [x] `AmbientDirector`: poeira procedural por tema, eventos sonoros posicionais limitados à sala e respeito às opções de acessibilidade.
+- [x] Áudio contextual de passos por superfície (madeira, laboratório, exterior e orgânico), mantendo os mesmos raios de ruído.
+- [x] Cuidadora reconhece ruídos repetidos na mesma região (janela de 5 s / 48 px) e passa a investigar mais cedo.
+- [x] Remapeamento de gamepad na aba `Configurações → Controles → Controle`: botões principais/alternativos, detecção/troca de conflitos, persistência e analógico esquerdo para movimento.
+- [x] Testes focados: `e7` 101 OK; `systems` 96 OK; `ai` 37 OK.
+- [x] Suíte completa: 4.938 verificações OK, zero falhas; exportação Windows OK e smoke test do EXE com código 0.
+- [ ] Falta validação presencial com controle físico e jogadores humanos.
+- [ ] Sessões 3–11 (90 capítulos) continuam planejadas; não foram adicionadas nesta rodada.

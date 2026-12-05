@@ -21,6 +21,10 @@ Esta rodada adiciona uma camada de acabamento aos gráficos existentes sem subst
 
 O acabamento de sala aceita detail_level em extra (padrão 1.0). Valores menores reduzem a quantidade de marcas; zero desativa o passe de sala. A geração de personagens e props usa intensidade fixa e conservadora para manter legibilidade em baixa resolução.
 
+## Atmosfera dinâmica
+
+`AmbientDirector` acrescenta poeira flutuante em quantidade limitada e eventos de áudio posicionais que variam por sala. A cor das partículas acompanha o tema visual; a opção de reduzir distorção desliga esse efeito. Os passos do jogador usam timbres diferentes em madeira, laboratório, exterior e superfícies orgânicas. A Cuidadora também reage mais rapidamente quando percebe ruídos repetidos na mesma região.
+
 ## Próximos passos de arte
 
 A camada atual enriquece a arte procedural existente. Ela não substitui uma etapa futura de sprites autorais redesenhados em maior resolução, folhas de animação revisadas quadro a quadro ou direção de arte final.
