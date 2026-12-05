@@ -191,7 +191,7 @@ func _input(event: InputEvent) -> void:
 	elif listening_mode == "gamepad" and event is InputEventJoypadMotion and absf(event.axis_value) >= 0.65:
 		get_viewport().set_input_as_handled()
 		var direction_index := 1 if event.axis_value > 0.0 else 0
-		var encoded_binding := -2 - (event.axis * 2 + direction_index)
+		var encoded_binding: int = -2 - (int(event.axis) * 2 + direction_index)
 		on_pad_button(encoded_binding)
 
 func on_key(keycode: int) -> void:
