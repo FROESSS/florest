@@ -23,6 +23,7 @@ func run() -> void:
 	await _test_hole_rules()
 	await _test_connectivity_property()
 	await _test_persistence()
+	await _test_invalid_persisted_hole()
 	await _test_barrier_restore_after_load()
 	await _test_cycle_and_accumulation()
 	await _test_fair_return()
@@ -144,6 +145,26 @@ func _test_persistence() -> void:
 	SaveManager.delete_slot("slot1")
 	await get_tree().process_frame
 	GameManager.new_game()
+
+func _test_invalid_persisted_hole() -> void:
+	# Mesmo um registro estruturalmente plausível não pode cortar a única rota da sala.
+	GameManager.new_game()
+	GameManager.test_mode = true
+	GameManager.world_state = {"holes": {"c3_refeitorio": [{"tile": [18, 4]}]}}
+	var restored := Room.new()
+	add_child(restored)
+	restored.build("c3_refeitorio")
+	t.check(restored.holes.is_empty(), "buraco persistido que bloquearia o corredor é descartado")
+	t.check(GameManager.world_state["holes"]["c3_refeitorio"].is_empty(), "estado do mundo é saneado ao rejeitar buraco sem conectividade")
+	var first := restored.spawn_position(restored.spec["spawns"].keys()[0])
+	var all_spawns_reachable := true
+	for spawn_name in restored.spec["spawns"]:
+		all_spawns_reachable = all_spawns_reachable and restored.nav.reachable(first, restored.spawn_position(spawn_name))
+	t.check(all_spawns_reachable, "restauração de buracos preserva acesso entre os spawns")
+	restored.queue_free()
+	await get_tree().process_frame
+	GameManager.new_game()
+	GameManager.test_mode = true
 
 func _test_barrier_restore_after_load() -> void:
 	# A flag narrativa precisa estar aplicada antes de Room.build() reconstruir
