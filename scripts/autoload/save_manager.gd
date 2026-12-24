@@ -103,6 +103,17 @@ func _read_json_dictionary(file_path: String) -> Dictionary:
 	file.close()
 	return parsed if parsed is Dictionary else {}
 
+func _is_valid_save_file(file_path: String) -> bool:
+	var data := _read_json_dictionary(file_path)
+	if data.is_empty():
+		return false
+	var stored_version = data.get("version", null)
+	if typeof(stored_version) != TYPE_INT or int(stored_version) < 1 or int(stored_version) > VERSION:
+		return false
+	if int(stored_version) < VERSION:
+		data = _migrate(data)
+	return validate(data) == ""
+
 func _migrate(d: Dictionary) -> Dictionary:
 	# v1 -> v2: adiciona estados de puzzle, mundo e jogador.
 	if int(d.get("version", 1)) < 2:
@@ -171,23 +182,24 @@ func save_to(slot: String) -> bool:
 			return false
 		return true
 
-	# Preserva o arquivo anterior antes de trocar o save atual.
-	_remove_if_exists(dir, backup_temp_name)
-	if dir.copy(file_name, backup_temp_name) != OK:
-		_remove_if_exists(dir, temp_name)
-		push_error("Não foi possível criar o backup do save anterior.")
-		return false
-	if _read_json_dictionary(SAVE_DIR + backup_temp_name).is_empty():
+	# Só substitui o backup quando o save principal anterior é válido.
+	# Se o principal estiver corrompido, preserva o .bak existente para recuperação.
+	if _is_valid_save_file(SAVE_DIR + file_name):
 		_remove_if_exists(dir, backup_temp_name)
-		_remove_if_exists(dir, temp_name)
-		push_error("O backup criado não passou na verificação.")
-		return false
-
-	_remove_if_exists(dir, backup_name)
-	if dir.rename(backup_temp_name, backup_name) != OK:
-		_remove_if_exists(dir, temp_name)
-		push_error("Não foi possível finalizar o backup do save anterior.")
-		return false
+		if dir.copy(file_name, backup_temp_name) != OK:
+			_remove_if_exists(dir, temp_name)
+			push_error("Não foi possível criar o backup do save anterior.")
+			return false
+		if not _is_valid_save_file(SAVE_DIR + backup_temp_name):
+			_remove_if_exists(dir, backup_temp_name)
+			_remove_if_exists(dir, temp_name)
+			push_error("O backup criado não passou na validação.")
+			return false
+		_remove_if_exists(dir, backup_name)
+		if dir.rename(backup_temp_name, backup_name) != OK:
+			_remove_if_exists(dir, temp_name)
+			push_error("Não foi possível finalizar o backup do save anterior.")
+			return false
 
 	_remove_if_exists(dir, old_name)
 	if dir.rename(file_name, old_name) != OK:
