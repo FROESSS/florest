@@ -251,7 +251,11 @@ func in_zone() -> bool:
 
 func _do_dormant(delta: float) -> void:
 	if not in_zone() or player.hiding:
-		dormant_timer = maxf(0.0, dormant_timer - delta * 0.5)
+		# Fora da zona, o progresso positivo regride; o cooldown negativo só diminui gradualmente.
+		if dormant_timer < 0.0:
+			dormant_timer = minf(0.0, dormant_timer + delta * 0.5)
+		else:
+			dormant_timer = maxf(0.0, dormant_timer - delta * 0.5)
 		if dormant_timer < threshold - 6.0:
 			has_next_vent = false
 		return
