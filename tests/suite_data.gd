@@ -3,6 +3,12 @@ extends Node
 var t
 
 func run() -> void:
+	# Recarregar deve reconstruir os catálogos, sem manter entradas obsoletas.
+	NarrativeManager.chapters_db[999999] = {"id": 999999}
+	NarrativeManager.items_db["_stale_test_item"] = {}
+	NarrativeManager.load_all()
+	t.check(not NarrativeManager.chapters_db.has(999999), "load_all remove capítulos obsoletos")
+	t.check(not NarrativeManager.items_db.has("_stale_test_item"), "load_all remove itens obsoletos")
 	t.check(NarrativeManager.load_errors.is_empty(), "JSON carrega sem erros: %s" % str(NarrativeManager.load_errors))
 	t.check(NarrativeManager.chapters_db.size() >= 5, "capítulos carregados (%d)" % NarrativeManager.chapters_db.size())
 	for n in range(1, 6):
