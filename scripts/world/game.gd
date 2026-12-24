@@ -88,7 +88,7 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 		if player != null and is_instance_valid(player):
 			player._store()
 		for enemy in room.enemies:
-			if enemy is Resident and is_instance_valid(enemy):
+			if is_instance_valid(enemy) and enemy is Resident:
 				enemy.store_persistent_state()
 		room.queue_free()
 		room = null
