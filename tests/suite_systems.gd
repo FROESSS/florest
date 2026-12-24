@@ -101,8 +101,10 @@ func _test_inventory_flags() -> void:
 func _test_puzzle_definitions() -> void:
 	var puzzle_validator := PuzzleUI.new()
 	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 0, "solution": ""}), "puzzle rejeita código sem dígitos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": "-12"}), "puzzle rejeita código numérico negativo")
 	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": "A"}, {"id": "a", "label": "B"}], "solution": ["a", "a"]}), "puzzle rejeita IDs de ordenação duplicados")
 	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [], "solution": []}), "puzzle rejeita interruptores vazios")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": ["A"], "solution": ["1"]}), "puzzle rejeita solução de interruptor com tipo inválido")
 	puzzle_validator.free()
 	for pid in NarrativeManager.puzzles_db:
 		var d: Dictionary = NarrativeManager.puzzles_db[pid]
