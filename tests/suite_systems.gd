@@ -22,9 +22,34 @@ func _test_graphics_refinement() -> void:
 	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
 	_test_graphics_refinement()
+	_test_evolution_validation()
 	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
+
+func _test_evolution_validation() -> void:
+	for id in EvolutionManager.ORDER:
+		t.check(EvolutionManager._is_valid_definition(id, EvolutionManager.defs.get(id, {})), "%s: definição de evolução válida" % id)
+	var valid: Dictionary = EvolutionManager.defs["impulso"].duplicate(true)
+	t.check(not EvolutionManager._is_valid_definition("impulso", {}), "evolução rejeita definição vazia")
+	var invalid := valid.duplicate(true)
+	invalid["cost"] = INF
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita custo não finito")
+	invalid = valid.duplicate(true)
+	invalid["min_session"] = 0
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita sessão mínima inválida")
+	invalid = valid.duplicate(true)
+	invalid["name"] = 12
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita nome com tipo incorreto")
+	var old_energy = GameManager.player_state.get("energy", null)
+	EvolutionManager.set_energy(INF)
+	t.check(EvolutionManager.energy() == EvolutionManager.ENERGY_MAX, "energia não finita é normalizada")
+	GameManager.player_state["energy"] = "inválida"
+	t.check(EvolutionManager.energy() == EvolutionManager.ENERGY_MAX, "energia persistida com tipo inválido usa valor seguro")
+	if old_energy == null:
+		GameManager.player_state.erase("energy")
+	else:
+		GameManager.player_state["energy"] = old_energy
 
 func _test_scene_transition_guards() -> void:
 	var previous_room := GameManager.current_room
