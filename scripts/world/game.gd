@@ -125,12 +125,13 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	ambient_director.setup(room, player)
 	AudioManager.set_ambient(str(room.spec.get("ambient_sound", "amb_house")))
 	hud.set_hidden(false)
-	changing_room = false
 	room_loaded.emit(room_id)
 	if fade and not GameManager.test_mode:
 		await SceneManager.fade_in(0.3)
 	if not GameManager.is_chased():
 		SaveManager.save_to("auto")
+	# Mantém o bloqueio durante fade-in e autosave para impedir cargas sobrepostas.
+	changing_room = false
 
 func _apply_camera_limits() -> void:
 	var ps := room.pixel_size()
