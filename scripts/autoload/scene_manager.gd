@@ -38,12 +38,12 @@ func fade_in(t: float = 0.35) -> void:
 		await tw.finished
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func change_scene(path: String, fade: bool = true) -> void:
+func change_scene(path: String, fade: bool = true) -> bool:
 	if busy:
-		return
+		return false
 	if not ResourceLoader.exists(path, "PackedScene"):
 		push_error("Cena inexistente ou inválida: " + path)
-		return
+		return false
 	busy = true
 	if fade:
 		await fade_out()
@@ -54,15 +54,16 @@ func change_scene(path: String, fade: bool = true) -> void:
 		if fade:
 			await fade_in()
 		busy = false
-		return
+		return false
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if fade:
 		await fade_in()
 	busy = false
+	return true
 
 func goto_menu(first: bool = false) -> void:
-	if busy:
+	if busy or not ResourceLoader.exists(MENU_SCENE, "PackedScene"):
 		return
 	GameManager.world = null
 	GameManager.player = null
@@ -83,5 +84,4 @@ func continue_game(slot: String = "") -> bool:
 		slot = SaveManager.latest_slot()
 	if slot == "" or not SaveManager.load_slot(slot):
 		return false
-	await change_scene(GAME_SCENE)
-	return not busy
+	return await change_scene(GAME_SCENE)
