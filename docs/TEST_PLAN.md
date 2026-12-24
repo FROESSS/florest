@@ -9,8 +9,8 @@
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
 | `endings` | Tabela de condições dos 4 finais e consequências (docs/ENDINGS.md) |
 | `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, validação de buracos/objetos empurrados/estado do Morador/mortes, novo jogo sem estado residual, versão futura, itens desconhecidos, configurações |
-| `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, save v2 e migração v1 |
-| `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
+| `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, preservação de atributos em transições de sala, save v2 e migração v1 |
+| `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, recuperação gravada no autosave após morte, distribuição de kits |
 | `e4` | Buracos do Morador: regras de criação e restauração (sem duplicar, espaçamento, limite 8/24, conectividade), persistência/save, contador de fugas, posição de objetos empurrados, barreiras após load, camadas de colisão jogador/IA, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
 | `e5` | Acabamento visual: paleta/variação das 21 texturas de sala, ausência de props genéricos, 6 quadros de caminhada/corrida, silhuetas distintas |
 | `e6` | Pistas distribuídas, dedutibilidade, nenhum documento/memória órfão (23 memórias), história gradual e transições de capítulo |
