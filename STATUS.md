@@ -82,6 +82,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] NarrativeManager agora fecha arquivos JSON corretamente, trata falha de abertura e reconstrói os catálogos do zero em cada `load_all()`, evitando entradas obsoletas em recargas.
 - [x] Suíte de dados ampliada para verificar recarga determinística e estrutura/referências das condições narrativas.
 \n- [x] InventoryManager rejeita IDs vazios/inexistentes e garante limite mínimo positivo para itens empilháveis; testes de regressão adicionados.
+\n- [x] SaveManager valida também estamina, ferimentos, exaustão, energia/evolução selecionada e a estrutura/limites dos buracos persistentes do mundo; testes de regressão adicionados.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
