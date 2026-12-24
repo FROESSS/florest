@@ -103,6 +103,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] EffectRunner registra efeitos com entradas não-objeto, rejeita condicionais com estrutura inválida antes de executá-las e protege a seleção do final contra índices negativos/fora dos limites; testes de regressão adicionados para os limites da escolha final.
 - [x] EffectRunner rejeita objetos de interação inválidos, portas/efeitos malformados e gatilhos com efeitos fora do formato de lista antes de gravar flags; testes de regressão adicionados.
 - [x] Auditoria de dados narrativos ampliada: valida recursivamente efeitos de puzzles e condicionais, requisitos de destino/spawn em portas, coordenadas de ruído/observação e valores numéricos usados por bateria, espera e tremor.
+- [x] Suíte de dados ampliada para validar dimensões e spawns das salas, retângulos de blocos/barreiras/zonas de efeito e posições/raios/energias das luzes; auditoria estática dos 127 ambientes não encontrou anomalias nesses campos.
 \n### Auditoria estática dos dados da campanha
 - [x] Os dez arquivos de Sessões 2–11 e o catálogo principal são JSON válido; os 100 capítulos da expansão têm metadados correspondentes, sem IDs repetidos ou referências de progressão quebradas (o marcador final `fim` é terminal).
 - [x] Os 106 ambientes da expansão têm sala inicial existente, dimensões/spawns válidos e 1.007 objetos com posições dentro dos limites declarados.
