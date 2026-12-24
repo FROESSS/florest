@@ -159,3 +159,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] A ordem evita que o `_exit_tree()` adiado do jogador antigo sobrescreva o estado recuperado do novo jogador.
 - [x] Regressões adicionadas para conteúdo do autosave e estado global após a destruição do jogador antigo.
 - [ ] Execução dos testes no Godot 4.4.1 ainda pendente.
+
+### Sincronização de atributos em transições de sala
+- [x] Game sincroniza estamina, ferimentos e exaustão do Player ativo antes de enfileirar a sala antiga para destruição; o novo Player não inicia com dados de até um segundo atrás.
+- [x] Teste de regressão usa transição real entre salas e confere os três atributos no novo Player.
+- [ ] Execução no Godot 4.4.1 pendente.
