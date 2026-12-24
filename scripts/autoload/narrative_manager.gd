@@ -54,7 +54,11 @@ func _read_json(path: String) -> Variant:
 		load_errors.append("Arquivo ausente: " + path)
 		return null
 	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		load_errors.append("Não foi possível abrir: " + path)
+		return null
 	var txt := f.get_as_text()
+	f.close()
 	var parsed = JSON.parse_string(txt)
 	if parsed == null:
 		load_errors.append("JSON inválido: " + path)
@@ -62,6 +66,15 @@ func _read_json(path: String) -> Variant:
 
 func load_all() -> void:
 	load_errors.clear()
+	items_db.clear()
+	docs_db.clear()
+	memories_db.clear()
+	cutscenes_db.clear()
+	choices_db.clear()
+	puzzles_db.clear()
+	chapters_db.clear()
+	rooms_db.clear()
+	campaign_meta.clear()
 	var it = _read_json(DATA_ITEMS)
 	if it is Dictionary:
 		items_db = it
@@ -76,8 +89,6 @@ func load_all() -> void:
 	var pz = _read_json(DATA_PUZZLES)
 	if pz is Dictionary:
 		puzzles_db = pz
-	chapters_db.clear()
-	rooms_db.clear()
 	for p in CHAPTER_FILES:
 		var ch = _read_json(p)
 		if ch is Dictionary:
