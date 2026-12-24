@@ -133,3 +133,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Suíte de IA verifica que uma grade livre permite rota e que uma barreira sólida contínua impede o caminho após reconstrução do A*.
 - [x] Verificado também que coordenadas fora da grade continuam tratadas como sólidas.
 - [ ] Recuperação de inimigos presos por colisões físicas ainda requer validação em execução no Godot; não foi declarada como aprovada.
+
+### Persistência integrada de estado do mundo — revisão adicional
+- [x] SaveManager valida os subsistemas aninhados do mundo antes de aplicá-los: posições de objetos empurráveis vinculadas a objetos reais e limites da sala, contador de fugas do Morador por sala compatível e contador de mortes.
+- [x] GameManager reinicia o contador de mortes em novo jogo e restaura o valor persistido ao carregar um save.
+- [x] Testes de regressão adicionados para estados inválidos/validos de objetos empurrados, registro de fugas, mortes e restauração de barreira dinâmica após carregar uma flag narrativa.
+- [ ] Os testes novos ainda dependem de execução no Godot 4.4.1; validação estática do código não substitui a execução.
