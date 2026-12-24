@@ -42,6 +42,7 @@ theme/default_font_subpixel_positioning=0
 2d_physics/layer_1="mundo"
 2d_physics/layer_2="jogador"
 2d_physics/layer_3="inimigos"
+2d_physics/layer_5="aberturas"
 
 [rendering]
 
