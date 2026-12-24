@@ -37,6 +37,12 @@ func run() -> void:
 	# segundo save cria backup
 	t.check(SaveManager.save_to("slot3"), "sobrescreve slot3")
 	t.check(FileAccess.file_exists(SaveManager.path_for("slot3") + ".bak"), "backup criado antes de sobrescrever")
+	# recuperação pelo backup quando o arquivo principal está corrompido
+	var primary := FileAccess.open(SaveManager.path_for("slot3"), FileAccess.WRITE)
+	primary.store_string("{save principal corrompido")
+	primary.close()
+	t.check(not SaveManager.read_slot("slot3").is_empty(), "backup válido recupera slot com arquivo principal corrompido")
+	t.check(SaveManager.load_slot("slot3"), "slot recuperado pelo backup pode ser carregado")
 	# arquivo corrompido
 	var f := FileAccess.open(SaveManager.path_for("slot2"), FileAccess.WRITE)
 	f.store_string("{isto não é json")
@@ -60,6 +66,16 @@ func run() -> void:
 	bad = SaveManager.build_state()
 	bad["inventory"] = "x"
 	t.check(SaveManager.validate(bad) != "", "valida inventário inválido")
+	bad = SaveManager.build_state()
+	bad["inventory"] = ["lanterna", 42]
+	t.check(SaveManager.validate(bad) != "", "valida tipos internos do inventário")
+	bad = SaveManager.build_state()
+	bad["pos"] = [100, "coordenada inválida"]
+	t.check(SaveManager.validate(bad) != "", "valida tipos internos da posição")
+	bad = SaveManager.build_state()
+	bad["play_time"] = -1
+	t.check(SaveManager.validate(bad) != "", "rejeita tempo de jogo negativo")
+	t.check(not SaveManager.save_to("../slot-invalido"), "recusa nomes de slot fora da lista permitida")
 	# itens desconhecidos descartados
 	var d := SaveManager.build_state()
 	d["inventory"] = ["lanterna", "item_fantasma"]
