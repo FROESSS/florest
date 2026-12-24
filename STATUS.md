@@ -86,6 +86,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] NarrativeManager agora rejeita raízes e registros de catálogo com tipos incorretos, valida os objetos de salas/capítulos antes de mesclá-los e registra a origem dos dados inválidos em `load_errors`; testes isolados adicionados para catálogos malformados.
 - [x] IA da Cuidadora reinicia corretamente a proteção de captura ao iniciar uma nova perseguição; regressão coberta na suíte de IA.
 - [x] Morador no modo bloqueador só abandona o corredor quando existe rota válida até o ruído de atração; ruídos fora da navegação não removem mais a colisão; regressão adicionada.
+- [x] Game mantém o bloqueio de troca de sala até terminar fade-in e autosave, evitando que chamadas concorrentes iniciem uma segunda carga enquanto a primeira ainda finaliza.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
