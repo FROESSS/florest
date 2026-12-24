@@ -46,7 +46,8 @@ var _cough_t: float = 0.0
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 1
+	# Camada 5: aberturas persistentes bloqueiam o jogador, não a IA que emerge delas.
+	collision_mask = 1 | 16
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PixelArt.character_frames("elias")
