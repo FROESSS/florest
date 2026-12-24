@@ -58,10 +58,17 @@ func new_game(campaign: bool = false) -> void:
 	flashlight_on = false
 	play_time = 0.0
 	deaths = 0
+	last_safe_pos = Vector2.ZERO
+	pending_pos = Vector2.ZERO
+	has_pending_pos = false
+	session_ended = 0
+	enemy_speed_mult = 1.0
+	docs_opened = 0
+	test_choices.clear()
+	test_puzzle_answers.clear()
 	chasers.clear()
 	ended = ""
 	input_locked = false
-	has_pending_pos = false
 	world_state = {}
 	player_state = {}
 	EvolutionManager.reset()
