@@ -43,9 +43,21 @@ func run() -> void:
 				t.check(spawn[0] >= 0 and spawn[1] >= 0 and spawn[0] < room_size[0] and spawn[1] < room_size[1], "%s: spawn '%s' fica dentro da sala" % [rid, spawn_id])
 		for block in spec.get("blocks", []):
 			t.check(block is Array and block.size() == 4 and block.all(func(v): return typeof(v) == TYPE_INT), "%s: bloco tem retângulo de inteiros" % rid)
-		for barrier in spec.get("barriers", []):
-			var rect = barrier.get("rect", null) if barrier is Dictionary else null
-			t.check(rect is Array and rect.size() == 4 and rect.all(func(v): return typeof(v) == TYPE_INT), "%s: barreira tem retângulo de inteiros" % rid)
+		var barriers = spec.get("barriers", [])
+		t.check(barriers is Array, "%s: barreiras são uma lista" % rid)
+		if barriers is Array:
+			for barrier in barriers:
+				t.check(barrier is Dictionary, "%s: barreira é um objeto" % rid)
+				if not barrier is Dictionary:
+					continue
+				var rect = barrier.get("rect", null)
+				var valid_barrier_rect := rect is Array and rect.size() == 4 and rect.all(func(v): return typeof(v) == TYPE_INT) and rect[2] > 0 and rect[3] > 0
+				t.check(valid_barrier_rect, "%s: barreira tem retângulo positivo de inteiros" % rid)
+				for condition_key in ["removed_if", "visible_if"]:
+					if barrier.has(condition_key):
+						t.check(barrier[condition_key] is Dictionary, "%s: barreira %s é objeto" % [rid, condition_key])
+						if barrier[condition_key] is Dictionary:
+							_check_cond(rid + "/barrier", barrier[condition_key])
 		for light in spec.get("lights", []):
 			t.check(light is Dictionary and (light.has("tile") or light.has("px")), "%s: luz tem posição" % rid)
 			if light is Dictionary and light.has("tile"):
@@ -58,9 +70,19 @@ func run() -> void:
 				t.check(typeof(light["radius"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(light["radius"])) and float(light["radius"]) > 0.0, "%s: raio de luz é positivo e finito" % rid)
 			if light is Dictionary and light.has("energy"):
 				t.check(typeof(light["energy"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(light["energy"])) and float(light["energy"]) >= 0.0, "%s: energia de luz é finita e não negativa" % rid)
-		for zone in spec.get("zones_fx", []):
-			var zone_rect = zone.get("rect", null) if zone is Dictionary else null
-			t.check(zone_rect is Array and zone_rect.size() == 4 and zone_rect.all(func(v): return typeof(v) == TYPE_INT), "%s: zona de efeito tem retângulo de inteiros" % rid)
+		var zones = spec.get("zones_fx", [])
+		t.check(zones is Array, "%s: zonas de efeito são uma lista" % rid)
+		if zones is Array:
+			for zone in zones:
+				t.check(zone is Dictionary, "%s: zona de efeito é um objeto" % rid)
+				if not zone is Dictionary:
+					continue
+				var zone_rect = zone.get("rect", null)
+				t.check(zone_rect is Array and zone_rect.size() == 4 and zone_rect.all(func(v): return typeof(v) == TYPE_INT) and zone_rect[2] > 0 and zone_rect[3] > 0, "%s: zona de efeito tem retângulo positivo" % rid)
+				if zone.has("clears_if"):
+					t.check(zone["clears_if"] is Dictionary, "%s: clears_if da zona é objeto" % rid)
+					if zone["clears_if"] is Dictionary:
+						_check_cond(rid + "/zone", zone["clears_if"])
 		var ids := {}
 		for o in spec.get("objects", []):
 			var oid := str(o.get("id", ""))
@@ -84,8 +106,29 @@ func run() -> void:
 					if not dest.is_empty() and d.has("spawn") and str(d["spawn"]) != "":
 						var dest_spawns = dest.get("spawns", {})
 						t.check(dest_spawns is Dictionary and dest_spawns.has(d["spawn"]), "%s/%s: spawn '%s' existe em %s" % [rid, oid, d["spawn"], d["to"]])
-		for tr in spec.get("triggers", []):
-			_check_effects(rid, tr.get("effects", []))
+		var triggers = spec.get("triggers", [])
+		t.check(triggers is Array, "%s: gatilhos são uma lista" % rid)
+		if triggers is Array:
+			var trigger_ids := {}
+			for tr in triggers:
+				t.check(tr is Dictionary, "%s: gatilho é um objeto" % rid)
+				if not tr is Dictionary:
+					continue
+				var trigger_id := str(tr.get("id", ""))
+				t.check(not trigger_id.is_empty() and not trigger_ids.has(trigger_id), "%s: ID de gatilho único" % rid)
+				trigger_ids[trigger_id] = true
+				var trigger_rect = tr.get("rect", null)
+				t.check(trigger_rect is Array and trigger_rect.size() == 4 and trigger_rect.all(func(v): return typeof(v) == TYPE_INT) and trigger_rect[2] > 0 and trigger_rect[3] > 0, "%s/%s: retângulo de gatilho válido" % [rid, trigger_id])
+				if tr.has("once"):
+					t.check(typeof(tr["once"]) == TYPE_BOOL, "%s/%s: once é booleano" % [rid, trigger_id])
+				var trigger_conditions = tr.get("conditions", {})
+				t.check(trigger_conditions is Dictionary, "%s/%s: conditions é objeto" % [rid, trigger_id])
+				if trigger_conditions is Dictionary:
+					_check_cond(rid + "/trigger " + trigger_id, trigger_conditions)
+				var trigger_effects = tr.get("effects", [])
+				t.check(trigger_effects is Array, "%s/%s: effects é lista" % [rid, trigger_id])
+				if trigger_effects is Array:
+					_check_effects(rid + "/trigger " + trigger_id, trigger_effects)
 		for e in spec.get("clara_talk", []):
 			_check_effects(rid, e.get("effects", []))
 	for cid in NarrativeManager.choices_db:
