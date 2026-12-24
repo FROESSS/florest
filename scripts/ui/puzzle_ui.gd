@@ -74,9 +74,14 @@ func _is_valid_definition(data: Dictionary) -> bool:
 			var expected: Array[String] = []
 			for value in solution:
 				expected.append(str(value))
+			var unique := {}
+			for id in ids:
+				if unique.has(id):
+					return false
+				unique[id] = true
 			ids.sort()
 			expected.sort()
-			return ids.size() == ids.duplicate().size() and ids == expected
+			return ids == expected
 		"toggles":
 			var labels = data.get("labels", null)
 			var solution = data.get("solution", null)
