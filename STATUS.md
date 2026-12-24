@@ -123,3 +123,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [ ] Fazer profiling, otimização, exportação Windows e smoke test em hardware real.
 
 **Limitação operacional:** o computador X99-PC conectado ao Desktop Commander estava offline durante esta revisão. As alterações foram feitas pela integração GitHub; não foi possível executar Godot, abrir o jogo, renderizar capturas, ouvir o áudio ou fazer playtest. Portanto, a reformulação completa permanece em andamento e não deve ser marcada como pronta.
+
+### Navegação de inimigos — revisão adicional
+- [x] RoomNav rejeita origens e destinos fora dos limites da sala antes de procurar células livres; destinos externos não são mais projetados implicitamente para uma célula próxima da borda.
+- [x] Suíte de IA ampliada com regressões para origem externa, destino externo distante e destino além da borda direita.
+- [ ] Ainda é necessária execução no Godot para confirmar parsing e comportamento A* em runtime; a alteração não foi validada por execução nesta sessão.
