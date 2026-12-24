@@ -88,6 +88,17 @@ func run() -> void:
 			var oid := str(o.get("id", ""))
 			t.check(oid != "" and not ids.has(oid), "%s: id de objeto único '%s'" % [rid, oid])
 			ids[oid] = true
+			if o.has("push"):
+				t.check(typeof(o["push"]) == TYPE_BOOL, "%s/%s: push é booleano" % [rid, oid])
+				if o["push"] == true:
+					var push_target = o.get("push_target", null)
+					var target_tile = push_target.get("tile", null) if push_target is Dictionary else null
+					var valid_target := push_target is Dictionary and target_tile is Array and target_tile.size() == 2 and typeof(target_tile[0]) == TYPE_INT and typeof(target_tile[1]) == TYPE_INT and typeof(push_target.get("flag", null)) == TYPE_STRING and not str(push_target.get("flag", "")).is_empty()
+					t.check(valid_target, "%s/%s: objeto empurrável tem destino e flag válidos" % [rid, oid])
+					if valid_target and valid_room_size:
+						t.check(target_tile[0] >= 1 and target_tile[1] >= 2 and target_tile[0] < room_size[0] - 1 and target_tile[1] < room_size[1] - 1, "%s/%s: destino de empurrão dentro da sala" % [rid, oid])
+			if o.has("push_target") and not bool(o.get("push", false)):
+				t.check(false, "%s/%s: push_target exige push=true" % [rid, oid])
 			var raw_object_effects = o.get("effects", [])
 			t.check(raw_object_effects is Array, "%s/%s: effects é uma lista" % [rid, oid])
 			if raw_object_effects is Array:
