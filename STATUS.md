@@ -144,3 +144,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Camada física dedicada às aberturas persistentes: Elias continua impedido de caminhar sobre os buracos, mas Cuidadora/Morador não colidem com a abertura; o Morador pode emergir sem nascer dentro de uma colisão sólida.
 - [x] Testes de regressão adicionados para a camada física do buraco, máscara do jogador e máscara do Morador.
 - [ ] A interação física precisa ser confirmada na execução do Godot 4.4.1; os testes foram adicionados, mas ainda não executados.
+
+### Revalidação de buracos persistidos
+- [x] Room agora reconstrói primeiro paredes, objetos e barreiras; depois restaura buracos individualmente através das mesmas regras de conectividade usadas na escavação.
+- [x] Registros antigos, inválidos ou que cortariam rotas são ignorados e removidos do estado em memória, sem bloquear a sala.
+- [x] Teste de regressão cobre uma abertura que isolaria o corredor do refeitório e confirma que os spawns continuam conectados.
+- [ ] A nova restauração ainda precisa ser executada no Godot 4.4.1 para validação de runtime.
