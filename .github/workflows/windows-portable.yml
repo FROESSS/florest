@@ -114,7 +114,7 @@ jobs:
           Get-Content smoke_out.txt, smoke_err.txt | Write-Host
           if ($p.ExitCode -ne 0) { throw "Smoke test: código de saída $($p.ExitCode)" }
           if ((Get-Content smoke_out.txt, smoke_err.txt -Raw) -match 'SCRIPT ERROR|Failed to load') { throw "Smoke test: erros no log do jogo" }
-          Write-Host "Smoke test OK: o EXE exportado inicia, gera o áudio, abre o menu e encerra sem erros."
+          Write-Host "Smoke test OK: o EXE exportado inicia em modo headless e encerra sem erros de carregamento."
 
       - name: Enviar artefato
         uses: actions/upload-artifact@v4
