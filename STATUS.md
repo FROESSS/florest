@@ -79,7 +79,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Testes de regressão adicionados para concorrência de transições e preservação de backup.
 - [ ] As novas alterações e os testes ainda não foram executados no Godot; não considerar aprovados até a reexecução.
 
-### Bloqueios para declarar a reformulação concluída
+- [x] NarrativeManager agora fecha arquivos JSON corretamente, trata falha de abertura e reconstrói os catálogos do zero em cada `load_all()`, evitando entradas obsoletas em recargas.
+- [x] Suíte de dados ampliada para verificar recarga determinística e estrutura/referências das condições narrativas.
+\n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
 - [ ] Revisar e testar a campanha completa em execução real e com jogadores.
