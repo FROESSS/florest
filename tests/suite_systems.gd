@@ -259,6 +259,21 @@ func _test_player_and_interaction() -> void:
 	var invalid_pid := "__puzzle_ausente_teste__"
 	await game.runner._run_puzzle({"puzzle": invalid_pid})
 	t.check(not NarrativeManager.puzzle_states.has(invalid_pid) and not NarrativeManager.puzzle_attempts.has(invalid_pid), "puzzle inválido não altera estado nem tentativas")
+	var invalid_choice := "__escolha_requisito_teste__"
+	NarrativeManager.choices_db[invalid_choice] = {
+		"prompt": "Teste",
+		"options": [{"text": "Opção bloqueada", "requires": {"flags": ["__flag_ausente__"]}, "effects": [{"flag": "__efeito_nao_executado__"}]}]
+	}
+	GameManager.test_choices[invalid_choice] = 0
+	await game.runner._run_choice(invalid_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + invalid_choice) and not NarrativeManager.has_flag("__efeito_nao_executado__"), "escolha bloqueada não executa efeitos nem grava seleção")
+	NarrativeManager.choices_db.erase(invalid_choice)
+	GameManager.test_choices.erase(invalid_choice)
+	var malformed_choice := "__escolha_malformada_teste__"
+	NarrativeManager.choices_db[malformed_choice] = {"options": ["inválida"]}
+	await game.runner._run_choice(malformed_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + malformed_choice), "escolha malformada não altera progresso")
+	NarrativeManager.choices_db.erase(malformed_choice)
 	var o := game.room.find_object("gaveta")
 	await game.runner.interact(o)
 	t.check(InventoryManager.has_item("lanterna"), "interação: gaveta entrega lanterna")
