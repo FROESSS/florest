@@ -28,8 +28,14 @@ func run() -> void:
 	for n in range(1, 6):
 		var ch: Dictionary = NarrativeManager.chapters_db.get(n, {})
 		t.check(NarrativeManager.rooms_db.has(str(ch.get("start_room", ""))), "Capítulo %d tem sala inicial válida" % n)
+	for cutscene_id in NarrativeManager.cutscenes_db:
+		var cutscene: Dictionary = NarrativeManager.cutscenes_db[cutscene_id]
+		if cutscene.has("sound"):
+			t.check(typeof(cutscene["sound"]) == TYPE_STRING and str(cutscene["sound"]) in AudioManager.SOUND_NAMES, "cutscene %s: som existe no catálogo" % cutscene_id)
 	for rid in NarrativeManager.rooms_db:
 		var spec: Dictionary = NarrativeManager.rooms_db[rid]
+		if spec.has("ambient_sound"):
+			t.check(typeof(spec["ambient_sound"]) == TYPE_STRING and str(spec["ambient_sound"]) in AudioManager.SOUND_NAMES, "%s: som ambiente existe no catálogo" % rid)
 		var room_size = spec.get("size", [20, 14])
 		var valid_room_size := room_size is Array and room_size.size() == 2 and typeof(room_size[0]) == TYPE_INT and typeof(room_size[1]) == TYPE_INT and room_size[0] >= 3 and room_size[1] >= 3
 		t.check(valid_room_size, "%s: dimensões da sala são válidas" % rid)
@@ -250,6 +256,8 @@ func _check_effects(where: String, effects: Array) -> void:
 		if not e is Dictionary:
 			t.check(false, "%s: efeito %d é um objeto" % [where, index])
 			continue
+		if e.has("sfx"):
+			t.check(typeof(e["sfx"]) == TYPE_STRING and str(e["sfx"]) in AudioManager.SOUND_NAMES, "%s: efeito sonoro existe no catálogo" % where)
 		if e.has("give"):
 			t.check(typeof(e["give"]) == TYPE_STRING and NarrativeManager.items_db.has(str(e["give"])), "%s: give '%s' existe" % [where, e["give"]])
 		if e.has("take"):
