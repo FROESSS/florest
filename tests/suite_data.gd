@@ -30,8 +30,36 @@ func run() -> void:
 		t.check(NarrativeManager.rooms_db.has(str(ch.get("start_room", ""))), "Capítulo %d tem sala inicial válida" % n)
 	for rid in NarrativeManager.rooms_db:
 		var spec: Dictionary = NarrativeManager.rooms_db[rid]
+		var room_size = spec.get("size", [20, 14])
+		t.check(room_size is Array and room_size.size() == 2 and typeof(room_size[0]) == TYPE_INT and typeof(room_size[1]) == TYPE_INT and room_size[0] >= 3 and room_size[1] >= 3, "%s: dimensões da sala são válidas" % rid)
 		var spawns: Dictionary = spec.get("spawns", {})
 		t.check(not spawns.is_empty(), "%s tem spawns" % rid)
+		for spawn_id in spawns:
+			var spawn = spawns[spawn_id]
+			var valid_spawn := spawn is Array and spawn.size() == 2 and typeof(spawn[0]) == TYPE_INT and typeof(spawn[1]) == TYPE_INT
+			t.check(valid_spawn, "%s: spawn '%s' tem duas coordenadas inteiras" % [rid, spawn_id])
+			if valid_spawn and room_size is Array and room_size.size() == 2:
+				t.check(spawn[0] >= 0 and spawn[1] >= 0 and spawn[0] < room_size[0] and spawn[1] < room_size[1], "%s: spawn '%s' fica dentro da sala" % [rid, spawn_id])
+		for block in spec.get("blocks", []):
+			t.check(block is Array and block.size() == 4 and block.all(func(v): return typeof(v) == TYPE_INT), "%s: bloco tem retângulo de inteiros" % rid)
+		for barrier in spec.get("barriers", []):
+			var rect = barrier.get("rect", null) if barrier is Dictionary else null
+			t.check(rect is Array and rect.size() == 4 and rect.all(func(v): return typeof(v) == TYPE_INT), "%s: barreira tem retângulo de inteiros" % rid)
+		for light in spec.get("lights", []):
+			t.check(light is Dictionary and (light.has("tile") or light.has("px")), "%s: luz tem posição" % rid)
+			if light is Dictionary and light.has("tile"):
+				var tile = light["tile"]
+				t.check(tile is Array and tile.size() == 2 and typeof(tile[0]) == TYPE_INT and typeof(tile[1]) == TYPE_INT, "%s: posição de luz em tiles é válida" % rid)
+			if light is Dictionary and light.has("px"):
+				var px = light["px"]
+				t.check(px is Array and px.size() == 2 and typeof(px[0]) in [TYPE_INT, TYPE_FLOAT] and typeof(px[1]) in [TYPE_INT, TYPE_FLOAT], "%s: posição de luz em pixels é válida" % rid)
+			if light is Dictionary and light.has("radius"):
+				t.check(typeof(light["radius"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(light["radius"])) and float(light["radius"]) > 0.0, "%s: raio de luz é positivo e finito" % rid)
+			if light is Dictionary and light.has("energy"):
+				t.check(typeof(light["energy"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(light["energy"])) and float(light["energy"]) >= 0.0, "%s: energia de luz é finita e não negativa" % rid)
+		for zone in spec.get("zones_fx", []):
+			var zone_rect = zone.get("rect", null) if zone is Dictionary else null
+			t.check(zone_rect is Array and zone_rect.size() == 4 and zone_rect.all(func(v): return typeof(v) == TYPE_INT), "%s: zona de efeito tem retângulo de inteiros" % rid)
 		var ids := {}
 		for o in spec.get("objects", []):
 			var oid := str(o.get("id", ""))
