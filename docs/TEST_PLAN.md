@@ -5,10 +5,10 @@
 |---|---|
 | `data` | JSON válido; 5 capítulos; todas as referências (itens, documentos, memórias, puzzles, escolhas, portas/spawns, cutscenes, finais) existem |
 | `geometry` | Todas as 21 salas constroem; spawns livres e alcançáveis; todo objeto interativo e esconderijo é alcançável (com/sem barreiras); saída de esconderijo livre; patrulhas e aberturas válidas |
-| `systems` | Inventário; flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade e preservação da navegação |
+| `systems` | Inventário; flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade, preservação da navegação e bloqueio de transições de cena concorrentes |
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
 | `endings` | Tabela de condições dos 4 finais e consequências (docs/ENDINGS.md) |
-| `save` | Ida e volta, tipos, backup, corrompido, versão futura, validação, itens desconhecidos, configurações |
+| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, versão futura, validação, itens desconhecidos, configurações |
 | `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, save v2 e migração v1 |
 | `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
 | `e4` | Buracos do Morador: regras de criação (sem duplicar, espaçamento, limite 8/24, sem cortar rotas), persistência/save, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
@@ -40,4 +40,4 @@ Caixa de música `3142` · alçapão `271` (diário de Lia + legendas das escada
 - Em CI/headless não há avaliação perceptiva de renderização nem áudio real. O som ainda precisa ser ouvido por avaliadores humanos.
 - A última contagem de 11.111 verificações é histórica e deve ser revalidada após alterações no código.
 - O catálogo contém 100 capítulos da campanha estendida, mas variedade, ritmo, balanceamento e clareza de cada sessão exigem playtest humano.
-- A bateria atual deve incluir recuperação do backup quando o arquivo principal do save estiver corrompido, validação dos campos internos e rejeição de nomes de slot não permitidos.
+- A bateria atual inclui casos automatizados para recuperação e preservação de backup, validação dos campos internos e rejeição de nomes de slot não permitidos; todos ainda precisam ser reexecutados no Godot 4.4.1 após as alterações remotas.
