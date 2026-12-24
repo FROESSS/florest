@@ -21,6 +21,7 @@ func run() -> void:
 	await _test_rebind_and_inputmap()
 	_test_conflicts()
 	_test_reserved_and_alternates()
+	_test_invalid_binding_values()
 	_test_persistence()
 	_test_gamepad_rebind_and_persistence()
 	await _test_ui()
@@ -107,6 +108,23 @@ func _test_reserved_and_alternates() -> void:
 	t.check(not _has_key("interact", KEY_SPACE), "limpar alternativa")
 	t.check(SettingsManager.rebind("pause", 0, KEY_ESCAPE)["ok"], "pausa pode manter Esc")
 	SettingsManager.reset_bindings(true)
+
+func _test_invalid_binding_values() -> void:
+	t.check(not SettingsManager.rebind("interact", 0, -2)["ok"], "teclado rejeita código negativo")
+	t.check(not SettingsManager.rebind("interact", 0, KEY_NONE)["ok"], "teclado rejeita tecla vazia como principal")
+	var cfg := ConfigFile.new()
+	cfg.load(SettingsManager.SETTINGS_PATH)
+	cfg.set_value("controls", "run", [KEY_SHIFT + 0.5, KEY_NONE])
+	cfg.save(SettingsManager.SETTINGS_PATH)
+	SettingsManager.load_settings()
+	t.check(SettingsManager.bindings["run"][0] == KEY_SHIFT, "teclado rejeita código fracionário salvo e restaura padrões")
+	cfg.load(SettingsManager.SETTINGS_PATH)
+	cfg.set_value("gamepad", "run", [JOY_BUTTON_LEFT_SHOULDER + 0.5, JOY_BUTTON_INVALID])
+	cfg.save(SettingsManager.SETTINGS_PATH)
+	SettingsManager.load_settings()
+	t.check(SettingsManager.pad_bindings["run"][0] == JOY_BUTTON_LEFT_SHOULDER, "gamepad rejeita botão fracionário salvo e restaura padrões")
+	SettingsManager.reset_bindings(true)
+	SettingsManager.save_settings()
 
 func _test_persistence() -> void:
 	SettingsManager.rebind("interact", 0, KEY_U)
