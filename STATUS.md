@@ -169,3 +169,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Suíte de dados agora valida o tipo de `push`, a presença de `push_target`, coordenadas inteiras, flag associada e limites do destino.
 - [x] Auditoria estática dos 127 ambientes encontrou 14 objetos empurráveis, todos com destino e flag válidos; nenhum `push_target` órfão ou malformado.
 - [ ] A interação física e a progressão desses objetos ainda dependem do teste executado no Godot e de playtest.
+
+### Proteção do catálogo de áudio
+- [x] AudioManager rejeita nomes fora de `SOUND_NAMES` antes de criar players ou substituir ambiente/música; chamadas posicionais inválidas não criam nós sem stream.
+- [x] Testes de regressão adicionados para stream inexistente, reprodução posicional e preservação do ambiente atual.
+- [ ] Reprodução e mixagem continuam exigindo escuta real; o teste automatizado verifica apenas integridade de recursos e fluxo.
