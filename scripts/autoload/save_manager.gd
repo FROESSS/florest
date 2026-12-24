@@ -1,5 +1,5 @@
 extends Node
-## Salvamento versionado e validado em user:// (nunca na pasta do jogo).
+## Salvamento versionado e validado em user://, com substituição transacional e recuperação por backup.
 
 const SAVE_DIR := "user://saves/"
 const VERSION := 2
@@ -22,7 +22,7 @@ func build_state() -> Dictionary:
 		"spawn": GameManager.last_spawn,
 		"pos": [pos.x, pos.y],
 		"battery": GameManager.battery,
-		"flashlight_on": false,   # estado transitório não é salvo
+		"flashlight_on": false,
 		"play_time": GameManager.play_time,
 		"inventory": InventoryManager.serialize(),
 		"narrative": NarrativeManager.serialize(),
@@ -31,30 +31,61 @@ func build_state() -> Dictionary:
 		"player": GameManager.player_state.duplicate(true),
 	}
 
+func _is_finite_number(value: Variant) -> bool:
+	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value))
+
 func validate(d: Dictionary) -> String:
-	if not d.has("version") or typeof(d["version"]) not in [TYPE_INT, TYPE_FLOAT]:
-		return "sem versão"
+	if not d.has("version") or typeof(d["version"]) != TYPE_INT:
+		return "sem versão válida"
 	if int(d["version"]) > VERSION:
 		return "versão futura"
-	var ch := int(d.get("chapter", 0))
-	if not NarrativeManager.chapters_db.has(ch):
+	if int(d["version"]) < 1:
+		return "versão inválida"
+	if typeof(d.get("chapter", null)) != TYPE_INT:
 		return "capítulo inválido"
-	if not NarrativeManager.rooms_db.has(str(d.get("room", ""))):
+	var ch := int(d["chapter"])
+	if not NarrativeManager.chapters_db.has(ch):
+		return "capítulo inexistente"
+	if typeof(d.get("room", null)) != TYPE_STRING or str(d["room"]).is_empty():
 		return "sala inválida"
+	if not NarrativeManager.rooms_db.has(str(d["room"])):
+		return "sala inexistente"
+	if typeof(d.get("spawn", "")) != TYPE_STRING:
+		return "ponto de entrada inválido"
 	if typeof(d.get("inventory", null)) != TYPE_ARRAY:
 		return "inventário inválido"
+	for item in d["inventory"]:
+		if typeof(item) != TYPE_STRING:
+			return "item de inventário inválido"
 	if typeof(d.get("narrative", null)) != TYPE_DICTIONARY:
 		return "narrativa inválida"
-	var b = d.get("battery", -1)
-	if typeof(b) not in [TYPE_INT, TYPE_FLOAT] or b < 0 or b > 100:
+	if typeof(d.get("campaign", false)) != TYPE_BOOL:
+		return "modo de campanha inválido"
+	if not _is_finite_number(d.get("battery", null)) or float(d["battery"]) < 0.0 or float(d["battery"]) > 100.0:
 		return "bateria inválida"
+	if not _is_finite_number(d.get("play_time", 0.0)) or float(d.get("play_time", 0.0)) < 0.0:
+		return "tempo de jogo inválido"
 	var pos = d.get("pos", null)
 	if typeof(pos) != TYPE_ARRAY or pos.size() != 2:
 		return "posição inválida"
+	if not _is_finite_number(pos[0]) or not _is_finite_number(pos[1]):
+		return "coordenadas inválidas"
+	if typeof(d.get("world", {})) != TYPE_DICTIONARY or typeof(d.get("player", {})) != TYPE_DICTIONARY:
+		return "estado do mundo/jogador inválido"
 	return ""
 
+func _read_json_dictionary(file_path: String) -> Dictionary:
+	if not FileAccess.file_exists(file_path):
+		return {}
+	var file := FileAccess.open(file_path, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+	return parsed if parsed is Dictionary else {}
+
 func _migrate(d: Dictionary) -> Dictionary:
-	# v1 -> v2: adiciona estados de puzzle (derivados das flags solved_*), mundo e jogador.
+	# v1 -> v2: adiciona estados de puzzle, mundo e jogador.
 	if int(d.get("version", 1)) < 2:
 		var nar: Dictionary = d.get("narrative", {})
 		var pz := {}
@@ -68,41 +99,103 @@ func _migrate(d: Dictionary) -> Dictionary:
 	d["version"] = VERSION
 	return d
 
+func _remove_if_exists(dir: DirAccess, file_name: String) -> void:
+	if dir.file_exists(file_name):
+		dir.remove(file_name)
+
 func save_to(slot: String) -> bool:
-	if GameManager.current_room == "":
+	if not SLOTS.has(slot) or GameManager.current_room == "":
 		return false
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	var path := path_for(slot)
-	var tmp := path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		push_warning("Não foi possível escrever o save: " + tmp)
-		return false
-	f.store_string(JSON.stringify(build_state(), "\t"))
-	f.close()
 	var dir := DirAccess.open(SAVE_DIR)
 	if dir == null:
+		push_error("Não foi possível abrir o diretório de saves.")
 		return false
-	if FileAccess.file_exists(path):
-		dir.copy(path, path + ".bak")
-		dir.remove(slot + ".json")
-	return dir.rename(slot + ".json.tmp", slot + ".json") == OK
+
+	var file_name := slot + ".json"
+	var temp_name := file_name + ".tmp"
+	var backup_name := file_name + ".bak"
+	var backup_temp_name := backup_name + ".tmp"
+	var old_name := file_name + ".old"
+	var temp_path := SAVE_DIR + temp_name
+	var state := build_state()
+	var validation_error := validate(state)
+	if validation_error != "":
+		push_error("Save recusado: " + validation_error)
+		return false
+
+	var file := FileAccess.open(temp_path, FileAccess.WRITE)
+	if file == null:
+		push_error("Não foi possível criar o arquivo temporário do save.")
+		return false
+	file.store_string(JSON.stringify(state, "\t"))
+	file.flush()
+	var write_error := file.get_error()
+	file.close()
+	if write_error != OK:
+		_remove_if_exists(dir, temp_name)
+		push_error("Falha ao gravar o save temporário.")
+		return false
+
+	var temp_check := _read_json_dictionary(temp_path)
+	if temp_check.is_empty() or validate(temp_check) != "":
+		_remove_if_exists(dir, temp_name)
+		push_error("A verificação do save temporário falhou.")
+		return false
+
+	if not dir.file_exists(file_name):
+		if dir.rename(temp_name, file_name) != OK:
+			push_error("Não foi possível finalizar o primeiro save.")
+			return false
+		return true
+
+	# Preserva o arquivo anterior antes de trocar o save atual.
+	_remove_if_exists(dir, backup_temp_name)
+	if dir.copy(file_name, backup_temp_name) != OK:
+		_remove_if_exists(dir, temp_name)
+		push_error("Não foi possível criar o backup do save anterior.")
+		return false
+	if _read_json_dictionary(SAVE_DIR + backup_temp_name).is_empty():
+		_remove_if_exists(dir, backup_temp_name)
+		_remove_if_exists(dir, temp_name)
+		push_error("O backup criado não passou na verificação.")
+		return false
+
+	_remove_if_exists(dir, backup_name)
+	if dir.rename(backup_temp_name, backup_name) != OK:
+		_remove_if_exists(dir, temp_name)
+		push_error("Não foi possível finalizar o backup do save anterior.")
+		return false
+
+	_remove_if_exists(dir, old_name)
+	if dir.rename(file_name, old_name) != OK:
+		_remove_if_exists(dir, temp_name)
+		push_error("Não foi possível reservar o save anterior para substituição.")
+		return false
+
+	if dir.rename(temp_name, file_name) != OK:
+		if dir.rename(old_name, file_name) != OK:
+			push_error("Falha crítica: save novo e restauração do save anterior falharam. O backup .bak foi preservado.")
+		else:
+			push_error("Falha ao substituir o save; o arquivo anterior foi restaurado.")
+		return false
+
+	_remove_if_exists(dir, old_name)
+	return true
 
 func read_slot(slot: String) -> Dictionary:
+	if not SLOTS.has(slot):
+		return {}
 	var path := path_for(slot)
 	for candidate in [path, path + ".bak"]:
-		if not FileAccess.file_exists(candidate):
+		var d := _read_json_dictionary(candidate)
+		if d.is_empty():
 			continue
-		var f := FileAccess.open(candidate, FileAccess.READ)
-		var parsed = JSON.parse_string(f.get_as_text())
-		f.close()
-		if parsed is Dictionary:
-			var d: Dictionary = parsed
-			if int(d.get("version", 0)) < VERSION and d.has("version"):
-				DirAccess.copy_absolute(candidate, candidate + ".premigration")
-				d = _migrate(d)
-			if validate(d) == "":
-				return d
+		if int(d.get("version", 0)) < VERSION and d.has("version"):
+			DirAccess.copy_absolute(candidate, candidate + ".premigration")
+			d = _migrate(d)
+		if validate(d) == "":
+			return d
 	return {}
 
 func has_slot(slot: String) -> bool:
@@ -123,8 +216,8 @@ func apply_state(d: Dictionary) -> bool:
 	var pos: Array = d["pos"]
 	GameManager.pending_pos = Vector2(float(pos[0]), float(pos[1]))
 	GameManager.has_pending_pos = true
-	GameManager.world_state = (d.get("world", {}) as Dictionary).duplicate(true) if d.get("world") is Dictionary else {}
-	GameManager.player_state = (d.get("player", {}) as Dictionary).duplicate(true) if d.get("player") is Dictionary else {}
+	GameManager.world_state = (d.get("world", {}) as Dictionary).duplicate(true)
+	GameManager.player_state = (d.get("player", {}) as Dictionary).duplicate(true)
 	InventoryManager.deserialize(d["inventory"])
 	NarrativeManager.deserialize(d["narrative"])
 	return true
@@ -168,8 +261,9 @@ func has_any() -> bool:
 	return latest_slot() != ""
 
 func delete_slot(slot: String) -> void:
+	if not SLOTS.has(slot):
+		return
 	var dir := DirAccess.open(SAVE_DIR)
 	if dir:
-		for ext in [".json", ".json.bak", ".json.tmp", ".json.premigration"]:
-			if dir.file_exists(slot + ext):
-				dir.remove(slot + ext)
+		for ext in [".json", ".json.bak", ".json.tmp", ".json.bak.tmp", ".json.old", ".json.premigration"]:
+			_remove_if_exists(dir, slot + ext)
