@@ -395,6 +395,7 @@ func apply_state(d: Dictionary) -> bool:
 	GameManager.pending_pos = Vector2(float(pos[0]), float(pos[1]))
 	GameManager.has_pending_pos = true
 	GameManager.world_state = (d.get("world", {}) as Dictionary).duplicate(true)
+	GameManager.deaths = int(GameManager.world_state.get("deaths", 0))
 	GameManager.player_state = (d.get("player", {}) as Dictionary).duplicate(true)
 	InventoryManager.deserialize(d["inventory"])
 	NarrativeManager.deserialize(d["narrative"])
