@@ -72,6 +72,13 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Limpeza de cinco arquivos Python bytecode versionados e atualização do .gitignore.
 - [x] README, GDD, plano de testes e auditoria da campanha atualizados para distinguir estado documentado de validação efetiva.
 
+### Correções adicionais feitas diretamente na main
+- [x] SceneManager agora valida a existência da cena antes de iniciar a transição, verifica o retorno de `change_scene_to_file`, libera o bloqueio em caso de falha e informa sucesso/falha ao chamador.
+- [x] Operações de menu, novo jogo e continuar são recusadas enquanto outra transição está ativa, evitando alteração de estado durante uma troca de cena.
+- [x] SaveManager não substitui um backup recuperável por uma cópia de um save principal corrompido; a cópia de backup só é atualizada quando o principal passa pela validação completa.
+- [x] Testes de regressão adicionados para concorrência de transições e preservação de backup.
+- [ ] As novas alterações e os testes ainda não foram executados no Godot; não considerar aprovados até a reexecução.
+
 ### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
