@@ -29,11 +29,13 @@ func run() -> void:
 	await _test_ambient_director()
 
 func _test_final_choice_index_validation() -> void:
+	var runner := EffectRunner.new()
 	var options: Array = [{"id": "liberdade"}]
-	t.check(EffectRunner.new()._is_valid_option_index(0, options), "escolha final aceita índice válido")
-	t.check(not EffectRunner.new()._is_valid_option_index(-1, options), "escolha final rejeita índice negativo")
-	t.check(not EffectRunner.new()._is_valid_option_index(1, options), "escolha final rejeita índice fora dos limites")
-	t.check(not EffectRunner.new()._is_valid_option_index(0, []), "escolha final rejeita lista vazia")
+	t.check(runner._is_valid_option_index(0, options), "escolha final aceita índice válido")
+	t.check(not runner._is_valid_option_index(-1, options), "escolha final rejeita índice negativo")
+	t.check(not runner._is_valid_option_index(1, options), "escolha final rejeita índice fora dos limites")
+	t.check(not runner._is_valid_option_index(0, []), "escolha final rejeita lista vazia")
+	runner.free()
 
 func _test_evolution_validation() -> void:
 	for id in EvolutionManager.ORDER:
