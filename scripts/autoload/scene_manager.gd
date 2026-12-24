@@ -41,11 +41,20 @@ func fade_in(t: float = 0.35) -> void:
 func change_scene(path: String, fade: bool = true) -> void:
 	if busy:
 		return
+	if not ResourceLoader.exists(path, "PackedScene"):
+		push_error("Cena inexistente ou inválida: " + path)
+		return
 	busy = true
 	if fade:
 		await fade_out()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
+	var change_error: Error = get_tree().change_scene_to_file(path)
+	if change_error != OK:
+		push_error("Falha ao abrir a cena '%s' (erro %d)." % [path, change_error])
+		if fade:
+			await fade_in()
+		busy = false
+		return
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if fade:
@@ -53,6 +62,8 @@ func change_scene(path: String, fade: bool = true) -> void:
 	busy = false
 
 func goto_menu(first: bool = false) -> void:
+	if busy:
+		return
 	GameManager.world = null
 	GameManager.player = null
 	AudioManager.set_ambient("")
@@ -60,13 +71,17 @@ func goto_menu(first: bool = false) -> void:
 	await change_scene(MENU_SCENE, not first)
 
 func start_new_game(campaign: bool = false) -> void:
+	if busy or not ResourceLoader.exists(GAME_SCENE, "PackedScene"):
+		return
 	GameManager.new_game(campaign)
 	await change_scene(GAME_SCENE)
 
 func continue_game(slot: String = "") -> bool:
+	if busy or not ResourceLoader.exists(GAME_SCENE, "PackedScene"):
+		return false
 	if slot == "":
 		slot = SaveManager.latest_slot()
 	if slot == "" or not SaveManager.load_slot(slot):
 		return false
 	await change_scene(GAME_SCENE)
-	return true
+	return not busy
