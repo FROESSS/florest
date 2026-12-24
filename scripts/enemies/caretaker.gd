@@ -129,6 +129,8 @@ func _enter(s: int) -> void:
 			icon.modulate = Color("e0e0e0")
 			_build_search_points()
 		S.CHASE:
+			# Cada nova perseguição é uma nova oportunidade de captura.
+			_captured_sent = false
 			icon.text = "!"
 			icon.modulate = Color("ff6060")
 			lost_timer = 0.0
