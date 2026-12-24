@@ -17,6 +17,7 @@ func _has_key(action: String, k: int) -> bool:
 func run() -> void:
 	SettingsManager.reset_bindings(true)
 	_test_defaults()
+	_test_settings_normalization()
 	await _test_rebind_and_inputmap()
 	_test_conflicts()
 	_test_reserved_and_alternates()
@@ -26,6 +27,23 @@ func run() -> void:
 	await _test_gameplay_with_remap()
 	SettingsManager.reset_bindings(true)
 	SettingsManager.save_settings()
+
+func _test_settings_normalization() -> void:
+	var previous := {
+		"volume_master": SettingsManager.volume_master,
+		"walk_speed": SettingsManager.walk_speed,
+		"run_speed": SettingsManager.run_speed,
+	}
+	SettingsManager.volume_master = INF
+	SettingsManager.walk_speed = INF
+	SettingsManager.run_speed = 30.0
+	SettingsManager._normalize_settings()
+	t.check(is_finite(SettingsManager.volume_master) and SettingsManager.volume_master == 0.9, "volume inválido retorna ao padrão")
+	t.check(SettingsManager.walk_speed == 70.0 and SettingsManager.run_speed >= SettingsManager.walk_speed, "velocidades inválidas normalizadas e corrida não fica mais lenta")
+	SettingsManager.volume_master = previous["volume_master"]
+	SettingsManager.walk_speed = previous["walk_speed"]
+	SettingsManager.run_speed = previous["run_speed"]
+	SettingsManager._normalize_settings()
 
 func _test_defaults() -> void:
 	var used := {}
