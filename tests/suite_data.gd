@@ -78,6 +78,9 @@ func _test_malformed_conditions() -> void:
 	t.check(not NarrativeManager.check({"counter": {"chaves": INF}}), "condição rejeita limite de contador não finito")
 	t.check(not NarrativeManager.check({"memories_min": -1}), "condição rejeita mínimo negativo de memórias")
 	t.check(not NarrativeManager.check({"chapter_min": "1"}), "condição rejeita capítulo com tipo inválido")
+	t.check(not NarrativeManager.check({"unknown_condition": true}), "condição rejeita campos desconhecidos")
+	t.check(not NarrativeManager.check({"counter": {"chaves": 1.5}}), "condição não trunca limite fracionário de contador")
+	t.check(not NarrativeManager.check({"memories_min": 1.5}), "condição não trunca mínimo fracionário de memórias")
 
 func _check_cond(where: String, c: Dictionary) -> void:
 	for key in ["flags", "not_flags", "any_flags"]:
