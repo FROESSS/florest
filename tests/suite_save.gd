@@ -56,6 +56,19 @@ func run() -> void:
 	f2.store_string(JSON.stringify(future))
 	f2.close()
 	t.check(SaveManager.read_slot("slot2").is_empty(), "save de versão futura é rejeitado")
+	# migração nunca deve assumir que dados aninhados são confiáveis
+	var malformed := SaveManager.build_state()
+	malformed["version"] = 1
+	malformed["narrative"] = "estrutura inválida"
+	var f3 := FileAccess.open(SaveManager.path_for("slot2"), FileAccess.WRITE)
+	f3.store_string(JSON.stringify(malformed))
+	f3.close()
+	t.check(SaveManager.read_slot("slot2").is_empty(), "migração rejeita narrativa corrompida sem interromper o jogo")
+	malformed["version"] = "versão inválida"
+	var f4 := FileAccess.open(SaveManager.path_for("slot2"), FileAccess.WRITE)
+	f4.store_string(JSON.stringify(malformed))
+	f4.close()
+	t.check(SaveManager.read_slot("slot2").is_empty(), "rejeita versão com tipo inválido")
 	# sala inválida / bateria inválida
 	var bad := SaveManager.build_state()
 	bad["room"] = "sala_que_nao_existe"
