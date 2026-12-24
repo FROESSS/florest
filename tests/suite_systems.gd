@@ -275,6 +275,19 @@ func _test_player_and_interaction() -> void:
 	t.check(not NarrativeManager.flags.has("choice_" + invalid_choice) and not NarrativeManager.has_flag("__efeito_nao_executado__"), "escolha bloqueada não executa efeitos nem grava seleção")
 	NarrativeManager.choices_db.erase(invalid_choice)
 	GameManager.test_choices.erase(invalid_choice)
+	var unavailable_choice := "__escolha_sem_opcoes_teste__"
+	NarrativeManager.choices_db[unavailable_choice] = {
+		"prompt": "Teste",
+		"options": [
+			{"text": "Bloqueada A", "requires": {"flags": ["__flag_a__"]}, "effects": [{"flag": "__efeito_a__"}]},
+			{"text": "Bloqueada B", "requires": {"flags": ["__flag_b__"]}, "effects": [{"flag": "__efeito_b__"}]}
+		]
+	}
+	GameManager.test_choices[unavailable_choice] = 0
+	await game.runner._run_choice(unavailable_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + unavailable_choice) and not NarrativeManager.has_flag("__efeito_a__") and not NarrativeManager.has_flag("__efeito_b__"), "escolha sem opções disponíveis não altera progresso")
+	NarrativeManager.choices_db.erase(unavailable_choice)
+	GameManager.test_choices.erase(unavailable_choice)
 	var malformed_choice := "__escolha_malformada_teste__"
 	NarrativeManager.choices_db[malformed_choice] = {"options": ["inválida"]}
 	await game.runner._run_choice(malformed_choice)
