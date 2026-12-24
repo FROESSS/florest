@@ -16,7 +16,7 @@ func build_state() -> Dictionary:
 	# Salvar no meio da sala também captura a proteção restante do Morador.
 	if GameManager.world != null and is_instance_valid(GameManager.world) and GameManager.world.room != null:
 		for enemy in GameManager.world.room.enemies:
-			if enemy is Resident and is_instance_valid(enemy):
+			if is_instance_valid(enemy) and enemy is Resident:
 				enemy.store_persistent_state()
 	var pos := GameManager.last_safe_pos
 	return {
