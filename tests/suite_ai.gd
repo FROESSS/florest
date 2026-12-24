@@ -199,6 +199,8 @@ func _test_resident() -> void:
 	t.check(blocker.state == Resident.S.BLOCK and blocker.block_body != null and blocker.block_body.collision_layer == 1, "bloqueador sólido no corredor")
 	GameManager.emit_noise(room2.nav.center_of(Vector2i(6, 11)), 100.0, "step")
 	t.check(blocker.state == Resident.S.BLOCK, "ruído comum não o atrai")
+	blocker._on_noise(Vector2(-1000, -1000), 5000.0, "lure")
+	t.check(blocker.state == Resident.S.BLOCK and blocker.block_body.collision_layer == 1, "atração sem rota válida não libera o corredor")
 	GameManager.emit_noise(room2.nav.center_of(Vector2i(6, 11)), 220.0, "lure")
 	t.check(blocker.state == Resident.S.LURED and blocker.block_body.collision_layer == 0, "ruído planejado (lure) o atrai e libera o caminho")
 	await get_tree().create_timer(12.0).timeout
