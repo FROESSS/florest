@@ -174,3 +174,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] AudioManager rejeita nomes fora de `SOUND_NAMES` antes de criar players ou substituir ambiente/música; chamadas posicionais inválidas não criam nós sem stream.
 - [x] Testes de regressão adicionados para stream inexistente, reprodução posicional e preservação do ambiente atual.
 - [ ] Reprodução e mixagem continuam exigindo escuta real; o teste automatizado verifica apenas integridade de recursos e fluxo.
+
+### Integridade das referências de áudio
+- [x] Suíte de dados verifica nomes de sons usados por efeitos narrativos, cutscenes e ambientes contra `AudioManager.SOUND_NAMES`.
+- [x] Auditoria estática de 256 referências em capítulos, diálogos e sessões 2–11 encontrou 14 sons distintos, todos presentes no catálogo; zero referências desconhecidas.
+- [ ] A validação automatizada não substitui a escuta do mix, volumes e transições em execução.
