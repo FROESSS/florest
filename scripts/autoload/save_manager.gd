@@ -13,6 +13,11 @@ func path_for(slot: String) -> String:
 	return SAVE_DIR + slot + ".json"
 
 func build_state() -> Dictionary:
+	# Salvar no meio da sala também captura a proteção restante do Morador.
+	if GameManager.world != null and is_instance_valid(GameManager.world) and GameManager.world.room != null:
+		for enemy in GameManager.world.room.enemies:
+			if enemy is Resident and is_instance_valid(enemy):
+				enemy.store_persistent_state()
 	var pos := GameManager.last_safe_pos
 	return {
 		"version": VERSION,
@@ -216,6 +221,9 @@ func validate(d: Dictionary) -> String:
 		var resident_state = resident_states[resident_room_id]
 		if not (resident_state is Dictionary) or typeof(resident_state.get("retreats", null)) != TYPE_INT or int(resident_state["retreats"]) < 0:
 			return "contador persistente de fugas inválido"
+		var cooldown = resident_state.get("cooldown_remaining", 0.0)
+		if not _is_finite_number(cooldown) or float(cooldown) < 0.0 or float(cooldown) > Resident.MIN_COOLDOWN:
+			return "proteção de retorno do Morador inválida"
 
 	var player_state: Dictionary = d.get("player", {})
 	if player_state.has("stamina") and (not _is_finite_number(player_state["stamina"]) or float(player_state["stamina"]) < 0.0 or float(player_state["stamina"]) > 100.0):
