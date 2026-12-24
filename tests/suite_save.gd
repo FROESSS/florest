@@ -5,8 +5,15 @@ var t
 func run() -> void:
 	GameManager.new_game()
 	GameManager.deaths = 9
+	GameManager.session_ended = 4
+	GameManager.enemy_speed_mult = 0.55
+	GameManager.docs_opened = 3
+	GameManager.test_choices["residual"] = 1
+	GameManager.test_puzzle_answers["residual"] = true
 	GameManager.new_game()
 	t.check(GameManager.deaths == 0, "novo jogo reinicia contador de mortes")
+	t.check(GameManager.session_ended == 0 and is_equal_approx(GameManager.enemy_speed_mult, 1.0), "novo jogo limpa estado residual de sessão e velocidade da IA")
+	t.check(GameManager.docs_opened == 0 and GameManager.test_choices.is_empty() and GameManager.test_puzzle_answers.is_empty(), "novo jogo limpa dados auxiliares residuais")
 	GameManager.current_room = "c3_refeitorio"
 	GameManager.chapter = 3
 	GameManager.last_spawn = "oeste"
