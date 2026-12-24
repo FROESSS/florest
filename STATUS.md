@@ -87,6 +87,10 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] IA da Cuidadora reinicia corretamente a proteção de captura ao iniciar uma nova perseguição; regressão coberta na suíte de IA.
 - [x] Morador no modo bloqueador só abandona o corredor quando existe rota válida até o ruído de atração; ruídos fora da navegação não removem mais a colisão; regressão adicionada.
 - [x] Game mantém o bloqueio de troca de sala até terminar fade-in e autosave, evitando que chamadas concorrentes iniciem uma segunda carga enquanto a primeira ainda finaliza.
+
+- [x] Player rejeita dano negativo/zero e não permite iniciar cura com duração não finita/não positiva ou valor de cura inválido; saída de esconderijo tolera objeto removido.
+- [x] PuzzleUI valida o esquema de cada definição antes de construir a interface (código, ordenação e interruptores), rejeita IDs duplicados e impede resolver o mesmo puzzle mais de uma vez durante a animação de sucesso.
+- [x] Testes de regressão adicionados para dano inválido e definições de puzzle malformadas.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
