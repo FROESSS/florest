@@ -129,6 +129,39 @@ func run() -> void:
 				t.check(trigger_effects is Array, "%s/%s: effects é lista" % [rid, trigger_id])
 				if trigger_effects is Array:
 					_check_effects(rid + "/trigger " + trigger_id, trigger_effects)
+		var enemies = spec.get("enemies", [])
+		t.check(enemies is Array, "%s: inimigos são uma lista" % rid)
+		if enemies is Array:
+			var enemy_ids := {}
+			for enemy in enemies:
+				t.check(enemy is Dictionary, "%s: definição de inimigo é objeto" % rid)
+				if not enemy is Dictionary:
+					continue
+				var enemy_id := str(enemy.get("id", ""))
+				t.check(not enemy_id.is_empty() and not enemy_ids.has(enemy_id), "%s: ID de inimigo único" % rid)
+				enemy_ids[enemy_id] = true
+				var enemy_type := str(enemy.get("type", "caretaker"))
+				t.check(enemy_type in ["caretaker", "resident"], "%s/%s: tipo de inimigo conhecido" % [rid, enemy_id])
+				var enemy_mode := str(enemy.get("mode", "hunter"))
+				if enemy_type == "resident":
+					t.check(enemy_mode in ["hunter", "blocker"], "%s/%s: modo do Morador conhecido" % [rid, enemy_id])
+				if enemy_type == "caretaker" or enemy_mode == "blocker":
+					var enemy_tile = enemy.get("tile", null)
+					t.check(enemy_tile is Array and enemy_tile.size() == 2 and typeof(enemy_tile[0]) == TYPE_INT and typeof(enemy_tile[1]) == TYPE_INT and valid_room_size and enemy_tile[0] >= 0 and enemy_tile[1] >= 0 and enemy_tile[0] < room_size[0] and enemy_tile[1] < room_size[1], "%s/%s: posição inicial válida" % [rid, enemy_id])
+				if enemy_type == "resident" and enemy_mode == "hunter":
+					var enemy_zone = enemy.get("zone", null)
+					t.check(enemy_zone is Array and enemy_zone.size() == 4 and enemy_zone.all(func(v): return typeof(v) == TYPE_INT) and valid_room_size and enemy_zone[0] >= 0 and enemy_zone[1] >= 0 and enemy_zone[2] > 0 and enemy_zone[3] > 0 and enemy_zone[0] + enemy_zone[2] <= room_size[0] and enemy_zone[1] + enemy_zone[3] <= room_size[1], "%s/%s: zona de caça válida" % [rid, enemy_id])
+				for condition_key in ["active_if", "inactive_if"]:
+					if enemy.has(condition_key):
+						t.check(enemy[condition_key] is Dictionary, "%s/%s: %s é objeto" % [rid, enemy_id, condition_key])
+						if enemy[condition_key] is Dictionary:
+							_check_cond(rid + "/enemy " + enemy_id, enemy[condition_key])
+				for point_key in ["patrol", "vents"]:
+					if enemy.has(point_key):
+						t.check(enemy[point_key] is Array, "%s/%s: %s é lista" % [rid, enemy_id, point_key])
+						if enemy[point_key] is Array:
+							for point in enemy[point_key]:
+								t.check(point is Array and point.size() == 2 and typeof(point[0]) == TYPE_INT and typeof(point[1]) == TYPE_INT and valid_room_size and point[0] >= 0 and point[1] >= 0 and point[0] < room_size[0] and point[1] < room_size[1], "%s/%s: ponto de %s dentro da sala" % [rid, enemy_id, point_key])
 		for e in spec.get("clara_talk", []):
 			_check_effects(rid, e.get("effects", []))
 	for cid in NarrativeManager.choices_db:
