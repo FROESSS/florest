@@ -108,7 +108,7 @@ func _test_persistence() -> void:
 	var room: Room = a["room"]
 	room.add_hole(Vector2i(22, 3))
 	room.add_hole(Vector2i(26, 8))
-	GameManager.world_state["resident"] = {"c3_tunel": {"retreats": 4}}
+	GameManager.world_state["resident"] = {"c3_tunel": {"retreats": 4, "cooldown_remaining": 12.5}}
 	await _cleanup(a)
 	# recarrega a sala: buracos continuam
 	var room2 := Room.new()
@@ -139,6 +139,7 @@ func _test_persistence() -> void:
 	player3.position = room3.spawn_position("inicio")
 	var resident3 := _resident({"room": room3, "player": player3})
 	t.check(resident3.retreats == 4, "contador de fugas do Morador é restaurado pela sala após carregar")
+	t.check(is_equal_approx(resident3.dormant_timer, -12.5), "proteção restante do Morador é restaurada após carregar")
 	resident3.queue_free()
 	player3.queue_free()
 	room3.queue_free()
