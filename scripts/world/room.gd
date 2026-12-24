@@ -245,7 +245,8 @@ func _spawn_hole_visual(c: Vector2i) -> void:
 	sp.z_index = -1
 	add_child(sp)
 	var body := StaticBody2D.new()
-	body.collision_layer = 1
+	# Aberturas bloqueiam Elias, mas o Morador precisa emergir por elas sem ficar preso.
+	body.collision_layer = 16
 	body.collision_mask = 0
 	var cs := CollisionShape2D.new()
 	var rs := RectangleShape2D.new()
