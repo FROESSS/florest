@@ -256,6 +256,9 @@ func _test_player_and_interaction() -> void:
 	add_child(game)
 	await TestHelpers.sim(get_tree(), 0.3)
 	t.check(game.room != null and game.room.id == "c1_quarto" and game.player != null, "Game inicia no quarto de Elias")
+	var invalid_pid := "__puzzle_ausente_teste__"
+	await game.runner._run_puzzle({"puzzle": invalid_pid})
+	t.check(not NarrativeManager.puzzle_states.has(invalid_pid) and not NarrativeManager.puzzle_attempts.has(invalid_pid), "puzzle inválido não altera estado nem tentativas")
 	var o := game.room.find_object("gaveta")
 	await game.runner.interact(o)
 	t.check(InventoryManager.has_item("lanterna"), "interação: gaveta entrega lanterna")
