@@ -3,7 +3,7 @@
 ## Automatizados (`godot --headless --path . res://tests/TestRunner.tscn`)
 | Suíte | O que verifica |
 |---|---|
-| `data` | JSON válido; 5 capítulos; todas as referências (itens, documentos, memórias, puzzles, escolhas, portas/spawns, cutscenes, finais) existem |
+| `data` | JSON válido; recarga determinística dos catálogos; 5 capítulos; referências cruzadas de itens, documentos, memórias, puzzles, escolhas, portas/spawns, cutscenes, finais e condições narrativas |
 | `geometry` | Todas as 21 salas constroem; spawns livres e alcançáveis; todo objeto interativo e esconderijo é alcançável (com/sem barreiras); saída de esconderijo livre; patrulhas e aberturas válidas |
 | `systems` | Inventário; flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade, preservação da navegação e bloqueio de transições de cena concorrentes |
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
