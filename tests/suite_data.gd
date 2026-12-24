@@ -119,31 +119,71 @@ func _check_cond(where: String, c: Dictionary) -> void:
 		t.check(typeof(chapter_min) == TYPE_INT and NarrativeManager.chapters_db.has(int(chapter_min)), "%s: chapter_min referencia capítulo existente" % where)
 
 func _check_effects(where: String, effects: Array) -> void:
-	for e in effects:
-		if not (e is Dictionary):
-			t.check(false, "%s: efeito inválido" % where)
+	for index in effects.size():
+		var e = effects[index]
+		if not e is Dictionary:
+			t.check(false, "%s: efeito %d é um objeto" % [where, index])
 			continue
 		if e.has("give"):
-			t.check(NarrativeManager.items_db.has(str(e["give"])), "%s: give '%s' existe" % [where, e["give"]])
+			t.check(typeof(e["give"]) == TYPE_STRING and NarrativeManager.items_db.has(str(e["give"])), "%s: give '%s' existe" % [where, e["give"]])
 		if e.has("take"):
-			t.check(NarrativeManager.items_db.has(str(e["take"])), "%s: take '%s' existe" % [where, e["take"]])
+			t.check(typeof(e["take"]) == TYPE_STRING and NarrativeManager.items_db.has(str(e["take"])), "%s: take '%s' existe" % [where, e["take"]])
 		if e.has("memory"):
-			t.check(NarrativeManager.memories_db.has(str(e["memory"])), "%s: memória '%s' existe" % [where, e["memory"]])
+			t.check(typeof(e["memory"]) == TYPE_STRING and NarrativeManager.memories_db.has(str(e["memory"])), "%s: memória '%s' existe" % [where, e["memory"]])
 		if e.has("doc"):
-			t.check(NarrativeManager.docs_db.has(str(e["doc"])), "%s: documento '%s' existe" % [where, e["doc"]])
+			t.check(typeof(e["doc"]) == TYPE_STRING and NarrativeManager.docs_db.has(str(e["doc"])), "%s: documento '%s' existe" % [where, e["doc"]])
 		if e.has("puzzle"):
-			t.check(NarrativeManager.puzzles_db.has(str(e["puzzle"])), "%s: puzzle '%s' existe" % [where, e["puzzle"]])
-			_check_effects(where, e.get("on_solved", []))
-			_check_effects(where, e.get("on_fail", []))
+			t.check(typeof(e["puzzle"]) == TYPE_STRING and NarrativeManager.puzzles_db.has(str(e["puzzle"])), "%s: puzzle '%s' existe" % [where, e["puzzle"]])
+		for nested_key in ["on_solved", "on_fail", "repeat"]:
+			if e.has(nested_key):
+				t.check(e[nested_key] is Array, "%s: %s deve ser uma lista" % [where, nested_key])
+				if e[nested_key] is Array:
+					_check_effects(where + "/" + nested_key, e[nested_key])
 		if e.has("choice"):
-			t.check(NarrativeManager.choices_db.has(str(e["choice"])), "%s: escolha '%s' existe" % [where, e["choice"]])
+			t.check(typeof(e["choice"]) == TYPE_STRING and NarrativeManager.choices_db.has(str(e["choice"])), "%s: escolha '%s' existe" % [where, e["choice"]])
 		if e.has("cutscene"):
-			t.check(NarrativeManager.cutscenes_db.has(str(e["cutscene"])), "%s: cutscene '%s' existe" % [where, e["cutscene"]])
+			t.check(typeof(e["cutscene"]) == TYPE_STRING and NarrativeManager.cutscenes_db.has(str(e["cutscene"])), "%s: cutscene '%s' existe" % [where, e["cutscene"]])
 		if e.has("goto"):
-			t.check(NarrativeManager.rooms_db.has(str(e["goto"]["room"])), "%s: goto sala '%s' existe" % [where, e["goto"]["room"]])
+			var destination = e["goto"]
+			t.check(destination is Dictionary and typeof(destination.get("room", null)) == TYPE_STRING, "%s: goto tem sala textual" % where)
+			if destination is Dictionary and typeof(destination.get("room", null)) == TYPE_STRING:
+				var room_id: String = destination["room"]
+				var dest: Dictionary = NarrativeManager.rooms_db.get(room_id, {})
+				t.check(not dest.is_empty(), "%s: goto sala '%s' existe" % [where, room_id])
+				if not dest.is_empty() and destination.has("spawn"):
+					t.check(typeof(destination["spawn"]) == TYPE_STRING and dest.get("spawns", {}).has(destination["spawn"]), "%s: goto spawn existe em %s" % [where, room_id])
 		if e.has("chapter"):
-			t.check(NarrativeManager.chapters_db.has(int(e["chapter"])), "%s: capítulo %s existe" % [where, e["chapter"]])
+			t.check(typeof(e["chapter"]) == TYPE_INT and NarrativeManager.chapters_db.has(e["chapter"]), "%s: capítulo %s existe" % [where, e["chapter"]])
 		if e.has("if"):
-			_check_cond(where, e["if"])
-			_check_effects(where, e.get("then", []))
-			_check_effects(where, e.get("else", []))
+			t.check(e["if"] is Dictionary, "%s: if é um objeto" % where)
+			if e["if"] is Dictionary:
+				_check_cond(where, e["if"])
+			for branch_key in ["then", "else"]:
+				if e.has(branch_key):
+					t.check(e[branch_key] is Array, "%s: %s é uma lista" % [where, branch_key])
+					if e[branch_key] is Array:
+						_check_effects(where + "/" + branch_key, e[branch_key])
+		if e.has("say"):
+			var say_data = e["say"]
+			t.check(say_data is Dictionary and typeof(say_data.get("text", null)) == TYPE_STRING, "%s: say contém texto" % where)
+		if e.has("inspect"):
+			var inspect_data = e["inspect"]
+			t.check(inspect_data is Dictionary, "%s: inspect é um objeto" % where)
+		if e.has("noise"):
+			var noise_data = e["noise"]
+			t.check(noise_data is Dictionary, "%s: noise é um objeto" % where)
+			if noise_data is Dictionary and noise_data.has("tile"):
+				var noise_tile = noise_data["tile"]
+				t.check(noise_tile is Array and noise_tile.size() == 2 and typeof(noise_tile[0]) == TYPE_INT and typeof(noise_tile[1]) == TYPE_INT, "%s: noise.tile tem duas coordenadas inteiras" % where)
+		if e.has("peek"):
+			var peek_data = e["peek"]
+			t.check(peek_data is Dictionary, "%s: peek é um objeto" % where)
+			if peek_data is Dictionary:
+				var peek_tile = peek_data.get("tile", null)
+				t.check(peek_tile is Array and peek_tile.size() == 2 and typeof(peek_tile[0]) == TYPE_INT and typeof(peek_tile[1]) == TYPE_INT, "%s: peek.tile tem duas coordenadas inteiras" % where)
+		if e.has("battery"):
+			t.check(typeof(e["battery"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(e["battery"])), "%s: bateria tem valor finito" % where)
+		if e.has("wait"):
+			t.check(typeof(e["wait"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(e["wait"])) and float(e["wait"]) >= 0.0, "%s: espera tem duração válida" % where)
+		if e.has("shake"):
+			t.check(typeof(e["shake"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(e["shake"])) and float(e["shake"]) >= 0.0, "%s: tremor tem intensidade válida" % where)
