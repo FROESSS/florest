@@ -247,7 +247,7 @@ func rebind(action: String, slot: int, keycode: int, swap: bool = false) -> Dict
 		return {"ok": false, "conflict": "", "reason": "ação inválida"}
 	if keycode in RESERVED_KEYS and action != "pause":
 		return {"ok": false, "conflict": "", "reason": "reservada"}
-	if keycode == KEY_NONE:
+	if keycode <= KEY_NONE:
 		return {"ok": false, "conflict": "", "reason": "tecla inválida"}
 	var arr: Array = bindings[action]
 	if arr[slot] == keycode:
@@ -360,7 +360,9 @@ func _load_bindings(cfg: ConfigFile) -> void:
 			return reset_bindings(false)
 		var pair: Array = []
 		for k in v:
-			if typeof(k) not in [TYPE_INT, TYPE_FLOAT]:
+			if typeof(k) != TYPE_INT:
+				return reset_bindings(false)
+			if int(k) < KEY_NONE:
 				return reset_bindings(false)
 			pair.append(int(k))
 		if pair[0] == KEY_NONE:
@@ -387,7 +389,7 @@ func _load_pad_bindings(cfg: ConfigFile) -> void:
 			return
 		var pair: Array = []
 		for button in value:
-			if typeof(button) not in [TYPE_INT, TYPE_FLOAT]:
+			if typeof(button) != TYPE_INT:
 				_reset_pad_bindings()
 				return
 			var index := int(button)
