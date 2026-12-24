@@ -3,6 +3,18 @@ extends Node
 var t
 
 func run() -> void:
+	# Catálogos malformados devem gerar diagnóstico, não interromper o carregamento.
+	var malformed_result := NarrativeManager._as_dictionary(["not", "an", "object"], "teste:root")
+	t.check(malformed_result.is_empty(), "catálogo com raiz inválida é rejeitado")
+	var isolated_catalog: Dictionary = {}
+	NarrativeManager._merge_catalog(isolated_catalog, {
+		"valid": {"id": "valid"},
+		"invalid": "registro sem objeto"
+	}, "teste:records")
+	t.check(isolated_catalog.has("valid"), "registro válido permanece disponível")
+	t.check(not isolated_catalog.has("invalid"), "registro malformado é ignorado")
+	t.check(not NarrativeManager.load_errors.is_empty(), "estrutura malformada gera diagnóstico")
+	NarrativeManager.load_errors.clear()
 	# Recarregar deve reconstruir os catálogos, sem manter entradas obsoletas.
 	NarrativeManager.chapters_db[999999] = {"id": 999999}
 	NarrativeManager.items_db["_stale_test_item"] = {}
