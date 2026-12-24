@@ -101,6 +101,12 @@ func _test_inventory_flags() -> void:
 func _test_puzzle_definitions() -> void:
 	var puzzle_validator := PuzzleUI.new()
 	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 0, "solution": ""}), "puzzle rejeita código sem dígitos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": "3", "solution": "123"}), "puzzle rejeita quantidade de dígitos textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": 123}), "puzzle rejeita solução numérica não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": "1a2"}), "puzzle rejeita código com caracteres não numéricos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": 1, "label": "A"}, {"id": "b", "label": "B"}], "solution": ["1", "b"]}), "puzzle rejeita ID de ordenação não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": 2}, {"id": "b", "label": "B"}], "solution": ["a", "b"]}), "puzzle rejeita rótulo de ordenação não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [1], "solution": [1]}), "puzzle rejeita rótulo de interruptor não textual")
 	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": "-12"}), "puzzle rejeita código numérico negativo")
 	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": "A"}, {"id": "a", "label": "B"}], "solution": ["a", "a"]}), "puzzle rejeita IDs de ordenação duplicados")
 	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [], "solution": []}), "puzzle rejeita interruptores vazios")
