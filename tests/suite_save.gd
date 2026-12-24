@@ -112,6 +112,9 @@ func run() -> void:
 	bad = SaveManager.build_state()
 	bad["world"] = {"holes": {"c3_refeitorio": [{"tile": [999, 999]}]}}
 	t.check(SaveManager.validate(bad) != "", "rejeita buracos fora dos limites da sala")
+	var hole_test_room: Dictionary = NarrativeManager.rooms_db["c3_refeitorio"]
+	var hole_test_spawn: Array = hole_test_room["spawns"].values()[0]
+	t.check(not SaveManager._is_hole_tile_allowed(hole_test_room, int(hole_test_spawn[0]), int(hole_test_spawn[1])), "rejeita buraco sobre spawn reservado")
 	t.check(not SaveManager.save_to("../slot-invalido"), "recusa nomes de slot fora da lista permitida")
 	# itens desconhecidos descartados
 	var d := SaveManager.build_state()
