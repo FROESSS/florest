@@ -55,12 +55,21 @@ func open(puzzle_id: String) -> bool:
 	return res
 
 func _is_valid_definition(data: Dictionary) -> bool:
+	if data.has("type") and typeof(data["type"]) != TYPE_STRING:
+		return false
 	var kind := str(data.get("type", "code"))
 	match kind:
 		"code":
-			var count := int(data.get("digits", 0))
-			var solution := str(data.get("solution", ""))
-			return count >= 1 and count <= 8 and solution.length() == count and solution.is_valid_int() and int(solution) >= 0
+			var count = data.get("digits", null)
+			var solution = data.get("solution", null)
+			if typeof(count) != TYPE_INT or typeof(solution) != TYPE_STRING:
+				return false
+			if count < 1 or count > 8 or solution.length() != count:
+				return false
+			for character in solution:
+				if character not in "0123456789":
+					return false
+			return true
 		"order":
 			var items = data.get("items", null)
 			var solution = data.get("solution", null)
@@ -68,12 +77,14 @@ func _is_valid_definition(data: Dictionary) -> bool:
 				return false
 			var ids: Array[String] = []
 			for item in items:
-				if not (item is Dictionary) or str(item.get("id", "")).is_empty() or str(item.get("label", "")).is_empty():
+				if not (item is Dictionary) or typeof(item.get("id", null)) != TYPE_STRING or typeof(item.get("label", null)) != TYPE_STRING:
 					return false
-				ids.append(str(item["id"]))
+				if item["id"].strip_edges().is_empty() or item["label"].strip_edges().is_empty():
+					return false
+				ids.append(item["id"])
 			var expected: Array[String] = []
 			for value in solution:
-				if typeof(value) != TYPE_STRING:
+				if typeof(value) != TYPE_STRING or value.strip_edges().is_empty():
 					return false
 				expected.append(value)
 			var unique := {}
@@ -90,7 +101,7 @@ func _is_valid_definition(data: Dictionary) -> bool:
 			if not (labels is Array) or not (solution is Array) or labels.is_empty() or labels.size() > 8 or solution.size() != labels.size():
 				return false
 			for i in labels.size():
-				if str(labels[i]).is_empty() or typeof(solution[i]) != TYPE_INT or solution[i] not in [0, 1]:
+				if typeof(labels[i]) != TYPE_STRING or labels[i].strip_edges().is_empty() or typeof(solution[i]) != TYPE_INT or solution[i] not in [0, 1]:
 					return false
 			return true
 		_:
