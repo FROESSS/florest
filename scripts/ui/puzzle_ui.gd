@@ -67,7 +67,7 @@ func _is_valid_definition(data: Dictionary) -> bool:
 			if count < 1 or count > 8 or solution.length() != count:
 				return false
 			for character in solution:
-				if character not in "0123456789":
+				if not "0123456789".contains(character):
 					return false
 			return true
 		"order":
