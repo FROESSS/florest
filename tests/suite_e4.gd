@@ -35,7 +35,7 @@ func _test_hole_rules() -> void:
 	t.check(room.add_hole(Vector2i(22, 3)) and room.holes.size() == 1, "buraco criado")
 	t.check(room.nav.is_solid_cell(Vector2i(22, 3)), "buraco bloqueia a célula na navegação")
 	var hole_body := room.holes[0]["body"] as StaticBody2D
-	t.check(hole_body.collision_layer == 16 and (a["player"] as Player).collision_mask & 16 != 0, "abertura bloqueia o jogador pela camada física dedicada")
+	t.check(hole_body.collision_layer == 16 and ((a["player"] as Player).collision_mask & 16) != 0, "abertura bloqueia o jogador pela camada física dedicada")
 	t.check(not room.add_hole(Vector2i(22, 3)), "não duplica na mesma posição")
 	t.check(not room.can_add_hole(Vector2i(23, 3)), "respeita espaçamento mínimo entre buracos")
 	t.check(not room.can_add_hole(Vector2i(3, 6)), "não cria sobre o spawn")
@@ -186,7 +186,7 @@ func _test_cycle_and_accumulation() -> void:
 	var room: Room = a["room"]
 	var p: Player = a["player"]
 	var r := _resident(a, [10.0, 10.0])
-	t.check(r.collision_mask & 16 == 0, "Morador ignora a colisão da abertura de onde emerge")
+	t.check((r.collision_mask & 16) == 0, "Morador ignora a colisão da abertura de onde emerge")
 	t.check(is_equal_approx(r._delay(), 10.0), "sem buracos o intervalo é o base")
 	room.add_hole(Vector2i(22, 3))
 	room.add_hole(Vector2i(26, 8))
