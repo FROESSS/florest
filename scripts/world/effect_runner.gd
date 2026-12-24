@@ -292,4 +292,10 @@ func _run_final_choice() -> void:
 				idx = i
 	else:
 		idx = await game.dialogue.choose("O que Elias vai fazer?", opts)
+	if not _is_valid_option_index(idx, opts):
+		push_warning("Final ignorado: índice de opção inválido (%d)." % idx)
+		return
 	await game.run_ending(str(opts[idx]["id"]))
+
+func _is_valid_option_index(index: int, options: Array) -> bool:
+	return index >= 0 and index < options.size()
