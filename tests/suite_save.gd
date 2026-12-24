@@ -4,6 +4,9 @@ var t
 
 func run() -> void:
 	GameManager.new_game()
+	GameManager.deaths = 9
+	GameManager.new_game()
+	t.check(GameManager.deaths == 0, "novo jogo reinicia contador de mortes")
 	GameManager.current_room = "c3_refeitorio"
 	GameManager.chapter = 3
 	GameManager.last_spawn = "oeste"
