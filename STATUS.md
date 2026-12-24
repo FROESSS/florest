@@ -179,3 +179,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Suíte de dados verifica nomes de sons usados por efeitos narrativos, cutscenes e ambientes contra `AudioManager.SOUND_NAMES`.
 - [x] Auditoria estática de 256 referências em capítulos, diálogos e sessões 2–11 encontrou 14 sons distintos, todos presentes no catálogo; zero referências desconhecidas.
 - [ ] A validação automatizada não substitui a escuta do mix, volumes e transições em execução.
+
+### Cooldown persistente do Morador
+- [x] O tempo restante da proteção mínima de 18 s após uma fuga agora é salvo e restaurado; salvar ou trocar de sala não permite contornar a janela de retorno.
+- [x] SaveManager valida o cooldown como número finito entre 0 e 18 s; o estado transitório da IA continua reiniciando ao reconstruir a sala.
+- [x] Testes adicionados para cooldown inválido/acima do limite e restauração do tempo restante após save/load.
+- [ ] Execução no Godot 4.4.1 pendente.
