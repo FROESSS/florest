@@ -124,6 +124,9 @@ func setup(p_room: Room, p_player: Player, p_cfg: Dictionary) -> void:
 			vent_nodes.append(vs)
 		var rs_state: Dictionary = GameManager.world_state.get("resident", {}).get(room.id, {})
 		retreats = int(rs_state.get("retreats", 0))
+		var saved_cooldown = rs_state.get("cooldown_remaining", 0.0)
+		if typeof(saved_cooldown) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(saved_cooldown)):
+			dormant_timer = -clampf(float(saved_cooldown), 0.0, MIN_COOLDOWN)
 		threshold = _delay()
 		_enter(S.DORMANT)
 
@@ -382,6 +385,13 @@ func _res_state() -> Dictionary:
 	GameManager.world_state["resident"] = rs
 	return d
 
+## Persiste apenas o tempo restante da proteção, não o estado transitório da máquina de IA.
+func store_persistent_state() -> void:
+	if mode != "hunter" or room == null:
+		return
+	var d := _res_state()
+	d["cooldown_remaining"] = maxf(0.0, -dormant_timer) if state == S.DORMANT else 0.0
+
 func begin_retreat(reason: String) -> void:
 	retreats += 1
 	retreat_reason = reason
@@ -436,6 +446,7 @@ func _sink() -> void:
 	has_next_vent = false
 	threshold = _delay()
 	_enter(S.DORMANT)
+	store_persistent_state()
 
 # ---------- Blocker ----------
 
