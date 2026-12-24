@@ -181,7 +181,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [ ] A validação automatizada não substitui a escuta do mix, volumes e transições em execução.
 
 ### Cooldown persistente do Morador
-- [x] O tempo restante da proteção mínima de 18 s após uma fuga agora é salvo e restaurado; salvar ou trocar de sala não permite contornar a janela de retorno.
+- [x] O tempo restante da proteção mínima de 18 s após uma fuga agora é salvo e restaurado; salvar, trocar de sala ou sair da zona não zera o cooldown negativo.
 - [x] SaveManager valida o cooldown como número finito entre 0 e 18 s; o estado transitório da IA continua reiniciando ao reconstruir a sala.
 - [x] Testes adicionados para cooldown inválido/acima do limite e restauração do tempo restante após save/load.
 - [ ] Execução no Godot 4.4.1 pendente.
