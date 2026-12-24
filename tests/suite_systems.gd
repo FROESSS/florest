@@ -99,6 +99,11 @@ func _test_inventory_flags() -> void:
 	NarrativeManager.reset()
 
 func _test_puzzle_definitions() -> void:
+	var puzzle_validator := PuzzleUI.new()
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 0, "solution": ""}), "puzzle rejeita código sem dígitos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": "A"}, {"id": "a", "label": "B"}], "solution": ["a", "a"]}), "puzzle rejeita IDs de ordenação duplicados")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [], "solution": []}), "puzzle rejeita interruptores vazios")
+	puzzle_validator.free()
 	for pid in NarrativeManager.puzzles_db:
 		var d: Dictionary = NarrativeManager.puzzles_db[pid]
 		match str(d["type"]):
@@ -229,6 +234,10 @@ func _test_player_and_interaction() -> void:
 	GameManager.set_flashlight(true)
 	t.check(not GameManager.flashlight_on, "sem bateria não liga")
 	GameManager.set_battery(b0)
+	# dano inválido não pode reduzir o estado de ferimento
+	player.wound = 1
+	t.check(not player.hurt(-2, "teste") and player.wound == 1, "dano negativo é ignorado")
+	player.wound = 0
 	# esconderijo
 	var wardrobe := room.find_object("armario")
 	player.enter_hide(wardrobe)
