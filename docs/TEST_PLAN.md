@@ -8,7 +8,7 @@
 | `systems` | Inventário (incluindo rejeição de IDs inexistentes); flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade, preservação da navegação e bloqueio de transições de cena concorrentes |
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
 | `endings` | Tabela de condições dos 4 finais e consequências (docs/ENDINGS.md) |
-| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, versão futura, validação, itens desconhecidos, configurações |
+| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, validação do estado persistido de jogador/mundo, versão futura, itens desconhecidos, configurações |
 | `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, save v2 e migração v1 |
 | `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
 | `e4` | Buracos do Morador: regras de criação (sem duplicar, espaçamento, limite 8/24, sem cortar rotas), persistência/save, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
