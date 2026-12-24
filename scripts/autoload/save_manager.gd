@@ -34,6 +34,39 @@ func build_state() -> Dictionary:
 func _is_finite_number(value: Variant) -> bool:
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value))
 
+## Impede que um save adulterado restaure aberturas sobre posições protegidas ou geometria fixa.
+func _is_hole_tile_allowed(room_spec: Dictionary, tile_x: int, tile_y: int) -> bool:
+	var tile := Vector2i(tile_x, tile_y)
+	for spawn in room_spec.get("spawns", {}).values():
+		if spawn is Array and spawn.size() == 2 and int(spawn[0]) == tile_x and int(spawn[1]) == tile_y:
+			return false
+	for recovery in room_spec.get("recovery", []):
+		if recovery is Array and recovery.size() == 2 and int(recovery[0]) == tile_x and int(recovery[1]) == tile_y:
+			return false
+	for enemy in room_spec.get("enemies", []):
+		if not enemy is Dictionary:
+			continue
+		for vent in enemy.get("vents", []):
+			if vent is Array and vent.size() == 2 and int(vent[0]) == tile_x and int(vent[1]) == tile_y:
+				return false
+	for block in room_spec.get("blocks", []):
+		if block is Array and block.size() == 4 and tile_x >= int(block[0]) and tile_y >= int(block[1]) and tile_x < int(block[0]) + int(block[2]) and tile_y < int(block[1]) + int(block[3]):
+			return false
+	for barrier in room_spec.get("barriers", []):
+		if not barrier is Dictionary:
+			continue
+		var rect = barrier.get("rect", [])
+		if rect is Array and rect.size() == 4 and tile_x >= int(rect[0]) and tile_y >= int(rect[1]) and tile_x < int(rect[0]) + int(rect[2]) and tile_y < int(rect[1]) + int(rect[3]):
+			return false
+	for obj in room_spec.get("objects", []):
+		if not obj is Dictionary:
+			continue
+		var origin = obj.get("tile", [])
+		var size = obj.get("size", [1, 1])
+		if origin is Array and origin.size() == 2 and size is Array and size.size() == 2 and tile_x >= int(origin[0]) and tile_y >= int(origin[1]) and tile_x < int(origin[0]) + int(size[0]) and tile_y < int(origin[1]) + int(size[1]):
+			return false
+	return true
+
 func validate(d: Dictionary) -> String:
 	if not d.has("version") or typeof(d["version"]) != TYPE_INT:
 		return "sem versão válida"
@@ -119,6 +152,8 @@ func validate(d: Dictionary) -> String:
 			var tile_y := int(tile[1])
 			if tile_x < 1 or tile_y < 2 or tile_x > int(room_size[0]) - 2 or tile_y > int(room_size[1]) - 2:
 				return "buraco fora dos limites da sala"
+			if not _is_hole_tile_allowed(room_spec, tile_x, tile_y):
+				return "buraco sobre posição ou geometria reservada"
 			var tile_key := "%d:%d" % [tile_x, tile_y]
 			if seen_tiles.has(tile_key):
 				return "buraco duplicado"
