@@ -23,6 +23,7 @@ func run() -> void:
 	await _test_hole_rules()
 	await _test_connectivity_property()
 	await _test_persistence()
+	await _test_barrier_restore_after_load()
 	await _test_cycle_and_accumulation()
 	await _test_fair_return()
 	await _test_light_weakens()
@@ -133,6 +134,38 @@ func _test_persistence() -> void:
 	SaveManager.delete_slot("slot1")
 	await get_tree().process_frame
 	GameManager.new_game()
+
+func _test_barrier_restore_after_load() -> void:
+	# A flag narrativa precisa estar aplicada antes de Room.build() reconstruir
+	# visibilidade e colisão das barreiras dinâmicas após um load.
+	GameManager.new_game(true)
+	GameManager.chapter = 201
+	GameManager.current_room = "s2c01_escombros"
+	GameManager.last_spawn = "inicio"
+	NarrativeManager.set_flag("s2c01_placa", true)
+	t.check(SaveManager.save_to("slot2"), "salva flag que remove barreira da campanha")
+	GameManager.new_game(true)
+	t.check(SaveManager.load_slot("slot2"), "carrega flag de remoção de barreira")
+	var restored := Room.new()
+	add_child(restored)
+	restored.build("s2c01_escombros")
+	var barrier_hidden := false
+	for barrier in restored.barriers:
+		if str(barrier["id"]) == "viga":
+			barrier_hidden = not (barrier["node"] as Node2D).visible
+	t.check(barrier_hidden, "barreira removida pela flag continua invisível após reconstruir a sala")
+	await get_tree().process_frame
+	var collision_disabled := false
+	for barrier in restored.barriers:
+		if str(barrier["id"]) == "viga":
+			var shape := barrier["body"].get_child(0) as CollisionShape2D
+			collision_disabled = shape.disabled
+	t.check(collision_disabled, "colisão da barreira removida permanece desativada após carregar")
+	restored.queue_free()
+	await get_tree().process_frame
+	SaveManager.delete_slot("slot2")
+	GameManager.new_game()
+	GameManager.test_mode = true
 
 func _test_cycle_and_accumulation() -> void:
 	Engine.time_scale = 4.0
