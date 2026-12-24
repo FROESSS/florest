@@ -137,6 +137,12 @@ func run() -> void:
 	bad["world"] = {"resident": {"c3_tunel": {"retreats": -1}}}
 	t.check(SaveManager.validate(bad) != "", "rejeita contador negativo de fugas do Morador")
 	bad = SaveManager.build_state()
+	bad["world"] = {"resident": {"c3_tunel": {"retreats": 1, "cooldown_remaining": 18.1}}}
+	t.check(SaveManager.validate(bad) != "", "rejeita proteção de retorno acima do limite")
+	bad = SaveManager.build_state()
+	bad["world"] = {"resident": {"c3_tunel": {"retreats": 1, "cooldown_remaining": INF}}}
+	t.check(SaveManager.validate(bad) != "", "rejeita proteção de retorno não finita")
+	bad = SaveManager.build_state()
 	bad["world"] = {"resident": "estado inválido"}
 	t.check(SaveManager.validate(bad) != "", "rejeita registro do Morador com tipo inválido")
 	bad = SaveManager.build_state()
