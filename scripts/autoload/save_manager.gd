@@ -59,6 +59,25 @@ func validate(d: Dictionary) -> String:
 			return "item de inventário inválido"
 	if typeof(d.get("narrative", null)) != TYPE_DICTIONARY:
 		return "narrativa inválida"
+	var narrative: Dictionary = d["narrative"]
+	for key in ["flags", "puzzles", "attempts"]:
+		if narrative.has(key) and typeof(narrative[key]) != TYPE_DICTIONARY:
+			return "estrutura narrativa inválida: " + key
+	for key in ["docs", "memories"]:
+		if narrative.has(key) and typeof(narrative[key]) != TYPE_ARRAY:
+			return "estrutura narrativa inválida: " + key
+	if narrative.has("objective") and typeof(narrative["objective"]) != TYPE_STRING:
+		return "objetivo narrativo inválido"
+	for key in ["docs", "memories"]:
+		for entry in narrative.get(key, []):
+			if typeof(entry) != TYPE_STRING:
+				return "referência narrativa inválida: " + key
+	for puzzle_id in narrative.get("puzzles", {}):
+		if typeof(narrative["puzzles"][puzzle_id]) != TYPE_STRING or str(narrative["puzzles"][puzzle_id]) not in NarrativeManager.PUZZLE_STATES:
+			return "estado de puzzle inválido"
+	for puzzle_id in narrative.get("attempts", {}):
+		if not _is_finite_number(narrative["attempts"][puzzle_id]) or float(narrative["attempts"][puzzle_id]) < 0.0:
+			return "contador de tentativas inválido"
 	if typeof(d.get("campaign", false)) != TYPE_BOOL:
 		return "modo de campanha inválido"
 	if not _is_finite_number(d.get("battery", null)) or float(d["battery"]) < 0.0 or float(d["battery"]) > 100.0:
