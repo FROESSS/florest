@@ -87,11 +87,14 @@ func _read_json_dictionary(file_path: String) -> Dictionary:
 func _migrate(d: Dictionary) -> Dictionary:
 	# v1 -> v2: adiciona estados de puzzle, mundo e jogador.
 	if int(d.get("version", 1)) < 2:
-		var nar: Dictionary = d.get("narrative", {})
+		var narrative_value = d.get("narrative", {})
+		var nar: Dictionary = narrative_value if narrative_value is Dictionary else {}
+		var flags_value = nar.get("flags", {})
 		var pz := {}
-		for k in nar.get("flags", {}):
-			if str(k).begins_with("solved_"):
-				pz[str(k).substr(7)] = "solved"
+		if flags_value is Dictionary:
+			for k in flags_value.keys():
+				if str(k).begins_with("solved_"):
+					pz[str(k).substr(7)] = "solved"
 		nar["puzzles"] = pz
 		d["narrative"] = nar
 		d["world"] = {}
@@ -191,7 +194,10 @@ func read_slot(slot: String) -> Dictionary:
 		var d := _read_json_dictionary(candidate)
 		if d.is_empty():
 			continue
-		if int(d.get("version", 0)) < VERSION and d.has("version"):
+		var stored_version = d.get("version", null)
+		if typeof(stored_version) != TYPE_INT or int(stored_version) < 1 or int(stored_version) > VERSION:
+			continue
+		if int(stored_version) < VERSION:
 			DirAccess.copy_absolute(candidate, candidate + ".premigration")
 			d = _migrate(d)
 		if validate(d) == "":
