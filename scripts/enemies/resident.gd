@@ -464,7 +464,11 @@ func _on_noise(pos: Vector2, radius: float, source: String) -> void:
 		return
 	if position.distance_to(pos) > radius + 260.0:
 		return
-	path = room.nav.find_path(position, pos)
+	var lure_path := room.nav.find_path(position, pos)
+	# Não abandona o bloqueio se o ponto de atração estiver fora da sala ou inacessível.
+	if lure_path.is_empty():
+		return
+	path = lure_path
 	path_i = 0 if path.size() < 2 else 1
 	if block_body != null:
 		block_body.collision_layer = 0
