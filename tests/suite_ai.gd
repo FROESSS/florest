@@ -25,6 +25,19 @@ func _test_navigation_bounds() -> void:
 	t.check(nav.find_path(inside, Vector2(-1000.0, -1000.0)).is_empty(), "navegação rejeita destino muito fora da sala")
 	t.check(nav.find_path(inside, Vector2(nav.w * RoomNav.T + 8.0, inside.y)).is_empty(), "navegação rejeita destino além da borda direita")
 	t.check(nav.find_path(Vector2(-8.0, inside.y), inside).is_empty(), "navegação rejeita origem fora da sala")
+	# Grade isolada: uma parede completa deve impedir a rota após rebuild.
+	var grid := RoomNav.new(5, 5)
+	grid.rebuild()
+	var start := grid.center_of(Vector2i(1, 2))
+	var goal := grid.center_of(Vector2i(3, 2))
+	t.check(not grid.find_path(start, goal).is_empty(), "grade livre permite rota")
+	for y in range(5):
+		grid.set_cell(Vector2i(2, y), true)
+	grid.rebuild()
+	t.check(grid.find_path(start, goal).is_empty(), "parede dinâmica bloqueia rota após rebuild")
+	# Atualização da grade não deve aceitar coordenadas fora do retângulo.
+	grid.set_cell(Vector2i(5, 2), false)
+	t.check(grid.is_solid_cell(Vector2i(5, 2)), "célula fora da grade permanece bloqueada")
 	a["room"].queue_free()
 	a["player"].queue_free()
 	await get_tree().process_frame
