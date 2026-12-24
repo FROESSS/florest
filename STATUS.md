@@ -139,3 +139,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] GameManager reinicia o contador de mortes em novo jogo e restaura o valor persistido ao carregar um save.
 - [x] Testes de regressão adicionados para estados inválidos/validos de objetos empurrados, registro de fugas, mortes e restauração de barreira dinâmica após carregar uma flag narrativa.
 - [ ] Os testes novos ainda dependem de execução no Godot 4.4.1; validação estática do código não substitui a execução.
+
+### Colisão física das aberturas do Morador
+- [x] Camada física dedicada às aberturas persistentes: Elias continua impedido de caminhar sobre os buracos, mas Cuidadora/Morador não colidem com a abertura; o Morador pode emergir sem nascer dentro de uma colisão sólida.
+- [x] Testes de regressão adicionados para a camada física do buraco, máscara do jogador e máscara do Morador.
+- [ ] A interação física precisa ser confirmada na execução do Godot 4.4.1; os testes foram adicionados, mas ainda não executados.
