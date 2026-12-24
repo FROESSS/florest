@@ -83,10 +83,13 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 		ambient_director.queue_free()
 		ambient_director = null
 	if room != null:
-		# queue_free() só remove a árvore no fim do frame; sincronize o estado
-		# antes de construir o novo Player para não carregar atributos defasados.
+		# queue_free() só remove a árvore no fim do frame; sincronize jogador e IA
+		# antes de remover a sala para que o autosave preserve seus estados persistentes.
 		if player != null and is_instance_valid(player):
 			player._store()
+		for enemy in room.enemies:
+			if enemy is Resident and is_instance_valid(enemy):
+				enemy.store_persistent_state()
 		room.queue_free()
 		room = null
 		player = null
