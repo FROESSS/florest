@@ -91,6 +91,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Player rejeita dano negativo/zero e não permite iniciar cura com duração não finita/não positiva ou valor de cura inválido; saída de esconderijo tolera objeto removido.
 - [x] PuzzleUI valida o esquema de cada definição antes de construir a interface (código, ordenação e interruptores), rejeita IDs duplicados e impede resolver o mesmo puzzle mais de uma vez durante a animação de sucesso.
 - [x] Testes de regressão adicionados para dano inválido e definições de puzzle malformadas.
+- [x] SettingsManager normaliza volumes e velocidades não finitos, limita faixas válidas e garante que correr não fique mais lento que caminhar; teste de regressão adicionado.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
