@@ -79,6 +79,8 @@ func _test_inventory_flags() -> void:
 	InventoryManager.reset()
 	NarrativeManager.reset()
 	t.check(InventoryManager.add_item("lanterna"), "adiciona item")
+	t.check(not InventoryManager.add_item("item_inexistente"), "recusa item ausente do catálogo")
+	t.check(not InventoryManager.add_item(""), "recusa identificador vazio")
 	t.check(not InventoryManager.add_item("lanterna"), "item não duplica")
 	t.check(InventoryManager.has_item("lanterna"), "has_item")
 	t.check(InventoryManager.remove_item("lanterna") and not InventoryManager.has_item("lanterna"), "remove item")
