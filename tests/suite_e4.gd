@@ -263,6 +263,8 @@ func _test_cycle_and_accumulation() -> void:
 		guard += 1
 	t.check(room2.holes.size() == holes_before + 1 and dug[0] == 1, "novo buraco permanece no cenário (%d → %d)" % [holes_before, room2.holes.size()])
 	t.check(r2.state == Resident.S.DORMANT and not r2.visible, "desaparece pelo buraco")
+	r2.store_persistent_state()
+	t.check(is_equal_approx(float(GameManager.world_state["resident"]["c3_tunel"]["cooldown_remaining"]), Resident.MIN_COOLDOWN), "fuga concluída persiste os 18 s de proteção mínima")
 	# retorno justo: só depois do intervalo mínimo
 	pl.position = room2.nav.center_of(Vector2i(14, 8))
 	var f0 := Engine.get_physics_frames()
