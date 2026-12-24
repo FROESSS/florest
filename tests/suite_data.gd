@@ -31,14 +31,15 @@ func run() -> void:
 	for rid in NarrativeManager.rooms_db:
 		var spec: Dictionary = NarrativeManager.rooms_db[rid]
 		var room_size = spec.get("size", [20, 14])
-		t.check(room_size is Array and room_size.size() == 2 and typeof(room_size[0]) == TYPE_INT and typeof(room_size[1]) == TYPE_INT and room_size[0] >= 3 and room_size[1] >= 3, "%s: dimensões da sala são válidas" % rid)
+		var valid_room_size := room_size is Array and room_size.size() == 2 and typeof(room_size[0]) == TYPE_INT and typeof(room_size[1]) == TYPE_INT and room_size[0] >= 3 and room_size[1] >= 3
+		t.check(valid_room_size, "%s: dimensões da sala são válidas" % rid)
 		var spawns: Dictionary = spec.get("spawns", {})
 		t.check(not spawns.is_empty(), "%s tem spawns" % rid)
 		for spawn_id in spawns:
 			var spawn = spawns[spawn_id]
 			var valid_spawn := spawn is Array and spawn.size() == 2 and typeof(spawn[0]) == TYPE_INT and typeof(spawn[1]) == TYPE_INT
 			t.check(valid_spawn, "%s: spawn '%s' tem duas coordenadas inteiras" % [rid, spawn_id])
-			if valid_spawn and room_size is Array and room_size.size() == 2:
+			if valid_spawn and valid_room_size:
 				t.check(spawn[0] >= 0 and spawn[1] >= 0 and spawn[0] < room_size[0] and spawn[1] < room_size[1], "%s: spawn '%s' fica dentro da sala" % [rid, spawn_id])
 		for block in spec.get("blocks", []):
 			t.check(block is Array and block.size() == 4 and block.all(func(v): return typeof(v) == TYPE_INT), "%s: bloco tem retângulo de inteiros" % rid)
