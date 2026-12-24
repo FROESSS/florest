@@ -105,6 +105,7 @@ func _test_persistence() -> void:
 	var room: Room = a["room"]
 	room.add_hole(Vector2i(22, 3))
 	room.add_hole(Vector2i(26, 8))
+	GameManager.world_state["resident"] = {"c3_tunel": {"retreats": 4}}
 	await _cleanup(a)
 	# recarrega a sala: buracos continuam
 	var room2 := Room.new()
@@ -130,6 +131,13 @@ func _test_persistence() -> void:
 	add_child(room3)
 	room3.build("c3_tunel")
 	t.check(room3.holes.size() == 2, "buracos restaurados após carregar o save (%d)" % room3.holes.size())
+	var player3 := Player.new()
+	room3.y_layer.add_child(player3)
+	player3.position = room3.spawn_position("inicio")
+	var resident3 := _resident({"room": room3, "player": player3})
+	t.check(resident3.retreats == 4, "contador de fugas do Morador é restaurado pela sala após carregar")
+	resident3.queue_free()
+	player3.queue_free()
 	room3.queue_free()
 	SaveManager.delete_slot("slot1")
 	await get_tree().process_frame
@@ -143,12 +151,15 @@ func _test_barrier_restore_after_load() -> void:
 	GameManager.current_room = "s2c01_escombros"
 	GameManager.last_spawn = "inicio"
 	NarrativeManager.set_flag("s2c01_placa", true)
+	GameManager.world_state["pushed"] = {"s2c01_escombros:caixote": [18, 14]}
 	t.check(SaveManager.save_to("slot2"), "salva flag que remove barreira da campanha")
 	GameManager.new_game(true)
 	t.check(SaveManager.load_slot("slot2"), "carrega flag de remoção de barreira")
 	var restored := Room.new()
 	add_child(restored)
 	restored.build("s2c01_escombros")
+	var crate := restored.find_object("caixote")
+	t.check(crate != null and crate.rect.position == Vector2(18 * 16, 14 * 16), "posição do objeto empurrado é restaurada ao reconstruir a sala")
 	var barrier_hidden := false
 	for barrier in restored.barriers:
 		if str(barrier["id"]) == "viga":
