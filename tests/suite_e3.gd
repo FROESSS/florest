@@ -178,6 +178,10 @@ func _test_hazard_and_death() -> void:
 	while game.changing_room or game.runner.busy:
 		await get_tree().process_frame
 	t.check(game.player.wound <= 1 and game.player.stamina == Player.STAMINA_MAX, "após a morte: ferimento ≤ leve e estamina cheia")
+	var death_save := SaveManager.read_slot("auto")
+	t.check(not death_save.is_empty() and death_save["player"].get("wound", 3) <= 1 and is_equal_approx(float(death_save["player"].get("stamina", 0.0)), Player.STAMINA_MAX), "autosave da morte já contém os atributos recuperados")
+	await get_tree().process_frame
+	t.check(int(GameManager.player_state.get("wound", 3)) <= 1 and is_equal_approx(float(GameManager.player_state.get("stamina", 0.0)), Player.STAMINA_MAX), "destruição adiada do jogador antigo não sobrescreve a recuperação")
 	game.queue_free()
 	await get_tree().process_frame
 
