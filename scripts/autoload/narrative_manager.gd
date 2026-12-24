@@ -289,6 +289,10 @@ func is_valid_choice_definition(definition: Dictionary) -> bool:
 func check(cond: Dictionary) -> bool:
 	if cond.is_empty():
 		return true
+	var allowed_keys := ["flags", "not_flags", "any_flags", "items", "not_items", "counter", "memories_min", "chapter_min"]
+	for key in cond:
+		if str(key) not in allowed_keys:
+			return false
 	for key in ["flags", "not_flags", "any_flags", "items", "not_items"]:
 		if cond.has(key) and not _is_string_list(cond[key]):
 			return false
@@ -319,13 +323,13 @@ func check(cond: Dictionary) -> bool:
 			var minimum = cond["counter"][c]
 			if typeof(minimum) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(minimum)) or float(minimum) < 0.0:
 				return false
-			if counter(str(c)) < int(minimum):
+			if counter(str(c)) < float(minimum):
 				return false
 	if cond.has("memories_min"):
 		var memories_min = cond["memories_min"]
 		if typeof(memories_min) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(memories_min)) or float(memories_min) < 0.0:
 			return false
-		if memory_count() < int(memories_min):
+		if memory_count() < float(memories_min):
 			return false
 	if cond.has("chapter_min"):
 		var chapter_min = cond["chapter_min"]
