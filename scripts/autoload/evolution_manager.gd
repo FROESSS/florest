@@ -25,7 +25,11 @@ func _ready() -> void:
 	if f != null:
 		var d = JSON.parse_string(f.get_as_text())
 		if d is Dictionary:
-			defs = d
+			for id in ORDER:
+				if d.has(id) and _is_valid_definition(id, d[id]):
+					defs[id] = d[id]
+				else:
+					push_warning("Definição de evolução inválida ou ausente: " + id)
 
 func reset() -> void:
 	cooldowns.clear()
@@ -33,10 +37,31 @@ func reset() -> void:
 	_pending_after.clear()
 
 func energy() -> float:
-	return float(GameManager.player_state.get("energy", ENERGY_MAX))
+	var value = GameManager.player_state.get("energy", ENERGY_MAX)
+	if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)):
+		return ENERGY_MAX
+	return clampf(float(value), 0.0, ENERGY_MAX)
 
 func set_energy(v: float) -> void:
-	GameManager.player_state["energy"] = clampf(v, 0.0, ENERGY_MAX)
+	GameManager.player_state["energy"] = clampf(v if is_finite(v) else ENERGY_MAX, 0.0, ENERGY_MAX)
+
+func _is_valid_definition(id: String, value: Variant) -> bool:
+	if id not in ORDER or not value is Dictionary:
+		return false
+	for key in ["name", "desc", "limits", "side"]:
+		if typeof(value.get(key, null)) != TYPE_STRING or str(value[key]).strip_edges().is_empty():
+			return false
+	for key in ["min_session", "cost", "cooldown", "duration"]:
+		var number = value.get(key, null)
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
+			return false
+	if typeof(value["min_session"]) != TYPE_INT or value["min_session"] < 1:
+		return false
+	if float(value["cost"]) < 0.0 or float(value["cost"]) > ENERGY_MAX:
+		return false
+	if float(value["cooldown"]) < 0.0 or float(value["duration"]) < 0.0:
+		return false
+	return true
 
 func is_unlocked(id: String) -> bool:
 	return NarrativeManager.has_flag("evo_" + id)
@@ -49,9 +74,9 @@ func unlocked_list() -> Array:
 	return out
 
 func can_unlock(id: String) -> bool:
-	if not defs.has(id):
+	if not defs.has(id) or not _is_valid_definition(id, defs[id]):
 		return false
-	return NarrativeManager.session_of(GameManager.chapter) >= int(defs[id].get("min_session", 3))
+	return NarrativeManager.session_of(GameManager.chapter) >= int(defs[id]["min_session"])
 
 func unlock(id: String) -> bool:
 	if not can_unlock(id):
@@ -112,6 +137,8 @@ func use(id: String) -> Dictionary:
 		return {"ok": false, "reason": "sem evolução"}
 	if p == null or not is_instance_valid(p) or p.captured or p.hiding or p.heal_t > 0.0 or p.stun_t > 0.0:
 		return {"ok": false, "reason": "indisponível"}
+	if not _is_valid_definition(id, defs[id]):
+		return {"ok": false, "reason": "definição inválida"}
 	var d: Dictionary = defs[id]
 	if ready_in(id) > 0.0:
 		return {"ok": false, "reason": "recarregando"}
