@@ -57,6 +57,7 @@ func new_game(campaign: bool = false) -> void:
 	battery = BATTERY_MAX
 	flashlight_on = false
 	play_time = 0.0
+	deaths = 0
 	chasers.clear()
 	ended = ""
 	input_locked = false
