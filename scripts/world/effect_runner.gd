@@ -248,6 +248,14 @@ func _run_choice(cid: String) -> void:
 		var req: Dictionary = o.get("requires", {})
 		var disabled := not req.is_empty() and not NarrativeManager.check(req)
 		opts.append({"text": o["text"], "disabled": disabled})
+	var has_enabled_option := false
+	for option in opts:
+		if not bool(option["disabled"]):
+			has_enabled_option = true
+			break
+	if not has_enabled_option:
+		push_warning("Escolha sem opções disponíveis: " + cid)
+		return
 	var idx := 0
 	if GameManager.test_mode:
 		idx = int(GameManager.test_choices.get(cid, 0))
