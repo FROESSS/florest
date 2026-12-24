@@ -67,7 +67,7 @@ jobs:
           Write-Host "Importação concluída (código $exitCode)"
           if ($exitCode -ne 0) { throw "Importação de recursos falhou (código $exitCode)" }
 
-      - name: Verificação estática (todos os scripts compilam) e testes automatizados
+      - name: Carregamento dos scripts usados pelo runner e testes automatizados
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
