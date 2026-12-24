@@ -93,7 +93,13 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Testes de regressão adicionados para dano inválido e definições de puzzle malformadas.
 - [x] SettingsManager normaliza volumes e velocidades não finitos, limita faixas válidas e garante que correr não fique mais lento que caminhar; teste de regressão adicionado.
 - [x] Validação de puzzles também exige códigos não negativos, identificadores de ordenação textuais e valores de interruptores inteiros 0/1; regressões correspondentes adicionadas.
-\n### Bloqueios para declarar a reformulação concluída
+\n### Auditoria estática dos dados da campanha
+- [x] Os dez arquivos de Sessões 2–11 e o catálogo principal são JSON válido; os 100 capítulos da expansão têm metadados correspondentes, sem IDs repetidos ou referências de progressão quebradas (o marcador final `fim` é terminal).
+- [x] Os 106 ambientes da expansão têm sala inicial existente, dimensões/spawns válidos e 1.007 objetos com posições dentro dos limites declarados.
+- [x] As 85 definições de puzzles do jogo-base e da expansão passam a validação estática de estrutura, tipos e soluções.
+- [ ] Esta auditoria de dados não substitui o carregamento pelo Godot nem a execução da campanha; ambos continuam pendentes.
+
+### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
 - [ ] Revisar e testar a campanha completa em execução real e com jogadores.
