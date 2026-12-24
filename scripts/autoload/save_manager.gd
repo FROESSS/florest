@@ -91,6 +91,53 @@ func validate(d: Dictionary) -> String:
 		return "coordenadas inválidas"
 	if typeof(d.get("world", {})) != TYPE_DICTIONARY or typeof(d.get("player", {})) != TYPE_DICTIONARY:
 		return "estado do mundo/jogador inválido"
+
+	var world_state: Dictionary = d.get("world", {})
+	var holes_by_room = world_state.get("holes", {})
+	if not (holes_by_room is Dictionary):
+		return "registro de buracos inválido"
+	var total_holes := 0
+	for room_id in holes_by_room:
+		if not NarrativeManager.rooms_db.has(str(room_id)):
+			return "buracos referenciam sala inexistente"
+		var room_holes = holes_by_room[room_id]
+		if not (room_holes is Array) or room_holes.size() > 8:
+			return "quantidade de buracos inválida"
+		var room_spec: Dictionary = NarrativeManager.rooms_db[str(room_id)]
+		var room_size: Array = room_spec.get("size", [20, 14])
+		var seen_tiles := {}
+		for hole in room_holes:
+			if not (hole is Dictionary):
+				return "registro de buraco inválido"
+			var tile = hole.get("tile", null)
+			if not (tile is Array) or tile.size() != 2:
+				return "coordenada de buraco inválida"
+			for coordinate in tile:
+				if not _is_finite_number(coordinate) or float(coordinate) != floorf(float(coordinate)):
+					return "coordenada de buraco não inteira"
+			var tile_x := int(tile[0])
+			var tile_y := int(tile[1])
+			if tile_x < 1 or tile_y < 2 or tile_x > int(room_size[0]) - 2 or tile_y > int(room_size[1]) - 2:
+				return "buraco fora dos limites da sala"
+			var tile_key := "%d:%d" % [tile_x, tile_y]
+			if seen_tiles.has(tile_key):
+				return "buraco duplicado"
+			seen_tiles[tile_key] = true
+			total_holes += 1
+			if total_holes > 24:
+				return "limite global de buracos excedido"
+
+	var player_state: Dictionary = d.get("player", {})
+	if player_state.has("stamina") and (not _is_finite_number(player_state["stamina"]) or float(player_state["stamina"]) < 0.0 or float(player_state["stamina"]) > 100.0):
+		return "estamina inválida"
+	if player_state.has("wound") and (typeof(player_state["wound"]) != TYPE_INT or int(player_state["wound"]) < 0 or int(player_state["wound"]) > 3):
+		return "ferimento inválido"
+	if player_state.has("exhausted") and typeof(player_state["exhausted"]) != TYPE_BOOL:
+		return "estado de exaustão inválido"
+	if player_state.has("energy") and (not _is_finite_number(player_state["energy"]) or float(player_state["energy"]) < 0.0 or float(player_state["energy"]) > 100.0):
+		return "energia de evolução inválida"
+	if player_state.has("evo_selected") and (typeof(player_state["evo_selected"]) != TYPE_STRING or (str(player_state["evo_selected"]) != "" and str(player_state["evo_selected"]) not in EvolutionManager.ORDER)):
+		return "evolução selecionada inválida"
 	return ""
 
 func _read_json_dictionary(file_path: String) -> Dictionary:
