@@ -83,6 +83,10 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 		ambient_director.queue_free()
 		ambient_director = null
 	if room != null:
+		# queue_free() só remove a árvore no fim do frame; sincronize o estado
+		# antes de construir o novo Player para não carregar atributos defasados.
+		if player != null and is_instance_valid(player):
+			player._store()
 		room.queue_free()
 		room = null
 		player = null
