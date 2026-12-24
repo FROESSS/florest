@@ -254,6 +254,8 @@ func _test_cycle_and_accumulation() -> void:
 	# 2ª fuga: deve cavar
 	r2.position = room2.nav.center_of(Vector2i(18, 5))
 	r2._enter(Resident.S.STALK)
+	r2.store_persistent_state()
+	t.check(is_equal_approx(float(GameManager.world_state["resident"]["c3_tunel"]["cooldown_remaining"]), Resident.MIN_COOLDOWN), "salvar durante estado ativo concede janela mínima ao recarregar")
 	var holes_before := room2.holes.size()
 	r2.begin_retreat("luz")
 	t.check(r2.state == Resident.S.DIGGING, "2ª fuga: o Morador cava uma abertura")
