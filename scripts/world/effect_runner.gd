@@ -17,6 +17,9 @@ func _ready() -> void:
 func interact(obj: Interactable) -> void:
 	if busy:
 		return
+	if obj == null or not is_instance_valid(obj):
+		push_warning("Interação ignorada: objeto inválido.")
+		return
 	var spec: Dictionary = obj.spec
 	if spec.get("push", false):
 		game.push_object(obj)
@@ -29,11 +32,14 @@ func interact(obj: Interactable) -> void:
 	current_obj = obj
 	_pause(true)
 	game.player.play_interact()
-	var req: Dictionary = spec.get("requires", {})
+	var raw_requirements = spec.get("requires", {})
+	var req: Dictionary = raw_requirements if raw_requirements is Dictionary else {}
+	if not raw_requirements is Dictionary:
+		push_warning("Interação %s: requisitos inválidos; ação bloqueada." % obj.uid)
 	var effects: Array = _effects_of(spec)
 	var once: bool = bool(spec.get("once", _default_once(effects)))
 	var done_flag := "done_" + obj.uid
-	if not req.is_empty() and not NarrativeManager.check(req):
+	if not raw_requirements is Dictionary or (not req.is_empty() and not NarrativeManager.check(req)):
 		AudioManager.play_sfx("door_locked" if spec.has("door") else "error", -4.0)
 		await run([{"text": spec.get("locked_text", GENERIC_LOCKED)}])
 	elif once and NarrativeManager.has_flag(done_flag):
@@ -52,10 +58,14 @@ func interact(obj: Interactable) -> void:
 func run_trigger(trig: Dictionary, flag_id: String) -> void:
 	if busy:
 		return
+	var effects = trig.get("effects", [])
+	if not effects is Array:
+		push_warning("Gatilho ignorado: efeitos devem ser uma lista.")
+		return
 	busy = true
 	_pause(true)
 	NarrativeManager.set_flag(flag_id, true)
-	await run(trig.get("effects", []))
+	await run(effects)
 	_pause(false)
 	busy = false
 	_autosave()
@@ -78,10 +88,17 @@ func _default_once(effects: Array) -> bool:
 func _effects_of(spec: Dictionary) -> Array:
 	var out: Array = []
 	if spec.has("door"):
-		var d: Dictionary = spec["door"]
-		out.append({"sfx": "door_open"})
-		out.append({"goto": {"room": d["to"], "spawn": d.get("spawn", "")}})
-	out.append_array(spec.get("effects", []))
+		var door = spec["door"]
+		if door is Dictionary and typeof(door.get("to", null)) == TYPE_STRING and not str(door["to"]).is_empty():
+			out.append({"sfx": "door_open"})
+			out.append({"goto": {"room": door["to"], "spawn": door.get("spawn", "")}})
+		else:
+			push_warning("Porta ignorada: definição de destino inválida.")
+	var raw_effects = spec.get("effects", [])
+	if raw_effects is Array:
+		out.append_array(raw_effects)
+	else:
+		push_warning("Interação ignorada: campo effects não é uma lista.")
 	return out
 
 # ---------- Execução ----------
