@@ -60,7 +60,7 @@ func _is_valid_definition(data: Dictionary) -> bool:
 		"code":
 			var count := int(data.get("digits", 0))
 			var solution := str(data.get("solution", ""))
-			return count >= 1 and count <= 8 and solution.length() == count and solution.is_valid_int()
+			return count >= 1 and count <= 8 and solution.length() == count and solution.is_valid_int() and int(solution) >= 0
 		"order":
 			var items = data.get("items", null)
 			var solution = data.get("solution", null)
@@ -73,7 +73,9 @@ func _is_valid_definition(data: Dictionary) -> bool:
 				ids.append(str(item["id"]))
 			var expected: Array[String] = []
 			for value in solution:
-				expected.append(str(value))
+				if typeof(value) != TYPE_STRING:
+					return false
+				expected.append(value)
 			var unique := {}
 			for id in ids:
 				if unique.has(id):
@@ -88,7 +90,7 @@ func _is_valid_definition(data: Dictionary) -> bool:
 			if not (labels is Array) or not (solution is Array) or labels.is_empty() or labels.size() > 8 or solution.size() != labels.size():
 				return false
 			for i in labels.size():
-				if str(labels[i]).is_empty() or int(solution[i]) not in [0, 1]:
+				if str(labels[i]).is_empty() or typeof(solution[i]) != TYPE_INT or solution[i] not in [0, 1]:
 					return false
 			return true
 		_:
