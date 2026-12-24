@@ -84,6 +84,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 \n- [x] InventoryManager rejeita IDs vazios/inexistentes e garante limite mínimo positivo para itens empilháveis; testes de regressão adicionados.
 \n- [x] SaveManager valida também estamina, ferimentos, exaustão, energia/evolução selecionada e a estrutura/limites dos buracos persistentes do mundo; testes de regressão adicionados.
 - [x] NarrativeManager agora rejeita raízes e registros de catálogo com tipos incorretos, valida os objetos de salas/capítulos antes de mesclá-los e registra a origem dos dados inválidos em `load_errors`; testes isolados adicionados para catálogos malformados.
+- [x] IA da Cuidadora reinicia corretamente a proteção de captura ao iniciar uma nova perseguição; regressão coberta na suíte de IA.
+- [x] Morador no modo bloqueador só abandona o corredor quando existe rota válida até o ruído de atração; ruídos fora da navegação não removem mais a colisão; regressão adicionada.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
