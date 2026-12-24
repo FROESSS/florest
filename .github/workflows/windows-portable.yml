@@ -3,6 +3,8 @@ name: Windows Portable
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
 
@@ -57,12 +59,16 @@ jobs:
       - name: Importar recursos do projeto
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           & $env:GODOT --headless --path . --import
-          Write-Host "Importação concluída (código $LASTEXITCODE)"
+          $exitCode = $LASTEXITCODE
+          Write-Host "Importação concluída (código $exitCode)"
+          if ($exitCode -ne 0) { throw "Importação de recursos falhou (código $exitCode)" }
 
       - name: Verificação estática (todos os scripts compilam) e testes automatizados
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           $out = & $env:GODOT --headless --path . res://tests/TestRunner.tscn 2>&1 | Out-String
           Write-Host $out
           if ($LASTEXITCODE -ne 0) { throw "Testes automatizados falharam (código $LASTEXITCODE)" }
