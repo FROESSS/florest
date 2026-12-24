@@ -10,12 +10,24 @@ func _caretaker(arena: Dictionary, tile: Vector2i, patrol: Array) -> Caretaker:
 
 func run() -> void:
 	Engine.time_scale = 4.0
+	await _test_navigation_bounds()
 	await _test_patrol_noise_search_return()
 	await _test_vision_chase_capture()
 	await _test_hiding_rules()
 	await _test_repeated_noise_escalates()
 	await _test_resident()
 	Engine.time_scale = 1.0
+
+func _test_navigation_bounds() -> void:
+	var a := await TestHelpers.make_arena(self, "c1_corredor", Vector2i(4, 6))
+	var nav: RoomNav = a["room"].nav
+	var inside := nav.center_of(Vector2i(4, 6))
+	t.check(nav.find_path(inside, Vector2(-1000.0, -1000.0)).is_empty(), "navegação rejeita destino muito fora da sala")
+	t.check(nav.find_path(inside, Vector2(nav.w * RoomNav.T + 8.0, inside.y)).is_empty(), "navegação rejeita destino além da borda direita")
+	t.check(nav.find_path(Vector2(-8.0, inside.y), inside).is_empty(), "navegação rejeita origem fora da sala")
+	a["room"].queue_free()
+	a["player"].queue_free()
+	await get_tree().process_frame
 
 func _test_patrol_noise_search_return() -> void:
 	var a := await TestHelpers.make_arena(self, "c1_corredor", Vector2i(37, 8))
