@@ -87,13 +87,24 @@ func _effects_of(spec: Dictionary) -> Array:
 # ---------- Execução ----------
 
 func run(effects: Array) -> void:
-	for e in effects:
-		if e is Dictionary:
-			await _run_one(e)
+	for i in effects.size():
+		var effect = effects[i]
+		if not effect is Dictionary:
+			push_warning("Efeito narrativo ignorado: entrada inválida no índice %d." % i)
+			continue
+		await _run_one(effect)
 
 func _run_one(e: Dictionary) -> void:
 	if e.has("if"):
-		var branch: Array = e.get("then", []) if NarrativeManager.check(e["if"]) else e.get("else", [])
+		if not e["if"] is Dictionary:
+			push_warning("Efeito condicional ignorado: 'if' deve ser um objeto.")
+			return
+		var then_effects = e.get("then", [])
+		var else_effects = e.get("else", [])
+		if not then_effects is Array or not else_effects is Array:
+			push_warning("Efeito condicional ignorado: 'then' e 'else' devem ser listas.")
+			return
+		var branch: Array = then_effects if NarrativeManager.check(e["if"]) else else_effects
 		await run(branch)
 		return
 	if e.has("text"):
