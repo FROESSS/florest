@@ -22,12 +22,25 @@ func _test_graphics_refinement() -> void:
 	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
 	_test_graphics_refinement()
+	_test_audio_invalid_names()
 	_test_evolution_validation()
 	_test_final_choice_index_validation()
 	await _test_effect_input_guards()
 	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
+
+func _test_audio_invalid_names() -> void:
+	var previous_ambient := AudioManager._current_ambient
+	t.check(AudioManager.get_stream("__unknown_audio_test__") == null, "catálogo de áudio rejeita sons desconhecidos")
+	var host := Node.new()
+	add_child(host)
+	var positional := AudioManager.play_at("__unknown_audio_test__", Vector2.ZERO, 0.0, "", host)
+	t.check(positional == null and host.get_child_count() == 0, "som posicional inválido não cria player sem stream")
+	AudioManager.set_ambient("__unknown_audio_test__")
+	t.check(AudioManager._current_ambient == previous_ambient, "som ambiente inválido não substitui o ambiente atual")
+	host.queue_free()
+	await get_tree().process_frame
 
 func _test_final_choice_index_validation() -> void:
 	var runner := EffectRunner.new()
