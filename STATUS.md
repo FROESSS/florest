@@ -150,3 +150,6 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Registros antigos, inválidos ou que cortariam rotas são ignorados e removidos do estado em memória, sem bloquear a sala.
 - [x] Teste de regressão cobre uma abertura que isolaria o corredor do refeitório e confirma que os spawns continuam conectados.
 - [ ] A nova restauração ainda precisa ser executada no Godot 4.4.1 para validação de runtime.
+
+- [x] Novo jogo limpa também estado residual de sessão, multiplicador de velocidade da IA, posição pendente, contadores e dados auxiliares usados pelos testes.
+- [x] Modelo de persistência documentado: estados momentâneos das máquinas de IA reiniciam ao reconstruir a sala; contador de fugas do Morador, buracos e posições de objetos empurrados são persistidos.
