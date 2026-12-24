@@ -14,6 +14,7 @@ var toggles: Array[Button] = []
 var order_buttons: Dictionary = {}
 var _kind: String = ""
 var _done: bool = false
+var _resolving: bool = false
 
 func _ready() -> void:
 	layer = 40
@@ -40,7 +41,8 @@ func _input(event: InputEvent) -> void:
 
 func open(puzzle_id: String) -> bool:
 	def = NarrativeManager.puzzles_db.get(puzzle_id, {})
-	if def.is_empty():
+	if def.is_empty() or not _is_valid_definition(def):
+		push_warning("Puzzle ignorado por definição inválida: " + puzzle_id)
 		return false
 	if GameManager.test_mode:
 		return bool(GameManager.test_puzzle_answers.get(puzzle_id, true))
@@ -52,6 +54,41 @@ func open(puzzle_id: String) -> bool:
 		c.queue_free()
 	return res
 
+func _is_valid_definition(data: Dictionary) -> bool:
+	var kind := str(data.get("type", "code"))
+	match kind:
+		"code":
+			var count := int(data.get("digits", 0))
+			var solution := str(data.get("solution", ""))
+			return count >= 1 and count <= 8 and solution.length() == count and solution.is_valid_int()
+		"order":
+			var items = data.get("items", null)
+			var solution = data.get("solution", null)
+			if not (items is Array) or not (solution is Array) or items.size() < 2 or items.size() > 8 or solution.size() != items.size():
+				return false
+			var ids: Array[String] = []
+			for item in items:
+				if not (item is Dictionary) or str(item.get("id", "")).is_empty() or str(item.get("label", "")).is_empty():
+					return false
+				ids.append(str(item["id"]))
+			var expected: Array[String] = []
+			for value in solution:
+				expected.append(str(value))
+			ids.sort()
+			expected.sort()
+			return ids.size() == ids.duplicate().size() and ids == expected
+		"toggles":
+			var labels = data.get("labels", null)
+			var solution = data.get("solution", null)
+			if not (labels is Array) or not (solution is Array) or labels.is_empty() or labels.size() > 8 or solution.size() != labels.size():
+				return false
+			for i in labels.size():
+				if str(labels[i]).is_empty() or int(solution[i]) not in [0, 1]:
+					return false
+			return true
+		_:
+			return false
+
 func _finish(ok: bool) -> void:
 	if _done:
 		return
@@ -60,6 +97,7 @@ func _finish(ok: bool) -> void:
 
 func _build() -> void:
 	_done = false
+	_resolving = false
 	for c in get_children():
 		c.queue_free()
 	digits.clear()
@@ -207,6 +245,9 @@ func _check_toggles() -> void:
 	_success()
 
 func _success() -> void:
+	if _done or _resolving:
+		return
+	_resolving = true
 	msg.text = LocalizationManager.t("puzzle.solved")
 	msg.add_theme_color_override("font_color", Color("a8e0a0"))
 	AudioManager.play_sfx("confirm")
@@ -214,6 +255,8 @@ func _success() -> void:
 	_finish(true)
 
 func _fail() -> void:
+	if _done or _resolving:
+		return
 	msg.text = LocalizationManager.t("puzzle.wrong")
 	AudioManager.play_sfx("error")
 	if not SettingsManager.reduce_shake:
