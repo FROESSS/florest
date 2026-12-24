@@ -43,6 +43,9 @@ func run() -> void:
 	primary.close()
 	t.check(not SaveManager.read_slot("slot3").is_empty(), "backup válido recupera slot com arquivo principal corrompido")
 	t.check(SaveManager.load_slot("slot3"), "slot recuperado pelo backup pode ser carregado")
+	# Salvar sobre um principal corrompido não pode destruir o backup recuperável.
+	t.check(SaveManager.save_to("slot3"), "salva normalmente após recuperar dados do backup")
+	t.check(SaveManager._is_valid_save_file(SaveManager.path_for("slot3") + ".bak"), "backup anterior válido é preservado ao substituir principal corrompido")
 	# arquivo corrompido
 	var f := FileAccess.open(SaveManager.path_for("slot2"), FileAccess.WRITE)
 	f.store_string("{isto não é json")
