@@ -24,6 +24,7 @@ func run() -> void:
 	_test_graphics_refinement()
 	_test_evolution_validation()
 	_test_final_choice_index_validation()
+	await _test_effect_input_guards()
 	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
@@ -35,6 +36,15 @@ func _test_final_choice_index_validation() -> void:
 	t.check(not runner._is_valid_option_index(-1, options), "escolha final rejeita índice negativo")
 	t.check(not runner._is_valid_option_index(1, options), "escolha final rejeita índice fora dos limites")
 	t.check(not runner._is_valid_option_index(0, []), "escolha final rejeita lista vazia")
+	runner.free()
+
+func _test_effect_input_guards() -> void:
+	var runner := EffectRunner.new()
+	t.check(runner._effects_of({"door": "inválida", "effects": "inválidos"}).is_empty(), "interação rejeita porta e efeitos malformados")
+	var trigger_flag := "__trigger_invalid_effects_test__"
+	await runner.run_trigger({"effects": "inválidos"}, trigger_flag)
+	t.check(not NarrativeManager.has_flag(trigger_flag), "gatilho inválido não altera flags")
+	runner.interact(null)
 	runner.free()
 
 func _test_evolution_validation() -> void:
