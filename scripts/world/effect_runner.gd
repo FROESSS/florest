@@ -62,10 +62,11 @@ func run_trigger(trig: Dictionary, flag_id: String) -> void:
 	if not effects is Array:
 		push_warning("Gatilho ignorado: efeitos devem ser uma lista.")
 		return
+	var valid_effects: Array = effects
 	busy = true
 	_pause(true)
 	NarrativeManager.set_flag(flag_id, true)
-	await run(effects)
+	await run(valid_effects)
 	_pause(false)
 	busy = false
 	_autosave()
