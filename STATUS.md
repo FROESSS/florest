@@ -1,6 +1,6 @@
 # STATUS (atualizado a cada etapa)
 
-Base: v1.0.0 publicada. Esta rodada: correção/expansão (prompt de aperfeiçoamento). Testes: `godot --headless --path . res://tests/TestRunner.tscn`.
+Base de código: v2.0.0 declarada no projeto. Esta página contém histórico de etapas anteriores; os resultados de testes nela registrados são históricos e não substituem uma execução atual. A validação da revisão corrente deve ser feita com `godot --headless --path . res://tests/TestRunner.tscn`.
 
 ## Etapas
 - [x] E1 Diagnóstico (ver histórico da conversa)
@@ -59,3 +59,26 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Quatro novas camadas Foley sintetizadas: metal rangendo, gotejamento de cano, rádio estático e tecido.
 - [x] Diretor de atmosfera ampliado com eventos posicionais de metal, gotejamento e rádio.
 - [ ] Importação, suíte automatizada e exportação Windows pendentes: computador X99-PC estava offline durante esta rodada; não declarar build 2.1 validada até executar Godot 4.4.1.
+
+
+## Revisão técnica completa — dezembro de 2026
+
+### Concluído nesta revisão remota
+- [x] Auditoria estática da árvore do repositório e dos principais sistemas.
+- [x] Reforço do SaveManager: validação de tipos internos, números finitos, tempo, posição, modo de campanha e nomes de slot permitidos.
+- [x] Salvamento com arquivo temporário verificado, cópia de backup verificada, substituição com possibilidade de restauração e preservação do backup em caso de falha.
+- [x] Testes adicionais para recuperação por backup, validação dos elementos internos e rejeição de slot inválido.
+- [x] Workflow configurado para executar em pushes na main; falha explícita quando a importação do Godot retorna erro.
+- [x] Limpeza de cinco arquivos Python bytecode versionados e atualização do .gitignore.
+- [x] README, GDD, plano de testes e auditoria da campanha atualizados para distinguir estado documentado de validação efetiva.
+
+### Bloqueios para declarar a reformulação concluída
+- [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
+- [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
+- [ ] Revisar e testar a campanha completa em execução real e com jogadores.
+- [ ] Finalizar direção artística e animações; a arte atual continua procedural.
+- [ ] Finalizar trilha, efeitos e avaliação humana do áudio.
+- [ ] Validar gamepad físico, acessibilidade e diferentes resoluções.
+- [ ] Fazer profiling, otimização, exportação Windows e smoke test em hardware real.
+
+**Limitação operacional:** o computador X99-PC conectado ao Desktop Commander estava offline durante esta revisão. As alterações foram feitas pela integração GitHub; não foi possível executar Godot, abrir o jogo, renderizar capturas, ouvir o áudio ou fazer playtest. Portanto, a reformulação completa permanece em andamento e não deve ser marcada como pronta.
