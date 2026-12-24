@@ -66,14 +66,24 @@ func run() -> void:
 			var oid := str(o.get("id", ""))
 			t.check(oid != "" and not ids.has(oid), "%s: id de objeto único '%s'" % [rid, oid])
 			ids[oid] = true
-			_check_effects(rid, o.get("effects", []))
-			_check_cond(rid, o.get("requires", {}))
+			var raw_object_effects = o.get("effects", [])
+			t.check(raw_object_effects is Array, "%s/%s: effects é uma lista" % [rid, oid])
+			if raw_object_effects is Array:
+				_check_effects(rid, raw_object_effects)
+			var raw_object_requires = o.get("requires", {})
+			t.check(raw_object_requires is Dictionary, "%s/%s: requires é um objeto" % [rid, oid])
+			if raw_object_requires is Dictionary:
+				_check_cond(rid, raw_object_requires)
 			if o.has("door"):
-				var d: Dictionary = o["door"]
-				var dest: Dictionary = NarrativeManager.rooms_db.get(str(d["to"]), {})
-				t.check(not dest.is_empty(), "%s/%s: destino da porta existe (%s)" % [rid, oid, d["to"]])
-				if not dest.is_empty() and str(d.get("spawn", "")) != "":
-					t.check(dest.get("spawns", {}).has(d["spawn"]), "%s/%s: spawn '%s' existe em %s" % [rid, oid, d["spawn"], d["to"]])
+				var d = o["door"]
+				var valid_door := d is Dictionary and typeof(d.get("to", null)) == TYPE_STRING and not str(d.get("to", "")).is_empty()
+				t.check(valid_door, "%s/%s: definição de porta tem destino textual" % [rid, oid])
+				if valid_door:
+					var dest: Dictionary = NarrativeManager.rooms_db.get(d["to"], {})
+					t.check(not dest.is_empty(), "%s/%s: destino da porta existe (%s)" % [rid, oid, d["to"]])
+					if not dest.is_empty() and d.has("spawn") and str(d["spawn"]) != "":
+						var dest_spawns = dest.get("spawns", {})
+						t.check(dest_spawns is Dictionary and dest_spawns.has(d["spawn"]), "%s/%s: spawn '%s' existe em %s" % [rid, oid, d["spawn"], d["to"]])
 		for tr in spec.get("triggers", []):
 			_check_effects(rid, tr.get("effects", []))
 		for e in spec.get("clara_talk", []):
