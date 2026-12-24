@@ -46,8 +46,35 @@ func run() -> void:
 		t.check(NarrativeManager.cutscenes_db.has("ending_" + e), "cutscene do final " + e)
 
 func _check_cond(where: String, c: Dictionary) -> void:
-	for i in c.get("items", []):
-		t.check(NarrativeManager.items_db.has(str(i)), "%s: item '%s' existe" % [where, i])
+	for key in ["flags", "not_flags", "any_flags"]:
+		if not c.has(key):
+			continue
+		var values = c[key]
+		t.check(values is Array, "%s: condição '%s' é uma lista" % [where, key])
+		if values is Array:
+			for value in values:
+				t.check(typeof(value) == TYPE_STRING and not str(value).is_empty(), "%s: condição '%s' contém identificador válido" % [where, key])
+	for key in ["items", "not_items"]:
+		if not c.has(key):
+			continue
+		var items = c[key]
+		t.check(items is Array, "%s: condição '%s' é uma lista" % [where, key])
+		if items is Array:
+			for item in items:
+				t.check(NarrativeManager.items_db.has(str(item)), "%s: item '%s' existe na condição '%s'" % [where, item, key])
+	if c.has("counter"):
+		var counters = c["counter"]
+		t.check(counters is Dictionary, "%s: condição counter é um objeto" % where)
+		if counters is Dictionary:
+			for counter_id in counters:
+				var minimum = counters[counter_id]
+				t.check(typeof(minimum) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(minimum)) and float(minimum) >= 0.0, "%s: contador '%s' tem limite válido" % [where, counter_id])
+	if c.has("memories_min"):
+		var memory_min = c["memories_min"]
+		t.check(typeof(memory_min) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(memory_min)) and float(memory_min) >= 0.0 and float(memory_min) <= NarrativeManager.memories_db.size(), "%s: memories_min está dentro do catálogo" % where)
+	if c.has("chapter_min"):
+		var chapter_min = c["chapter_min"]
+		t.check(typeof(chapter_min) == TYPE_INT and NarrativeManager.chapters_db.has(int(chapter_min)), "%s: chapter_min referencia capítulo existente" % where)
 
 func _check_effects(where: String, effects: Array) -> void:
 	for e in effects:
