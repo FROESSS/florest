@@ -396,11 +396,9 @@ func store_persistent_state() -> void:
 	var d := _res_state()
 	if state == S.DORMANT:
 		d["cooldown_remaining"] = maxf(0.0, -dormant_timer)
-	elif state == S.RETREAT or state == S.DIGGING:
-		# Ao recarregar, a fuga transitória termina; mantém a proteção mínima.
-		d["cooldown_remaining"] = MIN_COOLDOWN
 	else:
-		d["cooldown_remaining"] = 0.0
+		# Ao recarregar, a IA hunter volta a DORMANT; mantém a janela de proteção.
+		d["cooldown_remaining"] = MIN_COOLDOWN
 
 func begin_retreat(reason: String) -> void:
 	retreats += 1
