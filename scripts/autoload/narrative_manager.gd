@@ -267,6 +267,25 @@ func _is_string_list(value: Variant) -> bool:
 			return false
 	return true
 
+func is_valid_choice_definition(definition: Dictionary) -> bool:
+	if typeof(definition.get("prompt", "")) != TYPE_STRING:
+		return false
+	if typeof(definition.get("repeatable", false)) != TYPE_BOOL:
+		return false
+	var options = definition.get("options", null)
+	if not options is Array or options.is_empty() or options.size() > 16:
+		return false
+	for option in options:
+		if not option is Dictionary:
+			return false
+		if typeof(option.get("text", null)) != TYPE_STRING or str(option.get("text", "")).strip_edges().is_empty():
+			return false
+		if not option.get("requires", {}) is Dictionary:
+			return false
+		if not option.get("effects", []) is Array:
+			return false
+	return true
+
 func check(cond: Dictionary) -> bool:
 	if cond.is_empty():
 		return true
