@@ -51,7 +51,7 @@ func run() -> void:
 				if not barrier is Dictionary:
 					continue
 				var rect = barrier.get("rect", null)
-				var valid_barrier_rect := rect is Array and rect.size() == 4 and rect.all(func(v): return typeof(v) == TYPE_INT) and rect[2] > 0 and rect[3] > 0
+				var valid_barrier_rect := rect is Array and rect.size() == 4 and rect.all(func(v): return typeof(v) == TYPE_INT) and valid_room_size and rect[0] >= 0 and rect[1] >= 0 and rect[2] > 0 and rect[3] > 0 and rect[0] + rect[2] <= room_size[0] and rect[1] + rect[3] <= room_size[1]
 				t.check(valid_barrier_rect, "%s: barreira tem retângulo positivo de inteiros" % rid)
 				for condition_key in ["removed_if", "visible_if"]:
 					if barrier.has(condition_key):
@@ -78,7 +78,7 @@ func run() -> void:
 				if not zone is Dictionary:
 					continue
 				var zone_rect = zone.get("rect", null)
-				t.check(zone_rect is Array and zone_rect.size() == 4 and zone_rect.all(func(v): return typeof(v) == TYPE_INT) and zone_rect[2] > 0 and zone_rect[3] > 0, "%s: zona de efeito tem retângulo positivo" % rid)
+				t.check(zone_rect is Array and zone_rect.size() == 4 and zone_rect.all(func(v): return typeof(v) == TYPE_INT) and valid_room_size and zone_rect[0] >= 0 and zone_rect[1] >= 0 and zone_rect[2] > 0 and zone_rect[3] > 0 and zone_rect[0] + zone_rect[2] <= room_size[0] and zone_rect[1] + zone_rect[3] <= room_size[1], "%s: zona de efeito tem retângulo positivo" % rid)
 				if zone.has("clears_if"):
 					t.check(zone["clears_if"] is Dictionary, "%s: clears_if da zona é objeto" % rid)
 					if zone["clears_if"] is Dictionary:
@@ -118,7 +118,7 @@ func run() -> void:
 				t.check(not trigger_id.is_empty() and not trigger_ids.has(trigger_id), "%s: ID de gatilho único" % rid)
 				trigger_ids[trigger_id] = true
 				var trigger_rect = tr.get("rect", null)
-				t.check(trigger_rect is Array and trigger_rect.size() == 4 and trigger_rect.all(func(v): return typeof(v) == TYPE_INT) and trigger_rect[2] > 0 and trigger_rect[3] > 0, "%s/%s: retângulo de gatilho válido" % [rid, trigger_id])
+				t.check(trigger_rect is Array and trigger_rect.size() == 4 and trigger_rect.all(func(v): return typeof(v) == TYPE_INT) and valid_room_size and trigger_rect[0] >= 0 and trigger_rect[1] >= 0 and trigger_rect[2] > 0 and trigger_rect[3] > 0 and trigger_rect[0] + trigger_rect[2] <= room_size[0] and trigger_rect[1] + trigger_rect[3] <= room_size[1], "%s/%s: retângulo de gatilho válido" % [rid, trigger_id])
 				if tr.has("once"):
 					t.check(typeof(tr["once"]) == TYPE_BOOL, "%s/%s: once é booleano" % [rid, trigger_id])
 				var trigger_conditions = tr.get("conditions", {})
