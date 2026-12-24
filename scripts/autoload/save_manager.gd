@@ -162,6 +162,61 @@ func validate(d: Dictionary) -> String:
 			if total_holes > 24:
 				return "limite global de buracos excedido"
 
+	# O estado do mundo também é entrada persistida: valide cada subsistema antes
+	# que Interactable/Resident usem os dados durante a construção da sala.
+	var deaths = world_state.get("deaths", 0)
+	if typeof(deaths) != TYPE_INT or int(deaths) < 0:
+		return "contador de mortes inválido"
+
+	var pushed = world_state.get("pushed", {})
+	if not (pushed is Dictionary):
+		return "registro de objetos empurrados inválido"
+	for uid in pushed:
+		if typeof(uid) != TYPE_STRING:
+			return "identificador de objeto empurrado inválido"
+		var parts: PackedStringArray = str(uid).split(":")
+		if parts.size() != 2 or parts[0] == "" or parts[1] == "":
+			return "identificador de objeto empurrado inválido"
+		if not NarrativeManager.rooms_db.has(parts[0]):
+			return "objeto empurrado referencia sala inexistente"
+		var pushed_room: Dictionary = NarrativeManager.rooms_db[parts[0]]
+		var pushed_spec: Dictionary = {}
+		for object_spec in pushed_room.get("objects", []):
+			if object_spec is Dictionary and str(object_spec.get("id", "")) == parts[1]:
+				pushed_spec = object_spec
+				break
+		if pushed_spec.is_empty() or not bool(pushed_spec.get("push", false)):
+			return "objeto empurrado inexistente ou não empurrável"
+		var pushed_tile = pushed[uid]
+		if not (pushed_tile is Array) or pushed_tile.size() != 2:
+			return "posição de objeto empurrado inválida"
+		if typeof(pushed_tile[0]) != TYPE_INT or typeof(pushed_tile[1]) != TYPE_INT:
+			return "coordenadas de objeto empurrado não inteiras"
+		var pushed_size: Array = pushed_spec.get("size", [1, 1])
+		var pushed_room_size: Array = pushed_room.get("size", [20, 14])
+		var px := int(pushed_tile[0])
+		var py := int(pushed_tile[1])
+		if px < 1 or py < 2 or px + int(pushed_size[0]) > int(pushed_room_size[0]) - 1 or py + int(pushed_size[1]) > int(pushed_room_size[1]) - 1:
+			return "objeto empurrado fora dos limites da sala"
+
+	var resident_states = world_state.get("resident", {})
+	if not (resident_states is Dictionary):
+		return "registro persistente do Morador inválido"
+	for resident_room_id in resident_states:
+		if typeof(resident_room_id) != TYPE_STRING or not NarrativeManager.rooms_db.has(str(resident_room_id)):
+			return "estado do Morador referencia sala inexistente"
+		var resident_room: Dictionary = NarrativeManager.rooms_db[str(resident_room_id)]
+		var has_hunter := false
+		for enemy_spec in resident_room.get("enemies", []):
+			if enemy_spec is Dictionary and str(enemy_spec.get("type", "")) == "resident" and str(enemy_spec.get("mode", "hunter")) == "hunter":
+				has_hunter = true
+				break
+		if not has_hunter:
+			return "estado do Morador sem inimigo compatível"
+		var resident_state = resident_states[resident_room_id]
+		if not (resident_state is Dictionary) or typeof(resident_state.get("retreats", null)) != TYPE_INT or int(resident_state["retreats"]) < 0:
+			return "contador persistente de fugas inválido"
+
 	var player_state: Dictionary = d.get("player", {})
 	if player_state.has("stamina") and (not _is_finite_number(player_state["stamina"]) or float(player_state["stamina"]) < 0.0 or float(player_state["stamina"]) > 100.0):
 		return "estamina inválida"
