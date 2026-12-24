@@ -54,71 +54,108 @@ func _read_json(path: String) -> Variant:
 		load_errors.append("Arquivo ausente: " + path)
 		return null
 	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		load_errors.append("Não foi possível abrir: " + path)
+		return null
 	var txt := f.get_as_text()
+	f.close()
 	var parsed = JSON.parse_string(txt)
 	if parsed == null:
 		load_errors.append("JSON inválido: " + path)
 	return parsed
 
+func _as_dictionary(value: Variant, source: String) -> Dictionary:
+	if value is Dictionary:
+		return value
+	load_errors.append("Estrutura inválida (esperado objeto): " + source)
+	return {}
+
+func _merge_catalog(target: Dictionary, value: Variant, source: String) -> void:
+	var catalog := _as_dictionary(value, source)
+	for key in catalog:
+		if catalog[key] is Dictionary:
+			target[str(key)] = catalog[key]
+		else:
+			load_errors.append("Registro inválido em %s: %s" % [source, str(key)])
+
 func load_all() -> void:
 	load_errors.clear()
-	var it = _read_json(DATA_ITEMS)
-	if it is Dictionary:
-		items_db = it
-	var dc = _read_json(DATA_DOCS)
-	if dc is Dictionary:
-		docs_db = dc
-	var dl = _read_json(DATA_DIALOGUE)
-	if dl is Dictionary:
-		memories_db = dl.get("memories", {})
-		cutscenes_db = dl.get("cutscenes", {})
-		choices_db = dl.get("choices", {})
-	var pz = _read_json(DATA_PUZZLES)
-	if pz is Dictionary:
-		puzzles_db = pz
+	items_db.clear()
+	docs_db.clear()
+	memories_db.clear()
+	cutscenes_db.clear()
+	choices_db.clear()
+	puzzles_db.clear()
 	chapters_db.clear()
 	rooms_db.clear()
-	for p in CHAPTER_FILES:
-		var ch = _read_json(p)
-		if ch is Dictionary:
-			var num := int(ch.get("id", 0))
-			chapters_db[num] = ch
-			var rooms: Dictionary = ch.get("rooms", {})
-			for rid in rooms:
-				var spec: Dictionary = rooms[rid]
-				spec["chapter"] = num
-				spec["id"] = rid
-				rooms_db[rid] = spec
-	var cm = _read_json(CAMPAIGN_META)
-	if cm is Dictionary:
-		campaign_meta = cm
-	for p in CAMPAIGN_FILES:
-		var cf = _read_json(p)
-		if cf is Dictionary:
-			var chs: Dictionary = cf.get("chapters", {})
-			for key in chs:
-				var chd: Dictionary = chs[key]
-				var cnum := int(key)
-				chd["id"] = cnum
-				chapters_db[cnum] = chd
-				var crooms: Dictionary = chd.get("rooms", {})
-				for rid2 in crooms:
-					var sp: Dictionary = crooms[rid2]
-					sp["chapter"] = cnum
-					sp["id"] = rid2
-					rooms_db[rid2] = sp
-			for k in cf.get("puzzles", {}):
-				puzzles_db[k] = cf["puzzles"][k]
-			for k in cf.get("docs", {}):
-				docs_db[k] = cf["docs"][k]
-			for k in cf.get("items", {}):
-				items_db[k] = cf["items"][k]
-			for k in cf.get("memories", {}):
-				memories_db[k] = cf["memories"][k]
-			for k in cf.get("choices", {}):
-				choices_db[k] = cf["choices"][k]
-			for k in cf.get("cutscenes", {}):
-				cutscenes_db[k] = cf["cutscenes"][k]
+	campaign_meta.clear()
+
+	_merge_catalog(items_db, _read_json(DATA_ITEMS), DATA_ITEMS)
+	_merge_catalog(docs_db, _read_json(DATA_DOCS), DATA_DOCS)
+	_merge_catalog(puzzles_db, _read_json(DATA_PUZZLES), DATA_PUZZLES)
+
+	var dialogue := _as_dictionary(_read_json(DATA_DIALOGUE), DATA_DIALOGUE)
+	_merge_catalog(memories_db, dialogue.get("memories", {}), DATA_DIALOGUE + ":memories")
+	_merge_catalog(cutscenes_db, dialogue.get("cutscenes", {}), DATA_DIALOGUE + ":cutscenes")
+	_merge_catalog(choices_db, dialogue.get("choices", {}), DATA_DIALOGUE + ":choices")
+
+	for path in CHAPTER_FILES:
+		var chapter_data := _as_dictionary(_read_json(path), path)
+		if chapter_data.is_empty():
+			continue
+		var chapter_id := int(chapter_data.get("id", 0))
+		if chapter_id <= 0:
+			load_errors.append("ID de capítulo inválido: " + path)
+			continue
+		chapters_db[chapter_id] = chapter_data
+		var rooms := _as_dictionary(chapter_data.get("rooms", {}), path + ":rooms")
+		for room_id in rooms:
+			var room_spec = rooms[room_id]
+			if not room_spec is Dictionary:
+				load_errors.append("Sala inválida em %s: %s" % [path, str(room_id)])
+				continue
+			room_spec["chapter"] = chapter_id
+			room_spec["id"] = str(room_id)
+			rooms_db[str(room_id)] = room_spec
+
+	var campaign_catalog := _read_json(CAMPAIGN_META)
+	if campaign_catalog is Dictionary:
+		campaign_meta = campaign_catalog
+	else:
+		load_errors.append("Catálogo de campanha inválido: " + CAMPAIGN_META)
+
+	for path in CAMPAIGN_FILES:
+		var campaign_data := _as_dictionary(_read_json(path), path)
+		if campaign_data.is_empty():
+			continue
+		var campaign_chapters := _as_dictionary(campaign_data.get("chapters", {}), path + ":chapters")
+		for key in campaign_chapters:
+			var chapter_value = campaign_chapters[key]
+			if not chapter_value is Dictionary:
+				load_errors.append("Capítulo inválido em %s: %s" % [path, str(key)])
+				continue
+			var chapter_id := int(key)
+			if chapter_id <= 0:
+				load_errors.append("ID de capítulo inválido em %s: %s" % [path, str(key)])
+				continue
+			chapter_value["id"] = chapter_id
+			chapters_db[chapter_id] = chapter_value
+			var campaign_rooms := _as_dictionary(chapter_value.get("rooms", {}), path + ":chapters/" + str(key) + "/rooms")
+			for room_id in campaign_rooms:
+				var room_spec = campaign_rooms[room_id]
+				if not room_spec is Dictionary:
+					load_errors.append("Sala inválida em %s: %s" % [path, str(room_id)])
+					continue
+				room_spec["chapter"] = chapter_id
+				room_spec["id"] = str(room_id)
+				rooms_db[str(room_id)] = room_spec
+
+		_merge_catalog(puzzles_db, campaign_data.get("puzzles", {}), path + ":puzzles")
+		_merge_catalog(docs_db, campaign_data.get("docs", {}), path + ":docs")
+		_merge_catalog(items_db, campaign_data.get("items", {}), path + ":items")
+		_merge_catalog(memories_db, campaign_data.get("memories", {}), path + ":memories")
+		_merge_catalog(choices_db, campaign_data.get("choices", {}), path + ":choices")
+		_merge_catalog(cutscenes_db, campaign_data.get("cutscenes", {}), path + ":cutscenes")
 
 # ---------- Campanha ----------
 
@@ -222,37 +259,84 @@ func set_objective(text: String) -> void:
 
 # ---------- Condições ----------
 
+func _is_string_list(value: Variant) -> bool:
+	if not value is Array:
+		return false
+	for entry in value:
+		if typeof(entry) != TYPE_STRING or str(entry).is_empty():
+			return false
+	return true
+
+func is_valid_choice_definition(definition: Dictionary) -> bool:
+	if typeof(definition.get("prompt", "")) != TYPE_STRING:
+		return false
+	if typeof(definition.get("repeatable", false)) != TYPE_BOOL:
+		return false
+	var options = definition.get("options", null)
+	if not options is Array or options.is_empty() or options.size() > 16:
+		return false
+	for option in options:
+		if not option is Dictionary:
+			return false
+		if typeof(option.get("text", null)) != TYPE_STRING or str(option.get("text", "")).strip_edges().is_empty():
+			return false
+		if not option.get("requires", {}) is Dictionary:
+			return false
+		if not option.get("effects", []) is Array:
+			return false
+	return true
+
 func check(cond: Dictionary) -> bool:
 	if cond.is_empty():
 		return true
+	var allowed_keys := ["flags", "not_flags", "any_flags", "items", "not_items", "counter", "memories_min", "chapter_min"]
+	for key in cond:
+		if str(key) not in allowed_keys:
+			return false
+	for key in ["flags", "not_flags", "any_flags", "items", "not_items"]:
+		if cond.has(key) and not _is_string_list(cond[key]):
+			return false
 	for f in cond.get("flags", []):
-		if not has_flag(str(f)):
+		if not has_flag(f):
 			return false
 	for f in cond.get("not_flags", []):
-		if has_flag(str(f)):
+		if has_flag(f):
 			return false
 	var any_list: Array = cond.get("any_flags", [])
 	if not any_list.is_empty():
 		var ok := false
 		for f in any_list:
-			if has_flag(str(f)):
+			if has_flag(f):
 				ok = true
 		if not ok:
 			return false
 	for i in cond.get("items", []):
-		if not InventoryManager.has_item(str(i)):
+		if not InventoryManager.has_item(i):
 			return false
 	for i in cond.get("not_items", []):
-		if InventoryManager.has_item(str(i)):
+		if InventoryManager.has_item(i):
 			return false
-	var counters: Dictionary = cond.get("counter", {})
-	for c in counters:
-		if counter(c) < int(counters[c]):
+	if cond.has("counter"):
+		if not cond["counter"] is Dictionary:
 			return false
-	if cond.has("memories_min") and memory_count() < int(cond["memories_min"]):
-		return false
-	if cond.has("chapter_min") and GameManager.chapter < int(cond["chapter_min"]):
-		return false
+		for c in cond["counter"]:
+			var minimum = cond["counter"][c]
+			if typeof(minimum) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(minimum)) or float(minimum) < 0.0:
+				return false
+			if counter(str(c)) < float(minimum):
+				return false
+	if cond.has("memories_min"):
+		var memories_min = cond["memories_min"]
+		if typeof(memories_min) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(memories_min)) or float(memories_min) < 0.0:
+			return false
+		if memory_count() < float(memories_min):
+			return false
+	if cond.has("chapter_min"):
+		var chapter_min = cond["chapter_min"]
+		if typeof(chapter_min) != TYPE_INT or chapter_min < 1:
+			return false
+		if GameManager.chapter < chapter_min:
+			return false
 	return true
 
 # ---------- Finais ----------

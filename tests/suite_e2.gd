@@ -42,6 +42,7 @@ func run() -> void:
 	await _test_puzzle_states()
 	await _test_documents()
 	await _test_death_and_recovery()
+	await _test_room_transition_player_state()
 	await _test_save_v2()
 	_test_recovery_all_rooms()
 
@@ -136,6 +137,15 @@ func _test_death_and_recovery() -> void:
 	await _settle()
 	var d2 := Vector2(2 * 16 + 8, 17 * 16 + 8)
 	t.check(game.player.position.distance_to(d2) >= Recovery.MIN_SAFE_DIST and game.room.nav.is_free_point(game.player.position), "salão: retorno longe da Cuidadora")
+	await _end()
+
+func _test_room_transition_player_state() -> void:
+	await _start("c1_corredor")
+	game.player.stamina = 37.0
+	game.player.wound = 2
+	game.player.exhausted = true
+	await game.load_room("c1_dormitorio", "", false, false)
+	t.check(is_equal_approx(game.player.stamina, 37.0) and game.player.wound == 2 and game.player.exhausted, "transição de sala preserva estamina, ferimento e exaustão atuais")
 	await _end()
 
 func _test_save_v2() -> void:

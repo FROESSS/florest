@@ -19,9 +19,11 @@ func is_stack(id: String) -> bool:
 	return bool(NarrativeManager.items_db.get(id, {}).get("stack", false))
 
 func max_stack(id: String) -> int:
-	return int(NarrativeManager.items_db.get(id, {}).get("max", 1))
+	return maxi(1, int(NarrativeManager.items_db.get(id, {}).get("max", 1)))
 
 func add_item(id: String) -> bool:
+	if id.is_empty() or not NarrativeManager.items_db.has(id):
+		return false
 	if is_stack(id):
 		if count(id) >= max_stack(id):
 			return false

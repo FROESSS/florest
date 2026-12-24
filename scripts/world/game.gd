@@ -83,6 +83,13 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 		ambient_director.queue_free()
 		ambient_director = null
 	if room != null:
+		# queue_free() só remove a árvore no fim do frame; sincronize jogador e IA
+		# antes de remover a sala para que o autosave preserve seus estados persistentes.
+		if player != null and is_instance_valid(player):
+			player._store()
+		for enemy in room.enemies:
+			if is_instance_valid(enemy) and enemy is Resident:
+				enemy.store_persistent_state()
 		room.queue_free()
 		room = null
 		player = null
@@ -125,12 +132,13 @@ func load_room(room_id: String, spawn: String = "", use_pending: bool = false, f
 	ambient_director.setup(room, player)
 	AudioManager.set_ambient(str(room.spec.get("ambient_sound", "amb_house")))
 	hud.set_hidden(false)
-	changing_room = false
 	room_loaded.emit(room_id)
 	if fade and not GameManager.test_mode:
 		await SceneManager.fade_in(0.3)
 	if not GameManager.is_chased():
 		SaveManager.save_to("auto")
+	# Mantém o bloqueio durante fade-in e autosave para impedir cargas sobrepostas.
+	changing_room = false
 
 func _apply_camera_limits() -> void:
 	var ps := room.pixel_size()
@@ -386,8 +394,10 @@ func _on_captured(by: String) -> void:
 	GameManager.has_pending_pos = true
 	GameManager.deaths += 1
 	GameManager.world_state["deaths"] = GameManager.deaths
-	await load_room(GameManager.current_room, GameManager.last_spawn, true, false)
+	# Persiste a recuperação antes de criar o novo Player; queue_free() do antigo
+	# é adiado até o fim do frame e seu _exit_tree() não pode sobrescrever o save.
 	player.recover_after_death()
+	await load_room(GameManager.current_room, GameManager.last_spawn, true, false)
 	_capturing = false
 	await SceneManager.fade_in(0.5)
 	GameManager.toast.emit(LocalizationManager.t("game.captured"))

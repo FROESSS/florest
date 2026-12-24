@@ -14,6 +14,7 @@ var toggles: Array[Button] = []
 var order_buttons: Dictionary = {}
 var _kind: String = ""
 var _done: bool = false
+var _resolving: bool = false
 
 func _ready() -> void:
 	layer = 40
@@ -40,7 +41,8 @@ func _input(event: InputEvent) -> void:
 
 func open(puzzle_id: String) -> bool:
 	def = NarrativeManager.puzzles_db.get(puzzle_id, {})
-	if def.is_empty():
+	if def.is_empty() or not _is_valid_definition(def):
+		push_warning("Puzzle ignorado por definição inválida: " + puzzle_id)
 		return false
 	if GameManager.test_mode:
 		return bool(GameManager.test_puzzle_answers.get(puzzle_id, true))
@@ -52,6 +54,59 @@ func open(puzzle_id: String) -> bool:
 		c.queue_free()
 	return res
 
+func _is_valid_definition(data: Dictionary) -> bool:
+	if data.has("type") and typeof(data["type"]) != TYPE_STRING:
+		return false
+	var kind := str(data.get("type", "code"))
+	match kind:
+		"code":
+			var count = data.get("digits", null)
+			var solution = data.get("solution", null)
+			if typeof(count) != TYPE_INT or typeof(solution) != TYPE_STRING:
+				return false
+			if count < 1 or count > 8 or solution.length() != count:
+				return false
+			for character in solution:
+				if not "0123456789".contains(character):
+					return false
+			return true
+		"order":
+			var items = data.get("items", null)
+			var solution = data.get("solution", null)
+			if not (items is Array) or not (solution is Array) or items.size() < 2 or items.size() > 8 or solution.size() != items.size():
+				return false
+			var ids: Array[String] = []
+			for item in items:
+				if not (item is Dictionary) or typeof(item.get("id", null)) != TYPE_STRING or typeof(item.get("label", null)) != TYPE_STRING:
+					return false
+				if item["id"].strip_edges().is_empty() or item["label"].strip_edges().is_empty():
+					return false
+				ids.append(item["id"])
+			var expected: Array[String] = []
+			for value in solution:
+				if typeof(value) != TYPE_STRING or value.strip_edges().is_empty():
+					return false
+				expected.append(value)
+			var unique := {}
+			for id in ids:
+				if unique.has(id):
+					return false
+				unique[id] = true
+			ids.sort()
+			expected.sort()
+			return ids == expected
+		"toggles":
+			var labels = data.get("labels", null)
+			var solution = data.get("solution", null)
+			if not (labels is Array) or not (solution is Array) or labels.is_empty() or labels.size() > 8 or solution.size() != labels.size():
+				return false
+			for i in labels.size():
+				if typeof(labels[i]) != TYPE_STRING or labels[i].strip_edges().is_empty() or typeof(solution[i]) != TYPE_INT or solution[i] not in [0, 1]:
+					return false
+			return true
+		_:
+			return false
+
 func _finish(ok: bool) -> void:
 	if _done:
 		return
@@ -60,6 +115,7 @@ func _finish(ok: bool) -> void:
 
 func _build() -> void:
 	_done = false
+	_resolving = false
 	for c in get_children():
 		c.queue_free()
 	digits.clear()
@@ -207,6 +263,9 @@ func _check_toggles() -> void:
 	_success()
 
 func _success() -> void:
+	if _done or _resolving:
+		return
+	_resolving = true
 	msg.text = LocalizationManager.t("puzzle.solved")
 	msg.add_theme_color_override("font_color", Color("a8e0a0"))
 	AudioManager.play_sfx("confirm")
@@ -214,6 +273,8 @@ func _success() -> void:
 	_finish(true)
 
 func _fail() -> void:
+	if _done or _resolving:
+		return
 	msg.text = LocalizationManager.t("puzzle.wrong")
 	AudioManager.play_sfx("error")
 	if not SettingsManager.reduce_shake:

@@ -22,8 +22,77 @@ func _test_graphics_refinement() -> void:
 	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
 	_test_graphics_refinement()
+	_test_audio_invalid_names()
+	_test_evolution_validation()
+	_test_final_choice_index_validation()
+	await _test_effect_input_guards()
+	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
+
+func _test_audio_invalid_names() -> void:
+	var previous_ambient := AudioManager._current_ambient
+	t.check(AudioManager.get_stream("__unknown_audio_test__") == null, "catálogo de áudio rejeita sons desconhecidos")
+	var host := Node.new()
+	add_child(host)
+	var positional := AudioManager.play_at("__unknown_audio_test__", Vector2.ZERO, 0.0, "", host)
+	t.check(positional == null and host.get_child_count() == 0, "som posicional inválido não cria player sem stream")
+	AudioManager.set_ambient("__unknown_audio_test__")
+	t.check(AudioManager._current_ambient == previous_ambient, "som ambiente inválido não substitui o ambiente atual")
+	host.queue_free()
+	await get_tree().process_frame
+
+func _test_final_choice_index_validation() -> void:
+	var runner := EffectRunner.new()
+	var options: Array = [{"id": "liberdade"}]
+	t.check(runner._is_valid_option_index(0, options), "escolha final aceita índice válido")
+	t.check(not runner._is_valid_option_index(-1, options), "escolha final rejeita índice negativo")
+	t.check(not runner._is_valid_option_index(1, options), "escolha final rejeita índice fora dos limites")
+	t.check(not runner._is_valid_option_index(0, []), "escolha final rejeita lista vazia")
+	runner.free()
+
+func _test_effect_input_guards() -> void:
+	var runner := EffectRunner.new()
+	t.check(runner._effects_of({"door": "inválida", "effects": "inválidos"}).is_empty(), "interação rejeita porta e efeitos malformados")
+	var trigger_flag := "__trigger_invalid_effects_test__"
+	await runner.run_trigger({"effects": "inválidos"}, trigger_flag)
+	t.check(not NarrativeManager.has_flag(trigger_flag), "gatilho inválido não altera flags")
+	runner.interact(null)
+	runner.free()
+
+func _test_evolution_validation() -> void:
+	for id in EvolutionManager.ORDER:
+		t.check(EvolutionManager._is_valid_definition(id, EvolutionManager.defs.get(id, {})), "%s: definição de evolução válida" % id)
+	var valid: Dictionary = EvolutionManager.defs["impulso"].duplicate(true)
+	t.check(not EvolutionManager._is_valid_definition("impulso", {}), "evolução rejeita definição vazia")
+	var invalid := valid.duplicate(true)
+	invalid["cost"] = INF
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita custo não finito")
+	invalid = valid.duplicate(true)
+	invalid["min_session"] = 0
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita sessão mínima inválida")
+	invalid = valid.duplicate(true)
+	invalid["name"] = 12
+	t.check(not EvolutionManager._is_valid_definition("impulso", invalid), "evolução rejeita nome com tipo incorreto")
+	var old_energy = GameManager.player_state.get("energy", null)
+	EvolutionManager.set_energy(INF)
+	t.check(EvolutionManager.energy() == EvolutionManager.ENERGY_MAX, "energia não finita é normalizada")
+	GameManager.player_state["energy"] = "inválida"
+	t.check(EvolutionManager.energy() == EvolutionManager.ENERGY_MAX, "energia persistida com tipo inválido usa valor seguro")
+	if old_energy == null:
+		GameManager.player_state.erase("energy")
+	else:
+		GameManager.player_state["energy"] = old_energy
+
+func _test_scene_transition_guards() -> void:
+	var previous_room := GameManager.current_room
+	SceneManager.busy = true
+	var changed: bool = await SceneManager.change_scene(SceneManager.GAME_SCENE)
+	t.check(not changed, "transição concorrente é recusada sem trocar a cena")
+	var continued: bool = await SceneManager.continue_game("slot1")
+	t.check(not continued, "continuar jogo não carrega save durante outra transição")
+	t.check(GameManager.current_room == previous_room, "transição recusada preserva o estado atual")
+	SceneManager.busy = false
 
 func _test_controls_remapping() -> void:
 	var ui := ControlsUI.new()
@@ -68,6 +137,8 @@ func _test_inventory_flags() -> void:
 	InventoryManager.reset()
 	NarrativeManager.reset()
 	t.check(InventoryManager.add_item("lanterna"), "adiciona item")
+	t.check(not InventoryManager.add_item("item_inexistente"), "recusa item ausente do catálogo")
+	t.check(not InventoryManager.add_item(""), "recusa identificador vazio")
 	t.check(not InventoryManager.add_item("lanterna"), "item não duplica")
 	t.check(InventoryManager.has_item("lanterna"), "has_item")
 	t.check(InventoryManager.remove_item("lanterna") and not InventoryManager.has_item("lanterna"), "remove item")
@@ -86,6 +157,19 @@ func _test_inventory_flags() -> void:
 	NarrativeManager.reset()
 
 func _test_puzzle_definitions() -> void:
+	var puzzle_validator := PuzzleUI.new()
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 0, "solution": ""}), "puzzle rejeita código sem dígitos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": "3", "solution": "123"}), "puzzle rejeita quantidade de dígitos textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": 123}), "puzzle rejeita solução numérica não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": "1a2"}), "puzzle rejeita código com caracteres não numéricos")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": 1, "label": "A"}, {"id": "b", "label": "B"}], "solution": ["1", "b"]}), "puzzle rejeita ID de ordenação não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": 2}, {"id": "b", "label": "B"}], "solution": ["a", "b"]}), "puzzle rejeita rótulo de ordenação não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [1], "solution": [1]}), "puzzle rejeita rótulo de interruptor não textual")
+	t.check(not puzzle_validator._is_valid_definition({"type": "code", "digits": 3, "solution": "-12"}), "puzzle rejeita código numérico negativo")
+	t.check(not puzzle_validator._is_valid_definition({"type": "order", "items": [{"id": "a", "label": "A"}, {"id": "a", "label": "B"}], "solution": ["a", "a"]}), "puzzle rejeita IDs de ordenação duplicados")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": [], "solution": []}), "puzzle rejeita interruptores vazios")
+	t.check(not puzzle_validator._is_valid_definition({"type": "toggles", "labels": ["A"], "solution": ["1"]}), "puzzle rejeita solução de interruptor com tipo inválido")
+	puzzle_validator.free()
 	for pid in NarrativeManager.puzzles_db:
 		var d: Dictionary = NarrativeManager.puzzles_db[pid]
 		match str(d["type"]):
@@ -216,6 +300,10 @@ func _test_player_and_interaction() -> void:
 	GameManager.set_flashlight(true)
 	t.check(not GameManager.flashlight_on, "sem bateria não liga")
 	GameManager.set_battery(b0)
+	# dano inválido não pode reduzir o estado de ferimento
+	player.wound = 1
+	t.check(not player.hurt(-2, "teste") and player.wound == 1, "dano negativo é ignorado")
+	player.wound = 0
 	# esconderijo
 	var wardrobe := room.find_object("armario")
 	player.enter_hide(wardrobe)
@@ -232,6 +320,37 @@ func _test_player_and_interaction() -> void:
 	add_child(game)
 	await TestHelpers.sim(get_tree(), 0.3)
 	t.check(game.room != null and game.room.id == "c1_quarto" and game.player != null, "Game inicia no quarto de Elias")
+	var invalid_pid := "__puzzle_ausente_teste__"
+	await game.runner._run_puzzle({"puzzle": invalid_pid})
+	t.check(not NarrativeManager.puzzle_states.has(invalid_pid) and not NarrativeManager.puzzle_attempts.has(invalid_pid), "puzzle inválido não altera estado nem tentativas")
+	var invalid_choice := "__escolha_requisito_teste__"
+	NarrativeManager.choices_db[invalid_choice] = {
+		"prompt": "Teste",
+		"options": [{"text": "Opção bloqueada", "requires": {"flags": ["__flag_ausente__"]}, "effects": [{"flag": "__efeito_nao_executado__"}]}]
+	}
+	GameManager.test_choices[invalid_choice] = 0
+	await game.runner._run_choice(invalid_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + invalid_choice) and not NarrativeManager.has_flag("__efeito_nao_executado__"), "escolha bloqueada não executa efeitos nem grava seleção")
+	NarrativeManager.choices_db.erase(invalid_choice)
+	GameManager.test_choices.erase(invalid_choice)
+	var unavailable_choice := "__escolha_sem_opcoes_teste__"
+	NarrativeManager.choices_db[unavailable_choice] = {
+		"prompt": "Teste",
+		"options": [
+			{"text": "Bloqueada A", "requires": {"flags": ["__flag_a__"]}, "effects": [{"flag": "__efeito_a__"}]},
+			{"text": "Bloqueada B", "requires": {"flags": ["__flag_b__"]}, "effects": [{"flag": "__efeito_b__"}]}
+		]
+	}
+	GameManager.test_choices[unavailable_choice] = 0
+	await game.runner._run_choice(unavailable_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + unavailable_choice) and not NarrativeManager.has_flag("__efeito_a__") and not NarrativeManager.has_flag("__efeito_b__"), "escolha sem opções disponíveis não altera progresso")
+	NarrativeManager.choices_db.erase(unavailable_choice)
+	GameManager.test_choices.erase(unavailable_choice)
+	var malformed_choice := "__escolha_malformada_teste__"
+	NarrativeManager.choices_db[malformed_choice] = {"options": ["inválida"]}
+	await game.runner._run_choice(malformed_choice)
+	t.check(not NarrativeManager.flags.has("choice_" + malformed_choice), "escolha malformada não altera progresso")
+	NarrativeManager.choices_db.erase(malformed_choice)
 	var o := game.room.find_object("gaveta")
 	await game.runner.interact(o)
 	t.check(InventoryManager.has_item("lanterna"), "interação: gaveta entrega lanterna")

@@ -3,6 +3,8 @@ name: Windows Portable
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
 
@@ -41,7 +43,9 @@ jobs:
           Invoke-WebRequest "$base/SHA512-SUMS.txt" -OutFile sums.txt
           foreach ($f in $files) {
             Invoke-WebRequest "$base/$f" -OutFile $f
-            $expected = ((Get-Content sums.txt | Where-Object { $_ -match [regex]::Escape($f) + '$' }) -split '\s+')[0].ToLower()
+            $sumLine = Get-Content sums.txt | Where-Object { $_ -match ([regex]::Escape($f) + '$') } | Select-Object -First 1
+            if (-not $sumLine) { throw "SHA-512 ausente para $f no manifesto oficial" }
+            $expected = ($sumLine -split '\s+')[0].ToLower()
             $actual = (Get-FileHash $f -Algorithm SHA512).Hash.ToLower()
             if ($expected -ne $actual) { throw "SHA-512 inválido para $f (esperado $expected, obtido $actual)" }
             Write-Host "OK SHA-512: $f"
@@ -57,12 +61,16 @@ jobs:
       - name: Importar recursos do projeto
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           & $env:GODOT --headless --path . --import
-          Write-Host "Importação concluída (código $LASTEXITCODE)"
+          $exitCode = $LASTEXITCODE
+          Write-Host "Importação concluída (código $exitCode)"
+          if ($exitCode -ne 0) { throw "Importação de recursos falhou (código $exitCode)" }
 
-      - name: Verificação estática (todos os scripts compilam) e testes automatizados
+      - name: Carregamento dos scripts usados pelo runner e testes automatizados
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           $out = & $env:GODOT --headless --path . res://tests/TestRunner.tscn 2>&1 | Out-String
           Write-Host $out
           if ($LASTEXITCODE -ne 0) { throw "Testes automatizados falharam (código $LASTEXITCODE)" }
@@ -106,7 +114,7 @@ jobs:
           Get-Content smoke_out.txt, smoke_err.txt | Write-Host
           if ($p.ExitCode -ne 0) { throw "Smoke test: código de saída $($p.ExitCode)" }
           if ((Get-Content smoke_out.txt, smoke_err.txt -Raw) -match 'SCRIPT ERROR|Failed to load') { throw "Smoke test: erros no log do jogo" }
-          Write-Host "Smoke test OK: o EXE exportado inicia, gera o áudio, abre o menu e encerra sem erros."
+          Write-Host "Smoke test OK: o EXE exportado inicia em modo headless e encerra sem erros de carregamento."
 
       - name: Enviar artefato
         uses: actions/upload-artifact@v4

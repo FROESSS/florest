@@ -5,3 +5,13 @@ export_credentials.cfg
 .env
 *.import.bak
 .mono/
+
+# Python caches and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Godot generated/imported data
+.import/

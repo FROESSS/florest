@@ -124,6 +124,9 @@ func setup(p_room: Room, p_player: Player, p_cfg: Dictionary) -> void:
 			vent_nodes.append(vs)
 		var rs_state: Dictionary = GameManager.world_state.get("resident", {}).get(room.id, {})
 		retreats = int(rs_state.get("retreats", 0))
+		var saved_cooldown = rs_state.get("cooldown_remaining", 0.0)
+		if typeof(saved_cooldown) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(saved_cooldown)):
+			dormant_timer = -clampf(float(saved_cooldown), 0.0, MIN_COOLDOWN)
 		threshold = _delay()
 		_enter(S.DORMANT)
 
@@ -248,7 +251,11 @@ func in_zone() -> bool:
 
 func _do_dormant(delta: float) -> void:
 	if not in_zone() or player.hiding:
-		dormant_timer = maxf(0.0, dormant_timer - delta * 0.5)
+		# Fora da zona, o progresso positivo regride; o cooldown negativo só diminui gradualmente.
+		if dormant_timer < 0.0:
+			dormant_timer = minf(0.0, dormant_timer + delta * 0.5)
+		else:
+			dormant_timer = maxf(0.0, dormant_timer - delta * 0.5)
 		if dormant_timer < threshold - 6.0:
 			has_next_vent = false
 		return
@@ -382,6 +389,17 @@ func _res_state() -> Dictionary:
 	GameManager.world_state["resident"] = rs
 	return d
 
+## Persiste apenas o tempo restante da proteção, não o estado transitório da máquina de IA.
+func store_persistent_state() -> void:
+	if mode != "hunter" or room == null:
+		return
+	var d := _res_state()
+	if state == S.DORMANT:
+		d["cooldown_remaining"] = maxf(0.0, -dormant_timer)
+	else:
+		# Ao recarregar, a IA hunter volta a DORMANT; mantém a janela de proteção.
+		d["cooldown_remaining"] = MIN_COOLDOWN
+
 func begin_retreat(reason: String) -> void:
 	retreats += 1
 	retreat_reason = reason
@@ -436,6 +454,7 @@ func _sink() -> void:
 	has_next_vent = false
 	threshold = _delay()
 	_enter(S.DORMANT)
+	store_persistent_state()
 
 # ---------- Blocker ----------
 
@@ -464,7 +483,11 @@ func _on_noise(pos: Vector2, radius: float, source: String) -> void:
 		return
 	if position.distance_to(pos) > radius + 260.0:
 		return
-	path = room.nav.find_path(position, pos)
+	var lure_path := room.nav.find_path(position, pos)
+	# Não abandona o bloqueio se o ponto de atração estiver fora da sala ou inacessível.
+	if lure_path.is_empty():
+		return
+	path = lure_path
 	path_i = 0 if path.size() < 2 else 1
 	if block_body != null:
 		block_body.collision_layer = 0

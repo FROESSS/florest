@@ -3,15 +3,15 @@
 ## Automatizados (`godot --headless --path . res://tests/TestRunner.tscn`)
 | Suíte | O que verifica |
 |---|---|
-| `data` | JSON válido; 5 capítulos; todas as referências (itens, documentos, memórias, puzzles, escolhas, portas/spawns, cutscenes, finais) existem |
+| `data` | JSON válido; recarga determinística dos catálogos; 5 capítulos; referências cruzadas de itens, documentos, memórias, puzzles, escolhas, portas/spawns, objetos empurráveis, sons, cutscenes, finais e condições narrativas |
 | `geometry` | Todas as 21 salas constroem; spawns livres e alcançáveis; todo objeto interativo e esconderijo é alcançável (com/sem barreiras); saída de esconderijo livre; patrulhas e aberturas válidas |
-| `systems` | Inventário; flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade e preservação da navegação |
+| `systems` | Inventário (incluindo rejeição de IDs inexistentes); flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; catálogo de áudio, partículas ambientais, acessibilidade, preservação da navegação e bloqueio de transições de cena concorrentes |
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
 | `endings` | Tabela de condições dos 4 finais e consequências (docs/ENDINGS.md) |
-| `save` | Ida e volta, tipos, backup, corrompido, versão futura, validação, itens desconhecidos, configurações |
-| `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, save v2 e migração v1 |
-| `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
-| `e4` | Buracos do Morador: regras de criação (sem duplicar, espaçamento, limite 8/24, sem cortar rotas), persistência/save, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
+| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, validação de buracos/objetos empurrados/estado do Morador/mortes, novo jogo sem estado residual, versão futura, itens desconhecidos, configurações |
+| `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, preservação de atributos em transições de sala, save v2 e migração v1 |
+| `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, recuperação gravada no autosave após morte, distribuição de kits |
+| `e4` | Buracos do Morador: regras de criação e restauração (sem duplicar, espaçamento, limite 8/24, conectividade), persistência/save, contador de fugas e cooldown mínimo persistidos após fuga, ao salvar IA ativa e ao sair da zona de caça, posição de objetos empurrados, barreiras após load, camadas de colisão jogador/IA, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
 | `e5` | Acabamento visual: paleta/variação das 21 texturas de sala, ausência de props genéricos, 6 quadros de caminhada/corrida, silhuetas distintas |
 | `e6` | Pistas distribuídas, dedutibilidade, nenhum documento/memória órfão (23 memórias), história gradual e transições de capítulo |
 | `e7` | Remapeamento de teclado e gamepad: InputMap, conflitos/trocas, Esc, alternativas, persistência, corrupção segura, UI das duas abas e analógico esquerdo |
@@ -19,7 +19,7 @@
 | `evo` | As 6 evoluções: regras de desbloqueio por sessão, energia/recarga, efeito e efeito colateral de cada uma, aba do diário, persistência |
 | `walkthrough` | Joga os 5 capítulos de ponta a ponta (6 variantes) com as interações reais, confirma portas trancadas, progresso, 10 memórias e que **os 4 finais** são alcançáveis |
 
-A CI (`windows-portable.yml`) roda essas suítes em Windows antes de exportar, e faz um *smoke test* do EXE exportado.
+O workflow (`windows-portable.yml`) está configurado para rodar essas suítes em Windows em pushes na main, execução manual e tags v*. A configuração não comprova uma execução bem-sucedida: consulte o histórico do GitHub Actions. A importação do projeto deve falhar explicitamente quando o Godot retornar código diferente de zero.
 
 ## Roteiro manual (para quem for jogar)
 1. Novo jogo → mover/colidir → pegar lanterna → ligar/desligar (F) → Tab/J.
@@ -36,5 +36,8 @@ Caixa de música `3142` · alçapão `271` (diário de Lia + legendas das escada
 - O remapeamento do gamepad foi validado por testes simulados; ainda falta confirmação manual com um controle físico. O analógico esquerdo mantém o mapeamento padrão de movimento.
 - Nenhum teste manual com jogadores humanos; balanceamento (bateria, velocidades, tempos) foi calibrado por simulação.
 - Arte/áudio procedurais (nível protótipo avançado).
-- Inimigos não persistem entre salas; suporte a gamepad ainda precisa de teste manual em hardware; só pt-BR.
-- Em CI/headless não há renderização nem áudio real: a aparência foi conferida por capturas locais (xvfb/OpenGL), o som não foi ouvido por humano.
+- O estado momentâneo das máquinas de IA reinicia ao reconstruir uma sala; o contador de fugas do Morador e os buracos escavados são persistidos. Suporte a gamepad ainda precisa de teste manual em hardware; só pt-BR.
+- Em CI/headless não há avaliação perceptiva de renderização nem áudio real. O som ainda precisa ser ouvido por avaliadores humanos.
+- A última contagem de 11.111 verificações é histórica e deve ser revalidada após alterações no código.
+- O catálogo contém 100 capítulos da campanha estendida, mas variedade, ritmo, balanceamento e clareza de cada sessão exigem playtest humano.
+- A bateria atual inclui casos automatizados para recuperação e preservação de backup, validação dos campos internos e rejeição de nomes de slot não permitidos; todos ainda precisam ser reexecutados no Godot 4.4.1 após as alterações remotas.

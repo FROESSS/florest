@@ -1,20 +1,38 @@
-# Auditoria para a campanha de 100 capítulos
+# Auditoria atual da campanha estendida
 
-**Base auditada:** v1.1.0 (`main` @ 52845f9), ~6.900 linhas de GDScript, 13 suítes (2.617 verificações), CI Windows verde.
+**Base documental:** campanha declarada com 100 capítulos catalogados em data/campaign/campaign.json, distribuídos pelas sessões 2 a 11. A presença dos registros e dos arquivos de dados não deve ser confundida com validação de qualidade narrativa, balanceamento ou playtest de cada capítulo.
 
-## O que já existe e será reutilizado
-Salas por dados JSON (tema, blocos, barreiras, luzes, objetos, triggers, inimigos), `EffectRunner` (efeitos/condições/puzzles com estados), Cuidadora (7 estados) e Morador (buracos persistentes), estamina/ferimentos/kits, retorno seguro após a morte, save v2, remapeamento de teclas, transições de capítulo, documentos/memórias/gravações, testes (geometria, IA, walkthrough).
+## Estrutura confirmada no repositório
 
-## Incompatibilidades e decisões de integração
-| Ponto | Problema | Decisão |
-|---|---|---|
-| **Os 4 finais da Sessão 1 encerram o jogo**, mas o plano coloca os 4 finais na Sessão 11 | Dois conjuntos de finais | Dois modos de novo jogo: **História original** (5 capítulos + 4 finais, exatamente como na v1.1) e **Campanha completa**, onde a decisão do cap. 5 vira a *decisão da Parte I*: registra `arc1_<final>` e leva ao cap. 201 "Depois da Explosão". Os finais definitivos da campanha ficam na Sessão 11 (PLANEJADA) |
-| Cap. 201 diz "Depois da Explosão" | Só o final SILÊNCIO tem explosão | O colapso do Nível B ocorre em todos os caminhos da Parte I; a escolha altera documentos/diálogos (`arc1_*`) e a origem de Elias |
-| `GameManager.chapter` é 1–5 | Insuficiente para 100 capítulos | Capítulos 1–5 = legado; Sessão N>1, capítulo M = `N*100+M` (201…1110). Save aceita qualquer capítulo existente em `chapters_db` |
-| `chapters_db` fixo em 5 arquivos | Não escala | Manifesto `data/campaign/campaign.json` + arquivos por sessão (`data/campaign/sNN_*.json`) |
-| Transição usa `chapter_<n>` | Chaves numéricas pequenas | Cutscenes de capítulo geradas a partir dos dados quando não houver uma explícita |
-| Evoluções inexistentes | Parte 3 exige 6 sistemas reais | Autoload `EvolutionManager` + energia, recarga, efeitos colaterais, aba no diário; bloqueio de desbloqueio na Sessão 2 por teste |
-| Humanos organizados, câmeras, rádio, empurrar objetos | Não existem | Novos blocos de engine: objetos empurráveis, zonas de fumaça, `peek` de câmera, estilos de inimigos humanos, puzzles de sintonia |
+- data/campaign/campaign.json: catálogo com 100 capítulos.
+- data/campaign/s02.json a s11.json: dados por sessão, incluindo capítulos, documentos, puzzles, memórias e cutscenes.
+- docs/campanha/sessao_XX.md: fichas de planejamento e conteúdo por sessão.
+- scripts/autoload/narrative_manager.gd: carregamento e integração da narrativa.
+- tests/suite_campaign.gd: verificações automatizadas de catálogo, transições e percurso integrado.
 
-## Escopo honesto desta rodada
-Documentação e fichas dos **100 capítulos** (PLANEJADO), arquitetura de campanha, **Sessão 2 implementada** (10 capítulos jogáveis), sistema de **evoluções** (motor + testes) e controle de progresso. As Sessões 3–11 **não** estão implementadas e constam como PLANEJADO em `docs/PROGRESSO_CAMPANHA.md`.
+## Modos de jogo
+
+1. **História original:** campanha de cinco capítulos, preservando os quatro finais originais.
+2. **Campanha completa:** continua após a decisão da Parte I e percorre as sessões 2 a 11.
+
+A separação entre os dois modos é uma decisão intencional de compatibilidade narrativa.
+
+## Limites da evidência
+
+- Os dados catalogados demonstram a existência dos registros, não que todos os capítulos tenham sido avaliados por jogadores.
+- Testes automatizados de transição não comprovam variedade, ritmo, clareza de objetivos ou balanceamento.
+- A documentação histórica contém afirmações de fases antigas que não correspondem ao estado atual do catálogo. Este documento substitui essas afirmações antigas como referência de auditoria.
+- A última contagem documentada de testes é histórica. Não há execução recente de GitHub Actions disponível para confirmar o estado atual da main.
+
+## Próximas validações necessárias
+
+1. Importar o projeto com Godot 4.4.1 e corrigir todos os erros e avisos relevantes.
+2. Executar todas as suítes automatizadas em ambiente limpo.
+3. Percorrer a campanha completa sem atalhos de teste.
+4. Realizar playtest humano de cada sessão, avaliando progressão, orientação, dificuldade e repetição.
+5. Verificar os quatro finais, as condições do final secreto e a migração de saves.
+6. Exportar e testar o executável Windows em hardware real.
+
+## Critério de conclusão
+
+A campanha só deve ser considerada validada após testes automatizados reproduzíveis, playtest humano documentado e revisão narrativa das sessões. O número de capítulos no manifesto, isoladamente, não é critério de qualidade.

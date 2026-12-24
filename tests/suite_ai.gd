@@ -10,12 +10,37 @@ func _caretaker(arena: Dictionary, tile: Vector2i, patrol: Array) -> Caretaker:
 
 func run() -> void:
 	Engine.time_scale = 4.0
+	await _test_navigation_bounds()
 	await _test_patrol_noise_search_return()
 	await _test_vision_chase_capture()
 	await _test_hiding_rules()
 	await _test_repeated_noise_escalates()
 	await _test_resident()
 	Engine.time_scale = 1.0
+
+func _test_navigation_bounds() -> void:
+	var a := await TestHelpers.make_arena(self, "c1_corredor", Vector2i(4, 6))
+	var nav: RoomNav = a["room"].nav
+	var inside := nav.center_of(Vector2i(4, 6))
+	t.check(nav.find_path(inside, Vector2(-1000.0, -1000.0)).is_empty(), "navegação rejeita destino muito fora da sala")
+	t.check(nav.find_path(inside, Vector2(nav.w * RoomNav.T + 8.0, inside.y)).is_empty(), "navegação rejeita destino além da borda direita")
+	t.check(nav.find_path(Vector2(-8.0, inside.y), inside).is_empty(), "navegação rejeita origem fora da sala")
+	# Grade isolada: uma parede completa deve impedir a rota após rebuild.
+	var grid := RoomNav.new(5, 5)
+	grid.rebuild()
+	var start := grid.center_of(Vector2i(1, 2))
+	var goal := grid.center_of(Vector2i(3, 2))
+	t.check(not grid.find_path(start, goal).is_empty(), "grade livre permite rota")
+	for y in range(5):
+		grid.set_cell(Vector2i(2, y), true)
+	grid.rebuild()
+	t.check(grid.find_path(start, goal).is_empty(), "parede dinâmica bloqueia rota após rebuild")
+	# Atualização da grade não deve aceitar coordenadas fora do retângulo.
+	grid.set_cell(Vector2i(5, 2), false)
+	t.check(grid.is_solid_cell(Vector2i(5, 2)), "célula fora da grade permanece bloqueada")
+	a["room"].queue_free()
+	a["player"].queue_free()
+	await get_tree().process_frame
 
 func _test_patrol_noise_search_return() -> void:
 	var a := await TestHelpers.make_arena(self, "c1_corredor", Vector2i(37, 8))
@@ -89,6 +114,11 @@ func _test_vision_chase_capture() -> void:
 	await get_tree().create_timer(8.0).timeout
 	t.check(c2.state != Caretaker.S.CHASE and c2.state != Caretaker.S.ATTACK, "perde o alvo de forma justa quando Elias foge (estado=%s)" % c2.state_name())
 	t.check(not GameManager.is_chased(), "perseguição encerra")
+	# Uma nova perseguição deve poder capturar novamente após perder o alvo.
+	c2._captured_sent = true
+	c2._enter(Caretaker.S.SEARCH)
+	c2._enter(Caretaker.S.CHASE)
+	t.check(not c2._captured_sent, "nova perseguição reinicia a proteção de captura")
 	c2.queue_free()
 	room.queue_free()
 	player.queue_free()
@@ -194,6 +224,8 @@ func _test_resident() -> void:
 	t.check(blocker.state == Resident.S.BLOCK and blocker.block_body != null and blocker.block_body.collision_layer == 1, "bloqueador sólido no corredor")
 	GameManager.emit_noise(room2.nav.center_of(Vector2i(6, 11)), 100.0, "step")
 	t.check(blocker.state == Resident.S.BLOCK, "ruído comum não o atrai")
+	blocker._on_noise(Vector2(-1000, -1000), 5000.0, "lure")
+	t.check(blocker.state == Resident.S.BLOCK and blocker.block_body.collision_layer == 1, "atração sem rota válida não libera o corredor")
 	GameManager.emit_noise(room2.nav.center_of(Vector2i(6, 11)), 220.0, "lure")
 	t.check(blocker.state == Resident.S.LURED and blocker.block_body.collision_layer == 0, "ruído planejado (lure) o atrai e libera o caminho")
 	await get_tree().create_timer(12.0).timeout

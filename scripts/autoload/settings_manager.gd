@@ -247,7 +247,7 @@ func rebind(action: String, slot: int, keycode: int, swap: bool = false) -> Dict
 		return {"ok": false, "conflict": "", "reason": "ação inválida"}
 	if keycode in RESERVED_KEYS and action != "pause":
 		return {"ok": false, "conflict": "", "reason": "reservada"}
-	if keycode == KEY_NONE:
+	if keycode <= KEY_NONE:
 		return {"ok": false, "conflict": "", "reason": "tecla inválida"}
 	var arr: Array = bindings[action]
 	if arr[slot] == keycode:
@@ -337,15 +337,18 @@ func load_settings() -> void:
 	_load_bindings(cfg)
 	_load_pad_bindings(cfg)
 	apply_bindings()
-	volume_master = clampf(volume_master, 0.0, 1.0)
-	volume_music = clampf(volume_music, 0.0, 1.0)
-	volume_sfx = clampf(volume_sfx, 0.0, 1.0)
-	volume_ambient = clampf(volume_ambient, 0.0, 1.0)
-	window_scale = clampi(window_scale, 1, 4)
-	walk_speed = clampf(walk_speed, 30.0, 140.0)
-	run_speed = clampf(run_speed, 60.0, 220.0)
+	_normalize_settings()
 
 ## Lê os controles salvos; qualquer inconsistência (tipo, duplicata, ação sem tecla) volta ao padrão.
+func _normalize_settings() -> void:
+	volume_master = clampf(volume_master if is_finite(volume_master) else 0.9, 0.0, 1.0)
+	volume_music = clampf(volume_music if is_finite(volume_music) else 0.8, 0.0, 1.0)
+	volume_sfx = clampf(volume_sfx if is_finite(volume_sfx) else 0.9, 0.0, 1.0)
+	volume_ambient = clampf(volume_ambient if is_finite(volume_ambient) else 0.8, 0.0, 1.0)
+	window_scale = clampi(window_scale, 1, 4)
+	walk_speed = clampf(walk_speed if is_finite(walk_speed) else 70.0, 30.0, 140.0)
+	run_speed = maxf(walk_speed, clampf(run_speed if is_finite(run_speed) else 125.0, 60.0, 220.0))
+
 func _load_bindings(cfg: ConfigFile) -> void:
 	if not cfg.has_section("controls"):
 		return
@@ -357,7 +360,9 @@ func _load_bindings(cfg: ConfigFile) -> void:
 			return reset_bindings(false)
 		var pair: Array = []
 		for k in v:
-			if typeof(k) not in [TYPE_INT, TYPE_FLOAT]:
+			if typeof(k) != TYPE_INT:
+				return reset_bindings(false)
+			if int(k) < KEY_NONE:
 				return reset_bindings(false)
 			pair.append(int(k))
 		if pair[0] == KEY_NONE:
@@ -384,7 +389,7 @@ func _load_pad_bindings(cfg: ConfigFile) -> void:
 			return
 		var pair: Array = []
 		for button in value:
-			if typeof(button) not in [TYPE_INT, TYPE_FLOAT]:
+			if typeof(button) != TYPE_INT:
 				_reset_pad_bindings()
 				return
 			var index := int(button)

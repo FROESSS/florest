@@ -46,7 +46,8 @@ var _cough_t: float = 0.0
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 1
+	# Camada 5: aberturas persistentes bloqueiam o jogador, não a IA que emerge delas.
+	collision_mask = 1 | 16
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PixelArt.character_frames("elias")
@@ -239,7 +240,7 @@ func _fatigue_visuals(delta: float, idle: bool) -> void:
 
 ## Retorna true se o golpe seria fatal (ferimento já era grave).
 func hurt(amount: int, source: String = "") -> bool:
-	if captured:
+	if captured or amount <= 0:
 		return false
 	if wound >= 3:
 		return true
@@ -263,8 +264,13 @@ func start_heal(item_id: String) -> bool:
 	if not InventoryManager.has_item(item_id):
 		GameManager.toast.emit(LocalizationManager.t("hud.no_kit"))
 		return false
-	var use: Dictionary = InventoryManager.item_info(item_id).get("use", {})
-	heal_t = float(use.get("time", 2.0))
+	var info := InventoryManager.item_info(item_id)
+	var use: Dictionary = info.get("use", {})
+	var duration := float(use.get("time", 2.0))
+	var amount := int(use.get("heal", 1))
+	if not is_finite(duration) or duration <= 0.0 or amount <= 0:
+		return false
+	heal_t = duration
 	_heal_item = item_id
 	AudioManager.play_sfx("heal", -3.0)
 	return true
@@ -334,7 +340,7 @@ func enter_hide(spot: Interactable) -> void:
 	AudioManager.play_sfx("hide", -6.0)
 
 func exit_hide() -> void:
-	if hide_spot != null:
+	if is_instance_valid(hide_spot):
 		position = hide_spot.exit_position()
 	hiding = false
 	hide_spot = null

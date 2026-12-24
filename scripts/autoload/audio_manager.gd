@@ -39,6 +39,9 @@ func warm_up() -> void:
 		await get_tree().process_frame
 
 func get_stream(sound: String) -> AudioStreamWAV:
+	if sound not in SOUND_NAMES:
+		push_warning("Som desconhecido: " + sound)
+		return null
 	if _cache.has(sound):
 		return _cache[sound]
 	var s: AudioStreamWAV = _synth(sound)
@@ -68,8 +71,11 @@ func play_at(sound: String, pos: Vector2, volume_db: float = 0.0, sub: String = 
 	if host == null:
 		play_sfx(sound, volume_db, sub)
 		return null
+	var st := get_stream(sound)
+	if st == null:
+		return null
 	var p := AudioStreamPlayer2D.new()
-	p.stream = get_stream(sound)
+	p.stream = st
 	p.bus = "SFX"
 	p.volume_db = volume_db
 	p.max_distance = 360.0
@@ -83,13 +89,17 @@ func play_at(sound: String, pos: Vector2, volume_db: float = 0.0, sub: String = 
 	return p
 
 func set_ambient(sound: String) -> void:
-	if sound == _current_ambient:
-		return
-	_current_ambient = sound
 	if sound == "":
+		_current_ambient = ""
 		_ambient_player.stop()
 		return
-	_ambient_player.stream = get_stream(sound)
+	if sound == _current_ambient:
+		return
+	var st := get_stream(sound)
+	if st == null:
+		return
+	_current_ambient = sound
+	_ambient_player.stream = st
 	_ambient_player.volume_db = -6.0
 	_ambient_player.play()
 
@@ -97,7 +107,10 @@ func play_music(sound: String, volume_db: float = -4.0) -> void:
 	if sound == "":
 		_music_player.stop()
 		return
-	_music_player.stream = get_stream(sound)
+	var st := get_stream(sound)
+	if st == null:
+		return
+	_music_player.stream = st
 	_music_player.volume_db = volume_db
 	_music_player.play()
 

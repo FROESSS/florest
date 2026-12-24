@@ -23,6 +23,8 @@ func run() -> void:
 	await _test_hole_rules()
 	await _test_connectivity_property()
 	await _test_persistence()
+	await _test_invalid_persisted_hole()
+	await _test_barrier_restore_after_load()
 	await _test_cycle_and_accumulation()
 	await _test_fair_return()
 	await _test_light_weakens()
@@ -33,6 +35,8 @@ func _test_hole_rules() -> void:
 	t.check(room.can_add_hole(Vector2i(22, 3)), "buraco válido é aceito")
 	t.check(room.add_hole(Vector2i(22, 3)) and room.holes.size() == 1, "buraco criado")
 	t.check(room.nav.is_solid_cell(Vector2i(22, 3)), "buraco bloqueia a célula na navegação")
+	var hole_body := room.holes[0]["body"] as StaticBody2D
+	t.check(hole_body.collision_layer == 16 and ((a["player"] as Player).collision_mask & 16) != 0, "abertura bloqueia o jogador pela camada física dedicada")
 	t.check(not room.add_hole(Vector2i(22, 3)), "não duplica na mesma posição")
 	t.check(not room.can_add_hole(Vector2i(23, 3)), "respeita espaçamento mínimo entre buracos")
 	t.check(not room.can_add_hole(Vector2i(3, 6)), "não cria sobre o spawn")
@@ -104,6 +108,7 @@ func _test_persistence() -> void:
 	var room: Room = a["room"]
 	room.add_hole(Vector2i(22, 3))
 	room.add_hole(Vector2i(26, 8))
+	GameManager.world_state["resident"] = {"c3_tunel": {"retreats": 4, "cooldown_remaining": 12.5}}
 	await _cleanup(a)
 	# recarrega a sala: buracos continuam
 	var room2 := Room.new()
@@ -129,10 +134,76 @@ func _test_persistence() -> void:
 	add_child(room3)
 	room3.build("c3_tunel")
 	t.check(room3.holes.size() == 2, "buracos restaurados após carregar o save (%d)" % room3.holes.size())
+	var player3 := Player.new()
+	room3.y_layer.add_child(player3)
+	player3.position = room3.spawn_position("inicio")
+	var resident3 := _resident({"room": room3, "player": player3})
+	t.check(resident3.retreats == 4, "contador de fugas do Morador é restaurado pela sala após carregar")
+	t.check(is_equal_approx(resident3.dormant_timer, -12.5), "proteção restante do Morador é restaurada após carregar")
+	resident3.queue_free()
+	player3.queue_free()
 	room3.queue_free()
 	SaveManager.delete_slot("slot1")
 	await get_tree().process_frame
 	GameManager.new_game()
+
+func _test_invalid_persisted_hole() -> void:
+	# Mesmo um registro estruturalmente plausível não pode cortar a única rota da sala.
+	GameManager.new_game()
+	GameManager.test_mode = true
+	var structurally_valid := SaveManager.build_state()
+	structurally_valid["world"] = {"holes": {"c3_refeitorio": [{"tile": [18, 5]}]}}
+	t.check(SaveManager.validate(structurally_valid) == "", "buraco dentro dos limites passa pela validação estrutural do save")
+	GameManager.world_state = {"holes": {"c3_refeitorio": [{"tile": [18, 5]}]}}
+	var restored := Room.new()
+	add_child(restored)
+	restored.build("c3_refeitorio")
+	t.check(restored.holes.is_empty(), "buraco persistido que bloquearia o corredor é descartado")
+	t.check(GameManager.world_state["holes"]["c3_refeitorio"].is_empty(), "estado do mundo é saneado ao rejeitar buraco sem conectividade")
+	var first := restored.spawn_position(restored.spec["spawns"].keys()[0])
+	var all_spawns_reachable := true
+	for spawn_name in restored.spec["spawns"]:
+		all_spawns_reachable = all_spawns_reachable and restored.nav.reachable(first, restored.spawn_position(spawn_name))
+	t.check(all_spawns_reachable, "restauração de buracos preserva acesso entre os spawns")
+	restored.queue_free()
+	await get_tree().process_frame
+	GameManager.new_game()
+	GameManager.test_mode = true
+
+func _test_barrier_restore_after_load() -> void:
+	# A flag narrativa precisa estar aplicada antes de Room.build() reconstruir
+	# visibilidade e colisão das barreiras dinâmicas após um load.
+	GameManager.new_game(true)
+	GameManager.chapter = 201
+	GameManager.current_room = "s2c01_escombros"
+	GameManager.last_spawn = "inicio"
+	NarrativeManager.set_flag("s2c01_placa", true)
+	GameManager.world_state["pushed"] = {"s2c01_escombros:caixote": [18, 14]}
+	t.check(SaveManager.save_to("slot2"), "salva flag que remove barreira da campanha")
+	GameManager.new_game(true)
+	t.check(SaveManager.load_slot("slot2"), "carrega flag de remoção de barreira")
+	var restored := Room.new()
+	add_child(restored)
+	restored.build("s2c01_escombros")
+	var crate := restored.find_object("caixote")
+	t.check(crate != null and crate.rect.position == Vector2(18 * 16, 14 * 16), "posição do objeto empurrado é restaurada ao reconstruir a sala")
+	var barrier_hidden := false
+	for barrier in restored.barriers:
+		if str(barrier["id"]) == "viga":
+			barrier_hidden = not (barrier["node"] as Node2D).visible
+	t.check(barrier_hidden, "barreira removida pela flag continua invisível após reconstruir a sala")
+	await get_tree().process_frame
+	var collision_disabled := false
+	for barrier in restored.barriers:
+		if str(barrier["id"]) == "viga":
+			var shape := barrier["body"].get_child(0) as CollisionShape2D
+			collision_disabled = shape.disabled
+	t.check(collision_disabled, "colisão da barreira removida permanece desativada após carregar")
+	restored.queue_free()
+	await get_tree().process_frame
+	SaveManager.delete_slot("slot2")
+	GameManager.new_game()
+	GameManager.test_mode = true
 
 func _test_cycle_and_accumulation() -> void:
 	Engine.time_scale = 4.0
@@ -140,6 +211,7 @@ func _test_cycle_and_accumulation() -> void:
 	var room: Room = a["room"]
 	var p: Player = a["player"]
 	var r := _resident(a, [10.0, 10.0])
+	t.check((r.collision_mask & 16) == 0, "Morador ignora a colisão da abertura de onde emerge")
 	t.check(is_equal_approx(r._delay(), 10.0), "sem buracos o intervalo é o base")
 	room.add_hole(Vector2i(22, 3))
 	room.add_hole(Vector2i(26, 8))
@@ -182,6 +254,8 @@ func _test_cycle_and_accumulation() -> void:
 	# 2ª fuga: deve cavar
 	r2.position = room2.nav.center_of(Vector2i(18, 5))
 	r2._enter(Resident.S.STALK)
+	r2.store_persistent_state()
+	t.check(is_equal_approx(float(GameManager.world_state["resident"]["c3_tunel"]["cooldown_remaining"]), Resident.MIN_COOLDOWN), "salvar durante estado ativo concede janela mínima ao recarregar")
 	var holes_before := room2.holes.size()
 	r2.begin_retreat("luz")
 	t.check(r2.state == Resident.S.DIGGING, "2ª fuga: o Morador cava uma abertura")
@@ -191,6 +265,12 @@ func _test_cycle_and_accumulation() -> void:
 		guard += 1
 	t.check(room2.holes.size() == holes_before + 1 and dug[0] == 1, "novo buraco permanece no cenário (%d → %d)" % [holes_before, room2.holes.size()])
 	t.check(r2.state == Resident.S.DORMANT and not r2.visible, "desaparece pelo buraco")
+	r2.store_persistent_state()
+	t.check(is_equal_approx(float(GameManager.world_state["resident"]["c3_tunel"]["cooldown_remaining"]), Resident.MIN_COOLDOWN), "fuga concluída persiste os 18 s de proteção mínima")
+	pl.position = room2.nav.center_of(Vector2i(3, 6))
+	r2.dormant_timer = -Resident.MIN_COOLDOWN
+	r2._do_dormant(1.0)
+	t.check(is_equal_approx(r2.dormant_timer, -Resident.MIN_COOLDOWN + 0.5), "sair da zona não apaga o cooldown negativo do Morador")
 	# retorno justo: só depois do intervalo mínimo
 	pl.position = room2.nav.center_of(Vector2i(14, 8))
 	var f0 := Engine.get_physics_frames()
