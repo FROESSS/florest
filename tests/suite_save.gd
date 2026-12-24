@@ -97,6 +97,21 @@ func run() -> void:
 	bad = SaveManager.build_state()
 	bad["narrative"]["attempts"] = ["tentativa inválida"]
 	t.check(SaveManager.validate(bad) != "", "valida estrutura interna das tentativas de puzzle")
+	bad = SaveManager.build_state()
+	bad["player"] = {"stamina": 101.0}
+	t.check(SaveManager.validate(bad) != "", "rejeita estamina fora do intervalo")
+	bad = SaveManager.build_state()
+	bad["player"] = {"wound": 4}
+	t.check(SaveManager.validate(bad) != "", "rejeita nível de ferimento inválido")
+	bad = SaveManager.build_state()
+	bad["player"] = {"evo_selected": "evolucao_inexistente"}
+	t.check(SaveManager.validate(bad) != "", "rejeita evolução selecionada inexistente")
+	bad = SaveManager.build_state()
+	bad["world"] = {"holes": {"sala_inexistente": [{"tile": [3, 3]}]}}
+	t.check(SaveManager.validate(bad) != "", "rejeita buracos associados a sala inexistente")
+	bad = SaveManager.build_state()
+	bad["world"] = {"holes": {"c3_refeitorio": [{"tile": [999, 999]}]}}
+	t.check(SaveManager.validate(bad) != "", "rejeita buracos fora dos limites da sala")
 	t.check(not SaveManager.save_to("../slot-invalido"), "recusa nomes de slot fora da lista permitida")
 	# itens desconhecidos descartados
 	var d := SaveManager.build_state()
