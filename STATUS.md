@@ -93,6 +93,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Testes de regressão adicionados para dano inválido e definições de puzzle malformadas.
 - [x] SettingsManager normaliza volumes e velocidades não finitos, limita faixas válidas e garante que correr não fique mais lento que caminhar; teste de regressão adicionado.
 - [x] Validação de puzzles também exige códigos não negativos, identificadores de ordenação textuais e valores de interruptores inteiros 0/1; regressões correspondentes adicionadas.
+- [x] NarrativeManager agora valida o formato e os tipos de todas as listas/limites de condições antes de avaliá-las; condições malformadas falham de forma segura em vez de provocar conversões ou iterações inválidas. Testes de regressão adicionados.
 \n### Auditoria estática dos dados da campanha
 - [x] Os dez arquivos de Sessões 2–11 e o catálogo principal são JSON válido; os 100 capítulos da expansão têm metadados correspondentes, sem IDs repetidos ou referências de progressão quebradas (o marcador final `fim` é terminal).
 - [x] Os 106 ambientes da expansão têm sala inicial existente, dimensões/spawns válidos e 1.007 objetos com posições dentro dos limites declarados.
