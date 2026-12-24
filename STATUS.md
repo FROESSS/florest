@@ -102,6 +102,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] EvolutionManager valida o schema de cada evolução antes de carregá-la, desbloqueá-la ou usá-la; energia não finita ou persistida com tipo inválido recebe valor seguro. Testes de regressão adicionados para as seis definições, campos incorretos e energia inválida.
 - [x] EffectRunner registra efeitos com entradas não-objeto, rejeita condicionais com estrutura inválida antes de executá-las e protege a seleção do final contra índices negativos/fora dos limites; testes de regressão adicionados para os limites da escolha final.
 - [x] EffectRunner rejeita objetos de interação inválidos, portas/efeitos malformados e gatilhos com efeitos fora do formato de lista antes de gravar flags; testes de regressão adicionados.
+- [x] Suite de dados valida os campos `effects`, `requires` e `door` dos objetos sem acessar chaves ausentes, e confirma que destinos e spawns referenciados existem.
 - [x] Auditoria de dados narrativos ampliada: valida recursivamente efeitos de puzzles e condicionais, requisitos de destino/spawn em portas, coordenadas de ruído/observação e valores numéricos usados por bateria, espera e tremor.
 - [x] Suíte de dados ampliada para validar dimensões e spawns das salas, retângulos de blocos/barreiras/zonas de efeito e posições/raios/energias das luzes; auditoria estática dos 127 ambientes não encontrou anomalias nesses campos.
 \n### Auditoria estática dos dados da campanha
