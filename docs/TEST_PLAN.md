@@ -19,7 +19,7 @@
 | `evo` | As 6 evoluções: regras de desbloqueio por sessão, energia/recarga, efeito e efeito colateral de cada uma, aba do diário, persistência |
 | `walkthrough` | Joga os 5 capítulos de ponta a ponta (6 variantes) com as interações reais, confirma portas trancadas, progresso, 10 memórias e que **os 4 finais** são alcançáveis |
 
-A CI (`windows-portable.yml`) roda essas suítes em Windows antes de exportar, e faz um *smoke test* do EXE exportado.
+O workflow (`windows-portable.yml`) está configurado para rodar essas suítes em Windows em pushes na main, execução manual e tags v*. A configuração não comprova uma execução bem-sucedida: consulte o histórico do GitHub Actions. A importação do projeto deve falhar explicitamente quando o Godot retornar código diferente de zero.
 
 ## Roteiro manual (para quem for jogar)
 1. Novo jogo → mover/colidir → pegar lanterna → ligar/desligar (F) → Tab/J.
@@ -37,4 +37,7 @@ Caixa de música `3142` · alçapão `271` (diário de Lia + legendas das escada
 - Nenhum teste manual com jogadores humanos; balanceamento (bateria, velocidades, tempos) foi calibrado por simulação.
 - Arte/áudio procedurais (nível protótipo avançado).
 - Inimigos não persistem entre salas; suporte a gamepad ainda precisa de teste manual em hardware; só pt-BR.
-- Em CI/headless não há renderização nem áudio real: a aparência foi conferida por capturas locais (xvfb/OpenGL), o som não foi ouvido por humano.
+- Em CI/headless não há avaliação perceptiva de renderização nem áudio real. O som ainda precisa ser ouvido por avaliadores humanos.
+- A última contagem de 11.111 verificações é histórica e deve ser revalidada após alterações no código.
+- O catálogo contém 100 capítulos da campanha estendida, mas variedade, ritmo, balanceamento e clareza de cada sessão exigem playtest humano.
+- A bateria atual deve incluir recuperação do backup quando o arquivo principal do save estiver corrompido, validação dos campos internos e rejeição de nomes de slot não permitidos.
