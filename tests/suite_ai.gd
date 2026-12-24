@@ -89,6 +89,11 @@ func _test_vision_chase_capture() -> void:
 	await get_tree().create_timer(8.0).timeout
 	t.check(c2.state != Caretaker.S.CHASE and c2.state != Caretaker.S.ATTACK, "perde o alvo de forma justa quando Elias foge (estado=%s)" % c2.state_name())
 	t.check(not GameManager.is_chased(), "perseguição encerra")
+	# Uma nova perseguição deve poder capturar novamente após perder o alvo.
+	c2._captured_sent = true
+	c2._enter(Caretaker.S.SEARCH)
+	c2._enter(Caretaker.S.CHASE)
+	t.check(not c2._captured_sent, "nova perseguição reinicia a proteção de captura")
 	c2.queue_free()
 	room.queue_free()
 	player.queue_free()
