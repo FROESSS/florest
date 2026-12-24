@@ -116,12 +116,34 @@ func run() -> void:
 	var hole_test_spawn: Array = hole_test_room["spawns"].values()[0]
 	t.check(not SaveManager._is_hole_tile_allowed(hole_test_room, int(hole_test_spawn[0]), int(hole_test_spawn[1])), "rejeita buraco sobre spawn reservado")
 	t.check(not SaveManager.save_to("../slot-invalido"), "recusa nomes de slot fora da lista permitida")
+	# Estado aninhado do mundo: posições empurradas, fugas do Morador e mortes.
+	bad = SaveManager.build_state()
+	bad["world"] = {"pushed": {"s2c01_escombros:caixote": [18.5, 14]}}
+	t.check(SaveManager.validate(bad) != "", "rejeita coordenada fracionária de objeto empurrado")
+	bad = SaveManager.build_state()
+	bad["world"] = {"pushed": {"s2c01_escombros:objeto_fantasma": [18, 14]}}
+	t.check(SaveManager.validate(bad) != "", "rejeita objeto empurrado inexistente")
+	bad = SaveManager.build_state()
+	bad["world"] = {"resident": {"c3_tunel": {"retreats": -1}}}
+	t.check(SaveManager.validate(bad) != "", "rejeita contador negativo de fugas do Morador")
+	bad = SaveManager.build_state()
+	bad["world"] = {"resident": "estado inválido"}
+	t.check(SaveManager.validate(bad) != "", "rejeita registro do Morador com tipo inválido")
+	bad = SaveManager.build_state()
+	bad["world"] = {"deaths": -1}
+	t.check(SaveManager.validate(bad) != "", "rejeita contador negativo de mortes")
+	bad = SaveManager.build_state()
+	bad["world"] = {"pushed": {"s2c01_escombros:caixote": [18, 14]}}
+	t.check(SaveManager.validate(bad) == "", "aceita posição válida de objeto empurrável existente")
 	# itens desconhecidos descartados
 	var d := SaveManager.build_state()
 	d["inventory"] = ["lanterna", "item_fantasma"]
 	GameManager.new_game()
+	d["world"] = {"deaths": 7}
+	GameManager.deaths = 0
 	SaveManager.apply_state(d)
 	t.check(InventoryManager.items == ["lanterna"], "itens desconhecidos são descartados no load")
+	t.check(GameManager.deaths == 7, "contador de mortes é restaurado do estado persistente")
 	# latest_slot / info
 	t.check(SaveManager.latest_slot() != "", "latest_slot encontra o save mais recente")
 	t.check(SaveManager.slot_info("slot3").exists, "slot_info")
