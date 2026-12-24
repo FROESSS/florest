@@ -1,5 +1,5 @@
 # O ORFANATO DAS COISAS PERDIDAS
-## Game Design Document (GDD) — Versão 1.0
+## Game Design Document (GDD) — Revisão 2.1
 
 **Tipo:** Documento de design de jogo  
 **Gênero:** Survival horror, horror psicológico, body horror e investigação  
@@ -9,7 +9,7 @@
 **Plataforma-alvo inicial:** Windows 10/11 — 64 bits  
 **Resolução-base:** 640 × 360, com escala inteira quando possível  
 **Perspectiva:** Top-down 2D com cenários de profundidade e composição cinematográfica  
-**Estado:** Documento de referência para pré-produção e desenvolvimento
+**Estado:** Documento de design de referência; conteúdo legado e expansão de campanha devem ser lidos em conjunto com a documentação técnica atual
 
 ---
 
@@ -863,3 +863,28 @@ O jogador controla Elias, uma criança de 12 anos que precisa sobreviver, invest
 A estética é sombria, detalhada e atmosférica. O terror é intenso desde o início, mas precisa ser justo e legível. O ambiente conta a história. A ciência humana é a origem central do horror, enquanto algumas manifestações permanecem ambíguas.
 
 A entrega técnica deve ser um jogo Godot 4.x completo, com código organizado, documentação, testes e distribuição Windows portable em ZIP com executável funcional, disponibilizado em GitHub Releases.
+
+
+# 22. Estado implementado e critérios de validação
+
+## 22.1 Estrutura atual
+
+O repositório evoluiu além do escopo inicial de cinco capítulos descrito nas seções de pré-produção deste documento. A experiência mantém a História original de cinco capítulos e quatro finais, e acrescenta um modo Campanha completa com 100 capítulos catalogados nas Sessões 2–11. O catálogo e os arquivos de sessão são a fonte de dados atual; esta GDD descreve os pilares e a intenção de design, não substitui os dados de implementação.
+
+## 22.2 Sistemas existentes
+
+A base atual inclui salvamento versionado, inventário, diário, documentos, memórias, puzzles, remapeamento de teclado e gamepad, IA da Cuidadora e do Morador, objetos empurráveis, fumaça, câmeras, inimigos humanos e seis evoluções. Consulte docs/TECHNICAL_DESIGN.md para arquitetura e docs/TEST_PLAN.md para a matriz de testes.
+
+## 22.3 Diretrizes para a reformulação completa
+
+- Preservar a identidade narrativa, a vulnerabilidade do protagonista e a legibilidade das ameaças.
+- Melhorar a direção de arte com um guia único de paleta, escala, silhuetas, materiais, animações e iluminação.
+- Evitar que a geração procedural produza salas visualmente intercambiáveis; cada sessão deve ter identidade de composição, objetivos e ritmo.
+- Desenvolver áudio por função dramática e estado de jogo, não apenas por eventos isolados.
+- Garantir que toda ameaça apresente sinais compreensíveis e oportunidades de resposta consistentes.
+- Tratar acessibilidade, legibilidade e navegação por controle como requisitos funcionais.
+- Não declarar capítulo, recurso ou build concluído sem evidência reproduzível e limitações registradas.
+
+## 22.4 Definição de pronto revisada
+
+Além dos critérios da seção 20, a versão completa deve passar pela bateria automatizada em ambiente limpo, por walkthrough da História original e da Campanha completa, por playtests humanos documentados, por validação com gamepad físico, por teste de recuperação de saves e por smoke test do pacote Windows exportado. A contagem de registros do catálogo não substitui revisão de qualidade de conteúdo.
