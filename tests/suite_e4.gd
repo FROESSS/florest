@@ -150,6 +150,9 @@ func _test_invalid_persisted_hole() -> void:
 	# Mesmo um registro estruturalmente plausível não pode cortar a única rota da sala.
 	GameManager.new_game()
 	GameManager.test_mode = true
+	var structurally_valid := SaveManager.build_state()
+	structurally_valid["world"] = {"holes": {"c3_refeitorio": [{"tile": [18, 5]}]}}
+	t.check(SaveManager.validate(structurally_valid) == "", "buraco dentro dos limites passa pela validação estrutural do save")
 	GameManager.world_state = {"holes": {"c3_refeitorio": [{"tile": [18, 5]}]}}
 	var restored := Room.new()
 	add_child(restored)
