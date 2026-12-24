@@ -72,8 +72,16 @@ func nearest_free_cell(c: Vector2i, max_r: int = 8) -> Vector2i:
 	return c
 
 func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
-	var a := nearest_free_cell(cell_of(from))
-	var b := nearest_free_cell(cell_of(to))
+	# Não projeta destinos externos para a borda da sala: isso fazia ruídos
+	# emitidos fora do mapa parecerem alcançáveis por inimigos.
+	var from_cell := cell_of(from)
+	var to_cell := cell_of(to)
+	if from_cell.x < 0 or from_cell.y < 0 or from_cell.x >= w or from_cell.y >= h:
+		return PackedVector2Array()
+	if to_cell.x < 0 or to_cell.y < 0 or to_cell.x >= w or to_cell.y >= h:
+		return PackedVector2Array()
+	var a := nearest_free_cell(from_cell)
+	var b := nearest_free_cell(to_cell)
 	if is_solid_cell(a) or is_solid_cell(b):
 		return PackedVector2Array()
 	return astar.get_point_path(a, b)
