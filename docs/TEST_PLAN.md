@@ -8,10 +8,10 @@
 | `systems` | Inventário (incluindo rejeição de IDs inexistentes); flags/condições; UI real dos puzzles; movimento e colisões; lanterna/bateria; esconderijo; interação real; partículas ambientais, acessibilidade, preservação da navegação e bloqueio de transições de cena concorrentes |
 | `ai` | Cuidadora: patrulha, ruído isolado/repetido, investigação, busca, visão, perseguição, captura e esconderijos; Morador: aviso, surgimento justo, luz, bloqueio/atração |
 | `endings` | Tabela de condições dos 4 finais e consequências (docs/ENDINGS.md) |
-| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, validação do estado persistido de jogador/mundo, versão futura, itens desconhecidos, configurações |
+| `save` | Ida e volta, tipos, backup, recuperação de arquivo corrompido, preservação de backup válido ao salvar sobre principal corrompido, validação de buracos/objetos empurrados/estado do Morador/mortes, novo jogo sem estado residual, versão futura, itens desconhecidos, configurações |
 | `e2` | Estados de puzzle (cancelar/errar/sair e voltar/resolvido/bloqueado), releitura de documentos e inspeção, morte sem perder progresso, ponto de retorno seguro em todas as salas, save v2 e migração v1 |
 | `e3` | Estamina (consumo, exaustão, recuperação, ritmo sob perigo), ferimentos 0–3, kits, cura natural, golpes do Morador, armadilhas, persistência, distribuição de kits |
-| `e4` | Buracos do Morador: regras de criação (sem duplicar, espaçamento, limite 8/24, sem cortar rotas), persistência/save, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
+| `e4` | Buracos do Morador: regras de criação e restauração (sem duplicar, espaçamento, limite 8/24, conectividade), persistência/save, contador de fugas, posição de objetos empurrados, barreiras após load, camadas de colisão jogador/IA, ciclo fuga→cavar→retorno justo, acúmulo, luz sustentada |
 | `e5` | Acabamento visual: paleta/variação das 21 texturas de sala, ausência de props genéricos, 6 quadros de caminhada/corrida, silhuetas distintas |
 | `e6` | Pistas distribuídas, dedutibilidade, nenhum documento/memória órfão (23 memórias), história gradual e transições de capítulo |
 | `e7` | Remapeamento de teclado e gamepad: InputMap, conflitos/trocas, Esc, alternativas, persistência, corrupção segura, UI das duas abas e analógico esquerdo |
@@ -36,7 +36,7 @@ Caixa de música `3142` · alçapão `271` (diário de Lia + legendas das escada
 - O remapeamento do gamepad foi validado por testes simulados; ainda falta confirmação manual com um controle físico. O analógico esquerdo mantém o mapeamento padrão de movimento.
 - Nenhum teste manual com jogadores humanos; balanceamento (bateria, velocidades, tempos) foi calibrado por simulação.
 - Arte/áudio procedurais (nível protótipo avançado).
-- Inimigos não persistem entre salas; suporte a gamepad ainda precisa de teste manual em hardware; só pt-BR.
+- O estado momentâneo das máquinas de IA reinicia ao reconstruir uma sala; o contador de fugas do Morador e os buracos escavados são persistidos. Suporte a gamepad ainda precisa de teste manual em hardware; só pt-BR.
 - Em CI/headless não há avaliação perceptiva de renderização nem áudio real. O som ainda precisa ser ouvido por avaliadores humanos.
 - A última contagem de 11.111 verificações é histórica e deve ser revalidada após alterações no código.
 - O catálogo contém 100 capítulos da campanha estendida, mas variedade, ritmo, balanceamento e clareza de cada sessão exigem playtest humano.
