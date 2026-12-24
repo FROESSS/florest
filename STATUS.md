@@ -92,6 +92,7 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] PuzzleUI valida o esquema de cada definição antes de construir a interface (código, ordenação e interruptores), rejeita IDs duplicados e impede resolver o mesmo puzzle mais de uma vez durante a animação de sucesso.
 - [x] Testes de regressão adicionados para dano inválido e definições de puzzle malformadas.
 - [x] SettingsManager normaliza volumes e velocidades não finitos, limita faixas válidas e garante que correr não fique mais lento que caminhar; teste de regressão adicionado.
+- [x] Validação de puzzles também exige códigos não negativos, identificadores de ordenação textuais e valores de interruptores inteiros 0/1; regressões correspondentes adicionadas.
 \n### Bloqueios para declarar a reformulação concluída
 - [ ] Executar Godot 4.4.1 em ambiente limpo e corrigir erros de parsing/importação e testes.
 - [ ] Verificar execução real do GitHub Actions. Não há execução recente disponível na consulta atual.
