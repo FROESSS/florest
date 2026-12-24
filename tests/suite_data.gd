@@ -3,6 +3,7 @@ extends Node
 var t
 
 func run() -> void:
+	_test_malformed_conditions()
 	# Catálogos malformados devem gerar diagnóstico, não interromper o carregamento.
 	var malformed_result := NarrativeManager._as_dictionary(["not", "an", "object"], "teste:root")
 	t.check(malformed_result.is_empty(), "catálogo com raiz inválida é rejeitado")
@@ -56,6 +57,15 @@ func run() -> void:
 		t.check(NarrativeManager.cutscenes_db.has("chapter_%d" % n), "cutscene chapter_%d" % n)
 	for e in ["liberdade", "silencio", "herdeiro", "coisas_perdidas"]:
 		t.check(NarrativeManager.cutscenes_db.has("ending_" + e), "cutscene do final " + e)
+
+func _test_malformed_conditions() -> void:
+	t.check(not NarrativeManager.check({"flags": "flag_invalida"}), "condição rejeita flags que não são lista")
+	t.check(not NarrativeManager.check({"any_flags": [true]}), "condição rejeita identificador de flag inválido")
+	t.check(not NarrativeManager.check({"items": ["lanterna", 42]}), "condição rejeita item com tipo inválido")
+	t.check(not NarrativeManager.check({"counter": []}), "condição rejeita contador que não é objeto")
+	t.check(not NarrativeManager.check({"counter": {"chaves": INF}}), "condição rejeita limite de contador não finito")
+	t.check(not NarrativeManager.check({"memories_min": -1}), "condição rejeita mínimo negativo de memórias")
+	t.check(not NarrativeManager.check({"chapter_min": "1"}), "condição rejeita capítulo com tipo inválido")
 
 func _check_cond(where: String, c: Dictionary) -> void:
 	for key in ["flags", "not_flags", "any_flags"]:
