@@ -119,9 +119,29 @@ func build(room_id: String) -> void:
 		poly.set_meta("zone", z)
 		add_child(poly)
 		fx_nodes.append(poly)
-	for hd in GameManager.world_state.get("holes", {}).get(id, []):
-		_spawn_hole_visual(Vector2i(int(hd["tile"][0]), int(hd["tile"][1])))
+	# A geometria dinâmica deve estar pronta antes de revalidar aberturas salvas.
+	# Isso evita que um save antigo/adulterado restaure um buraco que corte uma rota.
+	var holes_by_room = GameManager.world_state.get("holes", {})
+	if not (holes_by_room is Dictionary):
+		holes_by_room = {}
+	var persisted_holes = holes_by_room.get(id, [])
+	holes_by_room[id] = []
+	GameManager.world_state["holes"] = holes_by_room
 	refresh_dynamic()
+	if persisted_holes is Array:
+		for hole_data in persisted_holes:
+			if not (hole_data is Dictionary):
+				continue
+			var tile_data = hole_data.get("tile", null)
+			if not (tile_data is Array) or tile_data.size() != 2:
+				continue
+			if typeof(tile_data[0]) != TYPE_INT or typeof(tile_data[1]) != TYPE_INT:
+				continue
+			var hole_tile := Vector2i(int(tile_data[0]), int(tile_data[1]))
+			if can_add_hole(hole_tile):
+				add_hole(hole_tile)
+			else:
+				push_warning("Abertura persistida ignorada por segurança em %s: %s" % [id, str(hole_tile)])
 
 func _add_occluder(r: Rect2) -> void:
 	var oc := LightOccluder2D.new()
