@@ -118,7 +118,11 @@ func _migrate(d: Dictionary) -> Dictionary:
 	# v1 -> v2: adiciona estados de puzzle, mundo e jogador.
 	if int(d.get("version", 1)) < 2:
 		var narrative_value = d.get("narrative", {})
-		var nar: Dictionary = narrative_value if narrative_value is Dictionary else {}
+		if not (narrative_value is Dictionary):
+			# Não converte uma estrutura corrompida em progresso vazio: validate() deve rejeitá-la.
+			d["version"] = VERSION
+			return d
+		var nar: Dictionary = narrative_value
 		var flags_value = nar.get("flags", {})
 		var pz := {}
 		if flags_value is Dictionary:
