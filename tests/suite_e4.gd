@@ -150,7 +150,7 @@ func _test_invalid_persisted_hole() -> void:
 	# Mesmo um registro estruturalmente plausível não pode cortar a única rota da sala.
 	GameManager.new_game()
 	GameManager.test_mode = true
-	GameManager.world_state = {"holes": {"c3_refeitorio": [{"tile": [18, 4]}]}}
+	GameManager.world_state = {"holes": {"c3_refeitorio": [{"tile": [18, 5]}]}}
 	var restored := Room.new()
 	add_child(restored)
 	restored.build("c3_refeitorio")
