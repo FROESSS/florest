@@ -88,6 +88,12 @@ func run() -> void:
 	bad = SaveManager.build_state()
 	bad["play_time"] = -1
 	t.check(SaveManager.validate(bad) != "", "rejeita tempo de jogo negativo")
+	bad = SaveManager.build_state()
+	bad["narrative"]["flags"] = "flags inválidas"
+	t.check(SaveManager.validate(bad) != "", "valida estrutura interna das flags narrativas")
+	bad = SaveManager.build_state()
+	bad["narrative"]["attempts"] = ["tentativa inválida"]
+	t.check(SaveManager.validate(bad) != "", "valida estrutura interna das tentativas de puzzle")
 	t.check(not SaveManager.save_to("../slot-invalido"), "recusa nomes de slot fora da lista permitida")
 	# itens desconhecidos descartados
 	var d := SaveManager.build_state()
