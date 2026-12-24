@@ -238,19 +238,23 @@ func _run_choice(cid: String) -> void:
 	var def: Dictionary = NarrativeManager.choices_db.get(cid, {})
 	if def.is_empty():
 		return
+	if not NarrativeManager.is_valid_choice_definition(def):
+		push_warning("Escolha ignorada por definição inválida: " + cid)
+		return
 	if NarrativeManager.flags.has("choice_" + cid) and not bool(def.get("repeatable", false)):
 		return   # escolha única já feita: não reexecuta nem sobrescreve
 	var opts: Array = []
-	for o in def.get("options", []):
+	for o in def["options"]:
 		var req: Dictionary = o.get("requires", {})
-		opts.append({"text": o.get("text", ""), "disabled": not req.is_empty() and not NarrativeManager.check(req)})
+		var disabled := not req.is_empty() and not NarrativeManager.check(req)
+		opts.append({"text": o["text"], "disabled": disabled})
 	var idx := 0
 	if GameManager.test_mode:
 		idx = int(GameManager.test_choices.get(cid, 0))
 	else:
-		idx = await game.dialogue.choose(str(def.get("prompt", "")), opts)
-	if idx < 0 or idx >= opts.size():
-		idx = 0
+		idx = await game.dialogue.choose(def.get("prompt", ""), opts)
+	if idx < 0 or idx >= opts.size() or bool(opts[idx]["disabled"]):
+		return
 	var picked: Dictionary = def["options"][idx]
 	if not bool(def.get("repeatable", false)) or not picked.get("effects", []).is_empty():
 		NarrativeManager.set_flag("choice_" + cid, idx)
