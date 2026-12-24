@@ -185,3 +185,7 @@ Executar uma validação limpa com Godot 4.4.1: importação, parsing de todos o
 - [x] SaveManager valida o cooldown como número finito entre 0 e 18 s; o estado transitório da IA continua reiniciando ao reconstruir a sala.
 - [x] Testes adicionados para cooldown inválido/acima do limite e restauração do tempo restante após save/load.
 - [ ] Execução no Godot 4.4.1 pendente.
+
+### Pipeline Windows — integridade do manifesto
+- [x] Workflow agora exige uma linha SHA-512 correspondente a cada pacote oficial do Godot antes de comparar o hash; ausência da entrada falha explicitamente.
+- [ ] O workflow está ativo, mas ainda não há execução registrada para a main atual; a alteração precisa ser confirmada em uma execução real.
