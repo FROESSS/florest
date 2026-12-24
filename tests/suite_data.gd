@@ -4,6 +4,7 @@ var t
 
 func run() -> void:
 	_test_malformed_conditions()
+	_test_choice_definitions()
 	# Catálogos malformados devem gerar diagnóstico, não interromper o carregamento.
 	var malformed_result := NarrativeManager._as_dictionary(["not", "an", "object"], "teste:root")
 	t.check(malformed_result.is_empty(), "catálogo com raiz inválida é rejeitado")
@@ -57,6 +58,17 @@ func run() -> void:
 		t.check(NarrativeManager.cutscenes_db.has("chapter_%d" % n), "cutscene chapter_%d" % n)
 	for e in ["liberdade", "silencio", "herdeiro", "coisas_perdidas"]:
 		t.check(NarrativeManager.cutscenes_db.has("ending_" + e), "cutscene do final " + e)
+
+func _test_choice_definitions() -> void:
+	for cid in NarrativeManager.choices_db:
+		var definition: Dictionary = NarrativeManager.choices_db[cid]
+		t.check(NarrativeManager.is_valid_choice_definition(definition), "escolha %s tem estrutura válida" % cid)
+	t.check(not NarrativeManager.is_valid_choice_definition({"options": []}), "escolha sem opções é rejeitada")
+	t.check(not NarrativeManager.is_valid_choice_definition({"options": ["inválida"]}), "escolha com opção não-objeto é rejeitada")
+	t.check(not NarrativeManager.is_valid_choice_definition({"options": [{"text": "", "effects": []}]}), "escolha sem texto é rejeitada")
+	t.check(not NarrativeManager.is_valid_choice_definition({"options": [{"text": "Opção", "requires": [], "effects": []}]}), "requisito de escolha deve ser objeto")
+	t.check(not NarrativeManager.is_valid_choice_definition({"options": [{"text": "Opção", "requires": {}, "effects": {}}]}), "efeitos de escolha devem ser lista")
+	t.check(not NarrativeManager.is_valid_choice_definition({"repeatable": "sim", "options": [{"text": "Opção"}]}), "repeatable deve ser booleano")
 
 func _test_malformed_conditions() -> void:
 	t.check(not NarrativeManager.check({"flags": "flag_invalida"}), "condição rejeita flags que não são lista")
