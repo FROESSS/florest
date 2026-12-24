@@ -24,7 +24,7 @@ Base de código: v2.0.0 declarada no projeto. Esta página contém histórico de
 - Nenhum teste manual com jogador humano; áudio não ouvido.
 
 ## Próxima tarefa
-v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Próximo passo recomendado: playtest humano e conferência do gamepad físico.
+Executar uma validação limpa com Godot 4.4.1: importação, parsing de todos os scripts, suíte completa, exportação Windows e smoke test. Corrigir qualquer falha encontrada; depois realizar playtest humano e validação com gamepad físico. Enquanto essas etapas não forem executadas, a main permanece em revisão e não deve ser declarada pronta.
 
 
 ## Rodada "100 capítulos" (campanha)
