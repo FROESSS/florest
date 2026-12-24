@@ -208,6 +208,11 @@ func _autosave() -> void:
 ## Cancelar/errar NUNCA tranca o mecanismo; resolvido executa on_solved uma vez e depois `repeat`.
 func _run_puzzle(e: Dictionary) -> void:
 	var pid := str(e["puzzle"])
+	var definition: Dictionary = NarrativeManager.puzzles_db.get(pid, {})
+	if definition.is_empty() or not game.puzzle._is_valid_definition(definition):
+		push_warning("Interação ignorada: puzzle ausente ou inválido: " + pid)
+		await run([{"text": "O mecanismo parece danificado e não responde."}])
+		return
 	var st := NarrativeManager.puzzle_state(pid)
 	if st == "blocked":
 		await run([{"text": e.get("blocked_text", "Não consigo mexer nisso agora.")}])
