@@ -153,3 +153,9 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 
 - [x] Novo jogo limpa também estado residual de sessão, multiplicador de velocidade da IA, posição pendente, contadores e dados auxiliares usados pelos testes.
 - [x] Modelo de persistência documentado: estados momentâneos das máquinas de IA reiniciam ao reconstruir a sala; contador de fugas do Morador, buracos e posições de objetos empurrados são persistidos.
+
+### Recuperação após captura e autosave
+- [x] Game agora aplica e persiste a recuperação do jogador capturado antes de reconstruir a sala; o autosave não registra estamina/ferimento anteriores à morte.
+- [x] A ordem evita que o `_exit_tree()` adiado do jogador antigo sobrescreva o estado recuperado do novo jogador.
+- [x] Regressões adicionadas para conteúdo do autosave e estado global após a destruição do jogador antigo.
+- [ ] Execução dos testes no Godot 4.4.1 ainda pendente.
