@@ -118,7 +118,11 @@ func load_all() -> void:
 			room_spec["id"] = str(room_id)
 			rooms_db[str(room_id)] = room_spec
 
-	_merge_catalog(campaign_meta, _read_json(CAMPAIGN_META), CAMPAIGN_META)
+	var campaign_catalog := _read_json(CAMPAIGN_META)
+	if campaign_catalog is Dictionary:
+		campaign_meta = campaign_catalog
+	else:
+		load_errors.append("Catálogo de campanha inválido: " + CAMPAIGN_META)
 
 	for path in CAMPAIGN_FILES:
 		var campaign_data := _as_dictionary(_read_json(path), path)
