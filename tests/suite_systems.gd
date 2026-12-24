@@ -22,8 +22,19 @@ func _test_graphics_refinement() -> void:
 	t.check(prop.get_width() == 24 and prop.get_height() == 16, "prop size remains unchanged")
 func run() -> void:
 	_test_graphics_refinement()
+	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
+
+func _test_scene_transition_guards() -> void:
+	var previous_room := GameManager.current_room
+	SceneManager.busy = true
+	var changed: bool = await SceneManager.change_scene(SceneManager.GAME_SCENE)
+	t.check(not changed, "transição concorrente é recusada sem trocar a cena")
+	var continued: bool = await SceneManager.continue_game("slot1")
+	t.check(not continued, "continuar jogo não carrega save durante outra transição")
+	t.check(GameManager.current_room == previous_room, "transição recusada preserva o estado atual")
+	SceneManager.busy = false
 
 func _test_controls_remapping() -> void:
 	var ui := ControlsUI.new()
