@@ -390,7 +390,13 @@ func store_persistent_state() -> void:
 	if mode != "hunter" or room == null:
 		return
 	var d := _res_state()
-	d["cooldown_remaining"] = maxf(0.0, -dormant_timer) if state == S.DORMANT else 0.0
+	if state == S.DORMANT:
+		d["cooldown_remaining"] = maxf(0.0, -dormant_timer)
+	elif state == S.RETREAT or state == S.DIGGING:
+		# Ao recarregar, a fuga transitória termina; mantém a proteção mínima.
+		d["cooldown_remaining"] = MIN_COOLDOWN
+	else:
+		d["cooldown_remaining"] = 0.0
 
 func begin_retreat(reason: String) -> void:
 	retreats += 1
