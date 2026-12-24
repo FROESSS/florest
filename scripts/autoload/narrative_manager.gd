@@ -259,37 +259,61 @@ func set_objective(text: String) -> void:
 
 # ---------- Condições ----------
 
+func _is_string_list(value: Variant) -> bool:
+	if not value is Array:
+		return false
+	for entry in value:
+		if typeof(entry) != TYPE_STRING or str(entry).is_empty():
+			return false
+	return true
+
 func check(cond: Dictionary) -> bool:
 	if cond.is_empty():
 		return true
+	for key in ["flags", "not_flags", "any_flags", "items", "not_items"]:
+		if cond.has(key) and not _is_string_list(cond[key]):
+			return false
 	for f in cond.get("flags", []):
-		if not has_flag(str(f)):
+		if not has_flag(f):
 			return false
 	for f in cond.get("not_flags", []):
-		if has_flag(str(f)):
+		if has_flag(f):
 			return false
 	var any_list: Array = cond.get("any_flags", [])
 	if not any_list.is_empty():
 		var ok := false
 		for f in any_list:
-			if has_flag(str(f)):
+			if has_flag(f):
 				ok = true
 		if not ok:
 			return false
 	for i in cond.get("items", []):
-		if not InventoryManager.has_item(str(i)):
+		if not InventoryManager.has_item(i):
 			return false
 	for i in cond.get("not_items", []):
-		if InventoryManager.has_item(str(i)):
+		if InventoryManager.has_item(i):
 			return false
-	var counters: Dictionary = cond.get("counter", {})
-	for c in counters:
-		if counter(c) < int(counters[c]):
+	if cond.has("counter"):
+		if not cond["counter"] is Dictionary:
 			return false
-	if cond.has("memories_min") and memory_count() < int(cond["memories_min"]):
-		return false
-	if cond.has("chapter_min") and GameManager.chapter < int(cond["chapter_min"]):
-		return false
+		for c in cond["counter"]:
+			var minimum = cond["counter"][c]
+			if typeof(minimum) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(minimum)) or float(minimum) < 0.0:
+				return false
+			if counter(str(c)) < int(minimum):
+				return false
+	if cond.has("memories_min"):
+		var memories_min = cond["memories_min"]
+		if typeof(memories_min) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(memories_min)) or float(memories_min) < 0.0:
+			return false
+		if memory_count() < int(memories_min):
+			return false
+	if cond.has("chapter_min"):
+		var chapter_min = cond["chapter_min"]
+		if typeof(chapter_min) != TYPE_INT or chapter_min < 1:
+			return false
+		if GameManager.chapter < chapter_min:
+			return false
 	return true
 
 # ---------- Finais ----------
