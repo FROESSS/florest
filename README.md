@@ -31,8 +31,8 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Novos sistemas: objetos empurráveis, zonas de fumaça, câmeras (peek), inimigos humanos, armadilhas de campanha | **Concluído** e testado |
 | Menu, pausa, inventário, diário, puzzles, acessibilidade | **Concluído** |
 | Arte procedural, partículas, microdetalhes cinematográficos por material e áudio contextual/Foley sintetizado | **Concluído (nível protótipo avançado)**; ainda não é arte final desenhada à mão |
-| Pipeline GitHub Actions (Windows) + Release | **Configurado**; veja a seção "Build" e o histórico de Actions |
-| Teste local do EXE exportado | Importação e exportação Windows concluídas; smoke test do executável encerrou com código 0. Ainda sem teste manual com jogador humano ou gamepad físico. |
+| Pipeline GitHub Actions (Windows) + Release | **Configurado, mas sem execução recente verificável**; a validação da main ainda precisa ser confirmada no Actions |
+| Teste local do EXE exportado | Resultado histórico registrado; precisa ser repetido na revisão atual. Ainda sem teste manual com jogador humano ou gamepad físico documentado. |
 
 Limitações conhecidas: ver `docs/TEST_PLAN.md` (seção "Limitações"). Progresso e decisões de desenvolvimento: `STATUS.md`.
 
@@ -82,7 +82,7 @@ scripts/player/    Player          scripts/enemies/  Caretaker, Resident
 scripts/systems/   PixelArt, TileArt, GraphicsRefinement, AmbientDirector (arte e atmosfera)
 scripts/ui/        HUD, diálogo, puzzles, livro (inventário/diário), memórias/cutscenes, pausa, menu, config
 data/              items, documents, dialogue (memórias/cutscenes/escolhas), puzzles, chapters (5 JSON)
-tests/             15 suítes automatizadas (**11.111 verificações OK, 0 falhas**) + roteiro de QA
+tests/             15 suítes automatizadas (última contagem documentada: **11.111 verificações OK, 0 falhas**; requer reexecução na revisão atual) + roteiro de QA
 docs/              GDD, TECHNICAL_DESIGN, NARRATIVE_BIBLE, ENDINGS, ASSET_LICENSES, GRAPHICS_REFINEMENT, CAMPAIGN_IMPLEMENTATION, TEST_PLAN
 tools/             capturas de tela (ShotRunner)
 .github/workflows/windows-portable.yml
@@ -90,7 +90,7 @@ tools/             capturas de tela (ShotRunner)
 
 ## Build Windows portable e Release
 
-O workflow `Windows Portable` roda em `windows-latest`: baixa o Godot 4.4.1 e os export templates da fonte oficial (SHA-512 verificado), importa, roda os testes, exporta (`Orfanato.exe` com PCK embutido), monta o ZIP portable, executa um smoke test do EXE e publica o artefato. Em tags `v*` cria a GitHub Release com o ZIP e o checksum SHA-256.
+O workflow `Windows Portable` está configurado para a execução manual, pushes na `main` e tags `v*`. Ele baixa o Godot 4.4.1 e os export templates da fonte oficial (SHA-512 verificado), importa, roda os testes, exporta (`Orfanato.exe` com PCK embutido), monta o ZIP portable, executa um smoke test do EXE e publica o artefato. A configuração não substitui a verificação de uma execução concluída; consulte o histórico de Actions antes de distribuir. Em tags `v*` cria a GitHub Release com o ZIP e o checksum SHA-256.
 
 - Manual: *Actions → Windows Portable → Run workflow*.
 - Release: `git tag v2.0.0 && git push origin v2.0.0`.
@@ -101,3 +101,7 @@ Código: MIT (`LICENSE`). Conteúdo (texto, arte e áudio procedurais): criado o
 
 ## Campanha de 100 capítulos
 O menu inicial tem **História original** (os 5 capítulos e os 4 finais) e **Campanha completa** (Sessões 1 → 11). A campanha jogável percorre as Sessões 2–11: **100 capítulos**, com passagem automática entre sessões e desfecho na Sessão 11. As Sessões 3–11 adicionam 90 áreas procedurais orientadas por dados. Consulte `docs/campanha/`, `docs/CAMPAIGN_IMPLEMENTATION.md` e `docs/PROGRESSO_CAMPANHA.md`.
+
+## Estado de validação (revisão técnica)
+
+A contagem de 11.111 verificações e o smoke test citados acima são resultados históricos documentados pelo projeto, não uma garantia de que a revisão atual passou. A campanha possui 100 registros no catálogo, mas a qualidade de cada capítulo ainda exige avaliação humana. Consulte STATUS.md, docs/CAMPANHA_AUDITORIA.md e docs/TEST_PLAN.md para as pendências de validação.
