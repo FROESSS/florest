@@ -337,13 +337,13 @@ func load_settings() -> void:
 	_load_bindings(cfg)
 	_load_pad_bindings(cfg)
 	apply_bindings()
-	volume_master = clampf(volume_master, 0.0, 1.0)
-	volume_music = clampf(volume_music, 0.0, 1.0)
-	volume_sfx = clampf(volume_sfx, 0.0, 1.0)
-	volume_ambient = clampf(volume_ambient, 0.0, 1.0)
+	volume_master = clampf(volume_master if is_finite(volume_master) else 0.9, 0.0, 1.0)
+	volume_music = clampf(volume_music if is_finite(volume_music) else 0.8, 0.0, 1.0)
+	volume_sfx = clampf(volume_sfx if is_finite(volume_sfx) else 0.9, 0.0, 1.0)
+	volume_ambient = clampf(volume_ambient if is_finite(volume_ambient) else 0.8, 0.0, 1.0)
 	window_scale = clampi(window_scale, 1, 4)
-	walk_speed = clampf(walk_speed, 30.0, 140.0)
-	run_speed = clampf(run_speed, 60.0, 220.0)
+	walk_speed = clampf(walk_speed if is_finite(walk_speed) else 70.0, 30.0, 140.0)
+	run_speed = maxf(walk_speed, clampf(run_speed if is_finite(run_speed) else 125.0, 60.0, 220.0))
 
 ## Lê os controles salvos; qualquer inconsistência (tipo, duplicata, ação sem tecla) volta ao padrão.
 func _load_bindings(cfg: ConfigFile) -> void:
