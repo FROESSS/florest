@@ -128,3 +128,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] RoomNav rejeita origens e destinos fora dos limites da sala antes de procurar células livres; destinos externos não são mais projetados implicitamente para uma célula próxima da borda.
 - [x] Suíte de IA ampliada com regressões para origem externa, destino externo distante e destino além da borda direita.
 - [ ] Ainda é necessária execução no Godot para confirmar parsing e comportamento A* em runtime; a alteração não foi validada por execução nesta sessão.
+
+### Navegação e colisões — testes adicionais
+- [x] Suíte de IA verifica que uma grade livre permite rota e que uma barreira sólida contínua impede o caminho após reconstrução do A*.
+- [x] Verificado também que coordenadas fora da grade continuam tratadas como sólidas.
+- [ ] Recuperação de inimigos presos por colisões físicas ainda requer validação em execução no Godot; não foi declarada como aprovada.
