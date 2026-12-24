@@ -64,6 +64,20 @@ func _read_json(path: String) -> Variant:
 		load_errors.append("JSON inválido: " + path)
 	return parsed
 
+func _as_dictionary(value: Variant, source: String) -> Dictionary:
+	if value is Dictionary:
+		return value
+	load_errors.append("Estrutura inválida (esperado objeto): " + source)
+	return {}
+
+func _merge_catalog(target: Dictionary, value: Variant, source: String) -> void:
+	var catalog := _as_dictionary(value, source)
+	for key in catalog:
+		if catalog[key] is Dictionary:
+			target[str(key)] = catalog[key]
+		else:
+			load_errors.append("Registro inválido em %s: %s" % [source, str(key)])
+
 func load_all() -> void:
 	load_errors.clear()
 	items_db.clear()
@@ -75,61 +89,69 @@ func load_all() -> void:
 	chapters_db.clear()
 	rooms_db.clear()
 	campaign_meta.clear()
-	var it = _read_json(DATA_ITEMS)
-	if it is Dictionary:
-		items_db = it
-	var dc = _read_json(DATA_DOCS)
-	if dc is Dictionary:
-		docs_db = dc
-	var dl = _read_json(DATA_DIALOGUE)
-	if dl is Dictionary:
-		memories_db = dl.get("memories", {})
-		cutscenes_db = dl.get("cutscenes", {})
-		choices_db = dl.get("choices", {})
-	var pz = _read_json(DATA_PUZZLES)
-	if pz is Dictionary:
-		puzzles_db = pz
-	for p in CHAPTER_FILES:
-		var ch = _read_json(p)
-		if ch is Dictionary:
-			var num := int(ch.get("id", 0))
-			chapters_db[num] = ch
-			var rooms: Dictionary = ch.get("rooms", {})
-			for rid in rooms:
-				var spec: Dictionary = rooms[rid]
-				spec["chapter"] = num
-				spec["id"] = rid
-				rooms_db[rid] = spec
-	var cm = _read_json(CAMPAIGN_META)
-	if cm is Dictionary:
-		campaign_meta = cm
-	for p in CAMPAIGN_FILES:
-		var cf = _read_json(p)
-		if cf is Dictionary:
-			var chs: Dictionary = cf.get("chapters", {})
-			for key in chs:
-				var chd: Dictionary = chs[key]
-				var cnum := int(key)
-				chd["id"] = cnum
-				chapters_db[cnum] = chd
-				var crooms: Dictionary = chd.get("rooms", {})
-				for rid2 in crooms:
-					var sp: Dictionary = crooms[rid2]
-					sp["chapter"] = cnum
-					sp["id"] = rid2
-					rooms_db[rid2] = sp
-			for k in cf.get("puzzles", {}):
-				puzzles_db[k] = cf["puzzles"][k]
-			for k in cf.get("docs", {}):
-				docs_db[k] = cf["docs"][k]
-			for k in cf.get("items", {}):
-				items_db[k] = cf["items"][k]
-			for k in cf.get("memories", {}):
-				memories_db[k] = cf["memories"][k]
-			for k in cf.get("choices", {}):
-				choices_db[k] = cf["choices"][k]
-			for k in cf.get("cutscenes", {}):
-				cutscenes_db[k] = cf["cutscenes"][k]
+
+	_merge_catalog(items_db, _read_json(DATA_ITEMS), DATA_ITEMS)
+	_merge_catalog(docs_db, _read_json(DATA_DOCS), DATA_DOCS)
+	_merge_catalog(puzzles_db, _read_json(DATA_PUZZLES), DATA_PUZZLES)
+
+	var dialogue := _as_dictionary(_read_json(DATA_DIALOGUE), DATA_DIALOGUE)
+	_merge_catalog(memories_db, dialogue.get("memories", {}), DATA_DIALOGUE + ":memories")
+	_merge_catalog(cutscenes_db, dialogue.get("cutscenes", {}), DATA_DIALOGUE + ":cutscenes")
+	_merge_catalog(choices_db, dialogue.get("choices", {}), DATA_DIALOGUE + ":choices")
+
+	for path in CHAPTER_FILES:
+		var chapter_data := _as_dictionary(_read_json(path), path)
+		if chapter_data.is_empty():
+			continue
+		var chapter_id := int(chapter_data.get("id", 0))
+		if chapter_id <= 0:
+			load_errors.append("ID de capítulo inválido: " + path)
+			continue
+		chapters_db[chapter_id] = chapter_data
+		var rooms := _as_dictionary(chapter_data.get("rooms", {}), path + ":rooms")
+		for room_id in rooms:
+			var room_spec = rooms[room_id]
+			if not room_spec is Dictionary:
+				load_errors.append("Sala inválida em %s: %s" % [path, str(room_id)])
+				continue
+			room_spec["chapter"] = chapter_id
+			room_spec["id"] = str(room_id)
+			rooms_db[str(room_id)] = room_spec
+
+	_merge_catalog(campaign_meta, _read_json(CAMPAIGN_META), CAMPAIGN_META)
+
+	for path in CAMPAIGN_FILES:
+		var campaign_data := _as_dictionary(_read_json(path), path)
+		if campaign_data.is_empty():
+			continue
+		var campaign_chapters := _as_dictionary(campaign_data.get("chapters", {}), path + ":chapters")
+		for key in campaign_chapters:
+			var chapter_value = campaign_chapters[key]
+			if not chapter_value is Dictionary:
+				load_errors.append("Capítulo inválido em %s: %s" % [path, str(key)])
+				continue
+			var chapter_id := int(key)
+			if chapter_id <= 0:
+				load_errors.append("ID de capítulo inválido em %s: %s" % [path, str(key)])
+				continue
+			chapter_value["id"] = chapter_id
+			chapters_db[chapter_id] = chapter_value
+			var campaign_rooms := _as_dictionary(chapter_value.get("rooms", {}), path + ":chapters/" + str(key) + "/rooms")
+			for room_id in campaign_rooms:
+				var room_spec = campaign_rooms[room_id]
+				if not room_spec is Dictionary:
+					load_errors.append("Sala inválida em %s: %s" % [path, str(room_id)])
+					continue
+				room_spec["chapter"] = chapter_id
+				room_spec["id"] = str(room_id)
+				rooms_db[str(room_id)] = room_spec
+
+		_merge_catalog(puzzles_db, campaign_data.get("puzzles", {}), path + ":puzzles")
+		_merge_catalog(docs_db, campaign_data.get("docs", {}), path + ":docs")
+		_merge_catalog(items_db, campaign_data.get("items", {}), path + ":items")
+		_merge_catalog(memories_db, campaign_data.get("memories", {}), path + ":memories")
+		_merge_catalog(choices_db, campaign_data.get("choices", {}), path + ":choices")
+		_merge_catalog(cutscenes_db, campaign_data.get("cutscenes", {}), path + ":cutscenes")
 
 # ---------- Campanha ----------
 
