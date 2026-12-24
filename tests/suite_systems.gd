@@ -23,9 +23,17 @@ func _test_graphics_refinement() -> void:
 func run() -> void:
 	_test_graphics_refinement()
 	_test_evolution_validation()
+	_test_final_choice_index_validation()
 	await _test_scene_transition_guards()
 	await _test_controls_remapping()
 	await _test_ambient_director()
+
+func _test_final_choice_index_validation() -> void:
+	var options: Array = [{"id": "liberdade"}]
+	t.check(EffectRunner.new()._is_valid_option_index(0, options), "escolha final aceita índice válido")
+	t.check(not EffectRunner.new()._is_valid_option_index(-1, options), "escolha final rejeita índice negativo")
+	t.check(not EffectRunner.new()._is_valid_option_index(1, options), "escolha final rejeita índice fora dos limites")
+	t.check(not EffectRunner.new()._is_valid_option_index(0, []), "escolha final rejeita lista vazia")
 
 func _test_evolution_validation() -> void:
 	for id in EvolutionManager.ORDER:
