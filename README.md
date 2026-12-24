@@ -34,7 +34,7 @@ Você é **Elias**, 12 anos, que acorda num orfanato isolado e precisa sobrevive
 | Pipeline GitHub Actions (Windows) + Release | **Configurado, mas sem execução recente verificável**; a validação da main ainda precisa ser confirmada no Actions |
 | Teste local do EXE exportado | Resultado histórico registrado; precisa ser repetido na revisão atual. Ainda sem teste manual com jogador humano ou gamepad físico documentado. |
 
-Limitações conhecidas: ver `docs/TEST_PLAN.md` (seção "Limitações"). Progresso e decisões de desenvolvimento: `STATUS.md`.
+Limitações conhecidas: ver `docs/TEST_PLAN.md` (seção "Limitações"). O estado momentâneo da IA reinicia ao reconstruir uma sala; o progresso persistente do Morador (fugas e buracos) é mantido. Progresso e decisões de desenvolvimento: `STATUS.md`.
 
 ## Controles
 
