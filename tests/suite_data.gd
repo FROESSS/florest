@@ -51,6 +51,7 @@ func run() -> void:
 			_check_effects(rid, e.get("effects", []))
 	for cid in NarrativeManager.choices_db:
 		for o in NarrativeManager.choices_db[cid]["options"]:
+			_check_cond("choice " + cid, o.get("requires", {}))
 			_check_effects("choice " + cid, o.get("effects", []))
 	for k in NarrativeManager.cutscenes_db:
 		t.check(NarrativeManager.cutscenes_db[k].has("lines"), "cutscene %s tem linhas" % k)
@@ -79,8 +80,12 @@ func _test_malformed_conditions() -> void:
 	t.check(not NarrativeManager.check({"memories_min": -1}), "condição rejeita mínimo negativo de memórias")
 	t.check(not NarrativeManager.check({"chapter_min": "1"}), "condição rejeita capítulo com tipo inválido")
 	t.check(not NarrativeManager.check({"unknown_condition": true}), "condição rejeita campos desconhecidos")
-	t.check(not NarrativeManager.check({"counter": {"chaves": 1.5}}), "condição não trunca limite fracionário de contador")
+	NarrativeManager.flags["__counter_fraction_test__"] = 1
+	t.check(not NarrativeManager.check({"counter": {"__counter_fraction_test__": 1.5}}), "condição não trunca limite fracionário de contador")
+	NarrativeManager.flags.erase("__counter_fraction_test__")
+	NarrativeManager.memories_found.append("__memory_fraction_test__")
 	t.check(not NarrativeManager.check({"memories_min": 1.5}), "condição não trunca mínimo fracionário de memórias")
+	NarrativeManager.memories_found.pop_back()
 
 func _check_cond(where: String, c: Dictionary) -> void:
 	for key in ["flags", "not_flags", "any_flags"]:
