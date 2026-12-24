@@ -164,3 +164,8 @@ v2.0.0 compilada e testada localmente; publicação no GitHub em fechamento. Pr�
 - [x] Game sincroniza estamina, ferimentos e exaustão do Player ativo antes de enfileirar a sala antiga para destruição; o novo Player não inicia com dados de até um segundo atrás.
 - [x] Teste de regressão usa transição real entre salas e confere os três atributos no novo Player.
 - [ ] Execução no Godot 4.4.1 pendente.
+
+### Integridade dos objetos empurráveis
+- [x] Suíte de dados agora valida o tipo de `push`, a presença de `push_target`, coordenadas inteiras, flag associada e limites do destino.
+- [x] Auditoria estática dos 127 ambientes encontrou 14 objetos empurráveis, todos com destino e flag válidos; nenhum `push_target` órfão ou malformado.
+- [ ] A interação física e a progressão desses objetos ainda dependem do teste executado no Godot e de playtest.
